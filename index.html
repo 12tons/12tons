@@ -94,8 +94,8 @@ header p { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
 .links button:nth-child(even) { text-align: right; }
 .links button { background: none; border: none; color: #93c5fd; font-size: 0.88rem; min-height: 44px; padding: 0 2px; }
 #semColecao { font-size: 0.9rem; line-height: 1.45; }
-#editor input { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-light); border-radius: 10px; margin-bottom: 16px; }
-#editor input:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
+#editor input, #evNome { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-light); border-radius: 10px; margin-bottom: 16px; }
+#editor input:focus-visible, #evNome:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
 #editor p:not(.rotulo), #editor #edAjuda { font-size: 0.88rem; line-height: 1.4; }
 #edNotas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 #edNotas button { margin: 0; width: auto; min-height: 50px; padding: 4px 0; }
@@ -222,6 +222,13 @@ select:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 .barras.largas { margin-top: 0; gap: 12px; }
 .barras.largas li { grid-template-columns: 1fr auto; gap: 5px 8px; }
 .barras.largas i { grid-column: 1 / -1; grid-row: 2; }
+#evDetalhe { margin-top: 20px; }
+#evCompartilhar { min-height: 50px; font-weight: 700; color: #fff; background: var(--primary); border: none; border-radius: var(--radius); }
+#evCopia { text-align: center; font-size: 0.82rem; line-height: 1.5; color: var(--muted); }
+#evCopia button { min-height: 42px; margin: 8px 4px 0; padding: 0 16px; font-size: 0.88rem; color: var(--azul); background: var(--card); border: 1px solid var(--card-light); border-radius: 10px; }
+#evAviso { min-height: 1.5em; margin-top: 8px; color: var(--azul); }
+#evImagem { display: block; width: 100%; max-height: 46vh; object-fit: contain; object-position: top; margin-top: 14px; border-radius: 10px; }
+#evBaixar, #evEnvio form button { margin-top: 8px; }
 #evNota { font-size: 0.82rem; line-height: 1.5; color: var(--muted); text-align: center; }
 #evApagar { align-self: center; min-height: 44px; padding: 0 16px; background: none; border: none; color: #fca5a5; font-size: 0.88rem; }
 
@@ -364,6 +371,8 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
         <p class="destaque" id="evMenos"></p>
         <p class="destaque" id="evMais"></p>
         <ol class="barras" id="evTons"></ol>
+        <p class="destaque" id="evDica" data-t="evDica"></p>
+        <div id="evDetalhe"><h2 data-t="evGraus"></h2><ol class="barras largas" id="evGraus"></ol><p class="destaque" id="evTipos"></p></div>
       </div>
       <div class="card">
         <h2 data-t="evAssuntos"></h2>
@@ -371,7 +380,9 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
         <p class="destaque" id="evFalta"></p>
       </div>
     </div>
+    <button type="button" id="evCompartilhar" data-t="evCompartilhar"></button>
     <p id="evNota" data-t="evNota"></p>
+    <div id="evCopia"><p data-t="evCopiaNota"></p><div><button type="button" id="evSalvar" data-t="evSalvar"></button><button type="button" id="evRestaurar" data-t="evRestaurar"></button></div><input type="file" id="evArquivo" accept=".json,application/json,text/plain" hidden><p id="evAviso" role="status"></p></div>
     <button type="button" id="evApagar"></button>
   </section>
 
@@ -517,6 +528,16 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
   </form>
 </dialog>
 
+<dialog id="evEnvio" aria-labelledby="evEnvioTitulo">
+  <h2 id="evEnvioTitulo" data-t="evCompartilhar"></h2>
+  <label class="rotulo" for="evNome" data-t="evNome"></label>
+  <input type="text" id="evNome" maxlength="40" autocomplete="off">
+  <img id="evImagem" alt="">
+  <button type="button" id="evEnviar" class="principal" data-t="enviar"></button>
+  <button type="button" id="evBaixar" data-t="evBaixar"></button>
+  <form method="dialog"><button data-t="fechar"></button></form>
+</dialog>
+
 <dialog id="ajuda" aria-labelledby="ajudaTitulo">
   <h2 id="ajudaTitulo" data-t="instalarTitulo">Instalar o SorTom</h2>
   <p id="ajudaTexto"></p>
@@ -532,6 +553,8 @@ const el = id => document.getElementById(id);
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
+  evDia:"dia",
+  evGraus:"Por grau", evDica:"Escolha um assunto na lista para ver também por grau.", evCompartilhar:"Compartilhar evolução", evNome:"Seu nome (opcional)", evBaixar:"Baixar imagem", evSalvar:"Salvar cópia", evRestaurar:"Restaurar cópia", evRestaurada:"Cópia restaurada.", evInvalida:"Esse arquivo não é uma cópia do SorTom.", evCopiaNota:"Vai trocar de aparelho? A cópia leva o histórico e as suas coleções.", evImagem:"Evolução no estudo",
   abaEstudar:"Estudar", abaEvolucao:"Evolução", evPeriodo:"Período", ev7:"7 dias", ev30:"30 dias", evTudo:"Tudo", evTempo:"de estudo", evDias:"dias", evTons:"tons", evPorTom:"Por tom", evFiltro:"Tudo o que estudei", evAssuntos:"O que você estudou", evMenos:"Menos estudados", evMais:"Mais estudados", evFalta:"Ainda não estudados", evVazio:"Nada registrado neste período. Comece um ciclo e o app anota sozinho os tons que você estudar.", evNota:"Conta o tom em que você fica pelo menos 10 segundos, até 10 minutos por vez. O histórico fica só neste aparelho.", evApagar:"Apagar histórico", menNat:"menor natural",
   retomarTitulo:"Sessão interrompida", retomar:"Retomar",
   conviteTitulo:"Instale o SorTom", conviteTexto:"Abre pelo ícone e funciona sem internet.", conviteBotao:"Instalar",
@@ -569,6 +592,8 @@ pt: {
   ]
 },
 en: {
+  evDia:"day",
+  evGraus:"By degree", evDica:"Pick a subject in the list to see it by degree too.", evCompartilhar:"Share progress", evNome:"Your name (optional)", evBaixar:"Download image", evSalvar:"Save backup", evRestaurar:"Restore backup", evRestaurada:"Backup restored.", evInvalida:"This file is not a SorTom backup.", evCopiaNota:"Changing devices? The backup includes your history and your collections.", evImagem:"Practice progress",
   abaEstudar:"Practice", abaEvolucao:"Progress", evPeriodo:"Period", ev7:"7 days", ev30:"30 days", evTudo:"All time", evTempo:"practiced", evDias:"days", evTons:"keys", evPorTom:"By key", evFiltro:"Everything I practiced", evAssuntos:"What you practiced", evMenos:"Least practiced", evMais:"Most practiced", evFalta:"Not practiced yet", evVazio:"Nothing recorded in this period. Start a cycle and the app will log the keys you practice.", evNota:"A key counts once you stay on it for at least 10 seconds, up to 10 minutes each time. Your history stays on this device only.", evApagar:"Delete history", menNat:"natural minor",
   retomarTitulo:"Interrupted session", retomar:"Resume",
   conviteTitulo:"Install SorTom", conviteTexto:"Opens from its icon and works offline.", conviteBotao:"Install",
@@ -606,6 +631,8 @@ en: {
   ]
 },
 es: {
+  evDia:"día",
+  evGraus:"Por grado", evDica:"Elige un tema de la lista para verlo también por grado.", evCompartilhar:"Compartir evolución", evNome:"Tu nombre (opcional)", evBaixar:"Descargar imagen", evSalvar:"Guardar copia", evRestaurar:"Restaurar copia", evRestaurada:"Copia restaurada.", evInvalida:"Este archivo no es una copia de SorTom.", evCopiaNota:"¿Vas a cambiar de dispositivo? La copia incluye el historial y tus colecciones.", evImagem:"Evolución en el estudio",
   abaEstudar:"Estudiar", abaEvolucao:"Evolución", evPeriodo:"Período", ev7:"7 días", ev30:"30 días", evTudo:"Todo", evTempo:"de estudio", evDias:"días", evTons:"tonos", evPorTom:"Por tono", evFiltro:"Todo lo que estudié", evAssuntos:"Lo que has estudiado", evMenos:"Menos estudiados", evMais:"Más estudiados", evFalta:"Aún sin estudiar", evVazio:"Nada registrado en este período. Empieza un ciclo y la app anotará los tonos que estudies.", evNota:"Cuenta el tono en el que te quedas al menos 10 segundos, hasta 10 minutos cada vez. El historial queda solo en este dispositivo.", evApagar:"Borrar historial", menNat:"menor natural",
   retomarTitulo:"Sesión interrumpida", retomar:"Retomar",
   conviteTitulo:"Instala SorTom", conviteTexto:"Se abre desde su icono y funciona sin internet.", conviteBotao:"Instalar",
@@ -643,6 +670,8 @@ es: {
   ]
 },
 de: {
+  evDia:"Tag",
+  evGraus:"Nach Stufe", evDica:"Wähle ein Thema aus der Liste, um es auch nach Stufen zu sehen.", evCompartilhar:"Verlauf teilen", evNome:"Dein Name (optional)", evBaixar:"Bild herunterladen", evSalvar:"Backup speichern", evRestaurar:"Backup laden", evRestaurada:"Backup geladen.", evInvalida:"Diese Datei ist kein SorTom-Backup.", evCopiaNota:"Neues Gerät? Das Backup enthält den Verlauf und deine Sammlungen.", evImagem:"Übefortschritt",
   abaEstudar:"Üben", abaEvolucao:"Verlauf", evPeriodo:"Zeitraum", ev7:"7 Tage", ev30:"30 Tage", evTudo:"Gesamt", evTempo:"geübt", evDias:"Tage", evTons:"Tonarten", evPorTom:"Nach Tonart", evFiltro:"Alles, was ich geübt habe", evAssuntos:"Was du geübt hast", evMenos:"Am wenigsten geübt", evMais:"Am meisten geübt", evFalta:"Noch nicht geübt", evVazio:"In diesem Zeitraum ist nichts erfasst. Starte einen Zyklus, dann notiert die App deine Tonarten.", evNota:"Eine Tonart zählt, wenn du mindestens 10 Sekunden bei ihr bleibst, höchstens 10 Minuten pro Mal. Der Verlauf bleibt nur auf diesem Gerät.", evApagar:"Verlauf löschen", menNat:"natürlich Moll",
   retomarTitulo:"Unterbrochene Sitzung", retomar:"Fortsetzen",
   conviteTitulo:"SorTom installieren", conviteTexto:"Startet per Symbol und läuft offline.", conviteBotao:"Installieren",
@@ -680,6 +709,8 @@ de: {
   ]
 },
 fr: {
+  evDia:"jour",
+  evGraus:"Par degré", evDica:"Choisissez un sujet dans la liste pour le voir aussi par degré.", evCompartilhar:"Partager mes progrès", evNome:"Votre nom (facultatif)", evBaixar:"Télécharger l'image", evSalvar:"Sauvegarder", evRestaurar:"Restaurer", evRestaurada:"Sauvegarde restaurée.", evInvalida:"Ce fichier n'est pas une sauvegarde SorTom.", evCopiaNota:"Vous changez d'appareil ? La sauvegarde contient l'historique et vos collections.", evImagem:"Progrès de travail",
   abaEstudar:"Travailler", abaEvolucao:"Progrès", evPeriodo:"Période", ev7:"7 jours", ev30:"30 jours", evTudo:"Tout", evTempo:"de travail", evDias:"jours", evTons:"tonalités", evPorTom:"Par tonalité", evFiltro:"Tout ce que j'ai travaillé", evAssuntos:"Ce que vous avez travaillé", evMenos:"Les moins travaillées", evMais:"Les plus travaillées", evFalta:"Pas encore travaillés", evVazio:"Rien d'enregistré sur cette période. Lancez un cycle et l'app notera les tonalités travaillées.", evNota:"Une tonalité compte si vous y restez au moins 10 secondes, jusqu'à 10 minutes à chaque fois. L'historique reste sur cet appareil.", evApagar:"Effacer l'historique", menNat:"mineur naturel",
   retomarTitulo:"Session interrompue", retomar:"Reprendre",
   conviteTitulo:"Installez SorTom", conviteTexto:"S'ouvre depuis son icône et marche hors ligne.", conviteBotao:"Installer",
@@ -717,6 +748,8 @@ fr: {
   ]
 },
 it: {
+  evDia:"giorno",
+  evGraus:"Per grado", evDica:"Scegli un argomento dalla lista per vederlo anche per grado.", evCompartilhar:"Condividi i progressi", evNome:"Il tuo nome (facoltativo)", evBaixar:"Scarica l'immagine", evSalvar:"Salva copia", evRestaurar:"Ripristina copia", evRestaurada:"Copia ripristinata.", evInvalida:"Questo file non è una copia di SorTom.", evCopiaNota:"Cambi dispositivo? La copia include la cronologia e le tue raccolte.", evImagem:"Progressi nello studio",
   abaEstudar:"Studia", abaEvolucao:"Progressi", evPeriodo:"Periodo", ev7:"7 giorni", ev30:"30 giorni", evTudo:"Tutto", evTempo:"di studio", evDias:"giorni", evTons:"tonalità", evPorTom:"Per tonalità", evFiltro:"Tutto ciò che ho studiato", evAssuntos:"Cosa hai studiato", evMenos:"Meno studiate", evMais:"Più studiate", evFalta:"Non ancora studiati", evVazio:"Niente registrato in questo periodo. Inizia un ciclo e l'app annoterà le tonalità studiate.", evNota:"Una tonalità conta se ci resti almeno 10 secondi, fino a 10 minuti ogni volta. La cronologia resta solo su questo dispositivo.", evApagar:"Elimina cronologia", menNat:"minore naturale",
   retomarTitulo:"Sessione interrotta", retomar:"Riprendi",
   conviteTitulo:"Installa SorTom", conviteTexto:"Si apre dall'icona e funziona senza internet.", conviteBotao:"Installa",
@@ -1049,7 +1082,7 @@ function andar(passo){
   mudarTela();
 }
 
-// Histórico: { dias: { "2026-12-26": { "assunto|nota": [vezes, segundos] } }, nomes: { id da coleção: nome } }
+// Histórico: { dias: { "2026-12-26": { "assunto|nota": [vezes, segundos, { detalhe: segundos }] } }, nomes: { id da coleção: nome } }
 // A nota é o som real (0 = C). Assunto: forma:família:detalhe, ex.: "escalas:tonal:melodica"
 const CHAVE_HIST="sorteador_historico_v1", MINIMO=10, MAXIMO=600;
 let registro=null, telaAcesa=null, evDias=30, evFiltro="", apagarHist=false;
@@ -1069,29 +1102,46 @@ function assuntoAtual(){
     f==="pentas" ? escolha.penta : f==="messiaen" ? escolha.mess : colecaoAtual().id);
 }
 
+// Detalhe: o grau (0 = I) e, em acordes e arpejos comuns, t (tríade) ou q (tétrade). Ex.: "3", "q", "3q"
+function detalheAtual(){
+  let f=familiaAtual(), g=escolha.grau, c=f==="minhas"&&colecaoAtual();
+  let n=f==="tonal"?7:f==="barry"?8:f==="pentas"?5:f==="messiaen"?MESSIAEN[escolha.mess][0].filter(x=>x<MESSIAEN[escolha.mess][1]).length:c.serie?4:c.ints.length;
+  return (escolha.forma==="acordes"?"":String(g<n?g:0))+(f==="tonal"&&escolha.forma!=="escalas"?(tipoAcorde==="triade"?"t":"q"):"");
+}
+
 // Chamado a cada mudança de tela: fecha a contagem do tom anterior e abre a do atual
 function cronometrar(){
   let vale=tela==="estudo"&&ordemAtual.length>0&&!(familiaAtual()==="minhas"&&!colecaoAtual());
   let chave=vale?assuntoAtual()+"|"+semitomDe(ordemAtual[posicao]):null, vez=chave+ordemAtual.join()+posicao;
-  if(registro&&registro.vez===vez) return;
+  let det=chave?detalheAtual():"";
+  if(registro&&registro.vez===vez){
+    if(registro.det!==det){ acumular(); registro.det=det; }
+    return;
+  }
   anotar();
-  registro=chave?{chave,vez,desde:document.hidden?0:Date.now(),soma:0,gravado:0,contado:false}:null;
+  registro=chave?{chave,vez,desde:document.hidden?0:Date.now(),soma:0,gravado:0,contado:false,det,partes:{}}:null;
   manterAcesa();
 }
 
+function acumular(){
+  if(!registro.desde) return;
+  // Intervalos grandes demais são o aparelho dormindo, não estudo
+  let mais=Math.min(30,Math.max(0,(Date.now()-registro.desde)/1000),MAXIMO-registro.soma);
+  registro.soma+=mais;
+  registro.partes[registro.det]=(registro.partes[registro.det]||0)+mais;
+  registro.desde=document.hidden?0:Date.now();
+}
 function anotar(){
   if(!registro) return;
-  if(registro.desde){
-    // Intervalos grandes demais são o aparelho dormindo, não estudo
-    registro.soma=Math.min(MAXIMO,registro.soma+Math.min(30,Math.max(0,(Date.now()-registro.desde)/1000)));
-    registro.desde=document.hidden?0:Date.now();
-  }
+  acumular();
   let novo=Math.round(registro.soma)-registro.gravado;
   if(registro.soma<MINIMO||novo<1) return;
   let h=lerHistorico(), dia=diaLocal(new Date());
   let d=h.dias[dia]=h.dias[dia]||{}, a=d[registro.chave]=d[registro.chave]||[0,0];
   if(!registro.contado){ a[0]++; registro.contado=true; }
   a[1]+=novo; registro.gravado+=novo;
+  Object.entries(registro.partes).forEach(([k,x])=>{ if(k&&x>=.5){ a[2]=a[2]||{}; a[2][k]=(a[2][k]||0)+Math.round(x); } });
+  registro.partes={};
   let [,familia,id]=registro.chave.split("|")[0].split(":");
   if(familia==="minhas"){ let c=colecoes.find(x=>x.id===id); if(c) h.nomes[id]=c.nome; }
   try{ localStorage.setItem(CHAVE_HIST,JSON.stringify(h)); }catch(e){}
@@ -1136,9 +1186,10 @@ function duracao(s){
 function desenharEvolucao(){
   let h=lerHistorico(), limite="";
   if(evDias){ let d=new Date(); d.setDate(d.getDate()-evDias+1); limite=diaLocal(d); }
-  let dias=Object.keys(h.dias).filter(d=>d>=limite), assuntos={}, tons={}, total=0, estudadas=new Set();
-  dias.forEach(d=>Object.entries(h.dias[d]).forEach(([k,[v,s]])=>{
+  let dias=Object.keys(h.dias).filter(d=>d>=limite).sort(), assuntos={}, tons={}, detalhes={}, total=0, estudadas=new Set();
+  dias.forEach(d=>Object.entries(h.dias[d]).forEach(([k,[v,s,det]])=>{
     let [a,n]=k.split("|");
+    Object.entries(det||{}).forEach(([g,x])=>{ let y=detalhes[a]=detalhes[a]||{}; y[g]=(y[g]||0)+x; });
     let x=assuntos[a]=assuntos[a]||[0,0]; x[0]+=v; x[1]+=s;
     total+=s; estudadas.add(n);
     let t=tons[a]=tons[a]||{}, y=t[n]=t[n]||[0,0]; y[0]+=v; y[1]+=s;
@@ -1146,12 +1197,12 @@ function desenharEvolucao(){
   el("evPeriodo").setAttribute("aria-label",T("evPeriodo"));
   el("evPeriodo").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.dias)===evDias)));
   el("evVazio").hidden=dias.length>0;
-  el("evDados").hidden=dias.length===0;
+  el("evDados").hidden=el("evCompartilhar").hidden=dias.length===0;
   el("evApagar").hidden=Object.keys(h.dias).length===0;
   el("evApagar").textContent=T(apagarHist?"edConfirma":"evApagar");
   if(!dias.length) return;
 
-  el("evResumo").innerHTML=[[duracao(total),"evTempo"],[dias.length,"evDias"],[estudadas.size+"/12","evTons"]].map(([n,r])=>"<div><b>"+n+"</b><span>"+T(r)+"</span></div>").join("");
+  el("evResumo").innerHTML=[[duracao(total),"evTempo"],[dias.length,dias.length===1?"evDia":"evDias"],[estudadas.size+"/12","evTons"]].map(([n,r])=>"<div><b>"+n+"</b><span>"+T(r)+"</span></div>").join("");
 
   let ordem=Object.keys(assuntos).sort((a,b)=>assuntos[b][1]-assuntos[a][1]);
   if(!assuntos[evFiltro]) evFiltro="";
@@ -1168,7 +1219,7 @@ function desenharEvolucao(){
     return {nome,vezes:v[0],seg:v[1]};
   }).sort((a,b)=>semitomDe(a.nome)-semitomDe(b.nome));
   let maior=Math.max(...linhas.map(l=>l.seg)), media=linhas.reduce((t,l)=>t+l.seg,0)/12;
-  let barra=(rotulo,v,s,m)=>"<li"+(s?"":" class='zero'")+"><b>"+seguro(rotulo)+"</b><i style='--v:"+Math.round(s/m*100)+"%'></i><small>"+(s?duracao(s)+" • "+v+"×":"–")+"</small></li>";
+  let barra=(rotulo,v,s,m)=>"<li"+(s?"":" class='zero'")+"><b>"+seguro(rotulo)+"</b><i style='--v:"+Math.round(s/m*100)+"%'></i><small>"+(s?duracao(s)+(v?" • "+v+"×":""):"–")+"</small></li>";
   el("evTons").innerHTML=linhas.map(l=>barra(l.nome,l.vezes,l.seg,maior)).join("");
   let pouco=linhas.filter(l=>l.seg<media*.5).sort((a,b)=>a.seg-b.seg), muito=linhas.filter(l=>l.seg>media*1.5).sort((a,b)=>b.seg-a.seg).slice(0,4);
   [["evMenos",pouco],["evMais",muito]].forEach(([id,l])=>{
@@ -1181,11 +1232,157 @@ function desenharEvolucao(){
   let falta=["acordes","arpejos","escalas"].map(k=>[k,["maior","natural","harmonica","melodica"].filter(m=>!assuntos[k+":tonal:"+m])]).filter(x=>x[1].length);
   el("evFalta").hidden=!falta.length;
   el("evFalta").innerHTML=T("evFalta")+":"+falta.map(([k,l])=>"<br><b>"+T(k)+":</b> "+l.map(m=>nomeDoAssunto(k+":tonal:"+m,{}).split(" • ")[1].toLowerCase()).join(", ")).join("");
+
+  // Graus e tipo de acorde, só com um assunto escolhido
+  let det=detalhes[evFiltro]||{}, porGrau={}, tipos={t:0,q:0};
+  Object.entries(det).forEach(([k,x])=>{
+    let g=parseInt(k), t=k.slice(-1);
+    if(g>=0) porGrau[g]=(porGrau[g]||0)+x;
+    if(t==="t"||t==="q") tipos[t]+=x;
+  });
+  let graus=Object.keys(porGrau).length ? nomesDosGraus(evFiltro).map((nome,g)=>({nome,seg:porGrau[g]||0})) : [];
+  el("evDica").hidden=!!evFiltro;
+  el("evDetalhe").hidden=!graus.length&&!(tipos.t+tipos.q);
+  el("evDetalhe").firstElementChild.hidden=!graus.length;
+  el("evGraus").innerHTML=graus.map(x=>barra(x.nome,0,x.seg,Math.max(...graus.map(k=>k.seg)))).join("");
+  let textoTipos=[["triade",tipos.t],["tetrade",tipos.q]].filter(x=>x[1]).map(([k,x])=>[T(k),duracao(x)]);
+  el("evTipos").innerHTML=textoTipos.map(([a,b])=>"<b>"+a+":</b> "+b).join(" • ");
+
+  relatorio={dias,total,tons:estudadas.size,filtro:evFiltro?nomeDoAssunto(evFiltro,h.nomes):T("evFiltro"),linhas,pouco,muito,graus,textoTipos,
+    assuntos:ordem.map(a=>({nome:nomeDoAssunto(a,h.nomes),vezes:assuntos[a][0],seg:assuntos[a][1]})),
+    falta:falta.map(([k,l])=>T(k)+": "+l.map(m=>nomeDoAssunto(k+":tonal:"+m,{}).split(" • ")[1].toLowerCase()).join(", "))};
 }
+
+function nomesDosGraus(assunto){
+  let [forma,f,x]=assunto.split(":"), numeros=n=>Array.from({length:n},(_,i)=>String(i+1));
+  if(f==="barry") return GRAUS_BARRY;
+  if(f==="pentas") return numeros(5);
+  if(f==="messiaen") return numeros(MESSIAEN[x][0].filter(n=>n<MESSIAEN[x][1]).length);
+  if(f==="minhas"){ let c=colecoes.find(k=>k.id===x); return c&&c.serie?T("formas").split("|"):numeros(c?c.ints.length:12); }
+  if(forma!=="escalas") return GRAUS;
+  let tipo=escolha.tipo, menor=menorModo;
+  escolha.tipo=x==="maior"?"maior":"menor"; menorModo=x==="maior"?menor:x;
+  let nomes=GRAUS.map((g,i)=>g+" • "+nomeDoModo(i));
+  escolha.tipo=tipo; menorModo=menor;
+  return nomes;
+}
+
+// Imagem para compartilhar, desenhada com o mesmo relatório que está na tela
+let relatorio=null, imagemPronta=null;
+const CHAVE_NOME="sorteador_nome_v1";
+function desenharImagem(nome){
+  let R=relatorio, L=1080, m=70, y=0, c=document.createElement("canvas"), x=c.getContext("2d"), fonte="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+  let texto=(t,px,py,tam,cor,peso,lado)=>{ x.font=(peso||400)+" "+tam+"px "+fonte; x.fillStyle=cor; x.textAlign=lado||"left"; x.fillText(t,px,py); };
+  let caixa=(px,py,w,h,r,cor)=>{ x.fillStyle=cor; x.beginPath(); x.moveTo(px+r,py); x.arcTo(px+w,py,px+w,py+h,r); x.arcTo(px+w,py+h,px,py+h,r); x.arcTo(px,py+h,px,py,r); x.arcTo(px,py,px+w,py,r); x.fill(); };
+  let cortar=(t,larg,tam,peso)=>{ x.font=(peso||400)+" "+tam+"px "+fonte; if(x.measureText(t).width<=larg) return t; while(t.length>1&&x.measureText(t+"…").width>larg) t=t.slice(0,-1); return t+"…"; };
+  let quebrar=(t,larg,tam)=>{ x.font="400 "+tam+"px "+fonte; let l=[], a=""; t.split(" ").forEach(p=>{ let b=a?a+" "+p:p; if(a&&x.measureText(b).width>larg){ l.push(a); a=p; } else a=b; }); return a?l.concat(a):l; };
+  let azul="#cde3fe", mudo="#94a3b8", claro="#f8fafc", laranja="#f59e0b";
+  let pintar=()=>{
+    y=70;
+    x.save(); x.translate(m,y-18); x.scale(1.05,1.05);
+    document.querySelectorAll("#cabecalho h1 path").forEach(p=>{ x.fillStyle=p.getAttribute("fill"); x.fill(new Path2D(p.getAttribute("d"))); });
+    x.restore();
+    let data=d=>d.split("-").reverse().join("/");
+    let periodo=R.dias[0]===R.dias[R.dias.length-1]?data(R.dias[0]):data(R.dias[0])+" – "+data(R.dias[R.dias.length-1]);
+    texto(T("evImagem"),L-m,y+20,34,azul,600,"right");
+    texto(periodo,L-m,y+62,28,mudo,400,"right");
+    y+=110;
+    if(nome){ texto(cortar(nome,L-2*m,44,600),m,y+48,44,claro,600); y+=78; }
+    caixa(m,y,L-2*m,150,24,"#1e293b");
+    [[duracao(R.total),"evTempo"],[R.dias.length,R.dias.length===1?"evDia":"evDias"],[R.tons+"/12","evTons"]].forEach(([n,r],i)=>{ let cx=m+(L-2*m)*(i+.5)/3; texto(String(n),cx,y+72,50,azul,600,"center"); texto(T(r),cx,y+114,27,mudo,400,"center"); });
+    y+=205;
+    let titulo=t=>{ texto(cortar(t,L-2*m,34,600),m,y,34,claro,600); y+=26; };
+    titulo(T("evPorTom")+" • "+R.filtro);
+    let topo=Math.max(...R.linhas.map(l=>l.seg));
+    R.linhas.forEach(l=>{
+      y+=44;
+      texto(l.nome,m,y,29,l.seg?claro:laranja,600);
+      caixa(m+100,y-20,560,20,10,"#1e293b");
+      if(l.seg) caixa(m+100,y-20,Math.max(20,560*l.seg/topo),20,10,"#3b82f6");
+      texto(l.seg?duracao(l.seg)+" • "+l.vezes+"×":"–",L-m,y,27,mudo,400,"right");
+    });
+    y+=24;
+    [["evMenos",R.pouco,laranja],["evMais",R.muito,claro]].forEach(([id,l,cor])=>{ if(l.length) quebrar(T(id)+": "+l.map(k=>k.nome).join(", "),L-2*m,29).forEach(t=>{ y+=42; texto(t,m,y,29,cor,400); }); });
+    y+=80;
+    let lista=(itens)=>{ let t=Math.max(...itens.map(a=>a.seg)); itens.forEach(a=>{ y+=40; texto(cortar(a.nome,620,29,600),m,y,29,a.seg?claro:laranja,600); texto(a.seg?duracao(a.seg)+(a.vezes?" • "+a.vezes+"×":""):"–",L-m,y,27,mudo,400,"right"); caixa(m,y+14,L-2*m,14,7,"#1e293b"); if(a.seg) caixa(m,y+14,Math.max(14,(L-2*m)*a.seg/t),14,7,"#3b82f6"); y+=34; }); };
+    if(R.graus.length){ titulo(T("evGraus")+" • "+R.filtro); lista(R.graus); y+=66; }
+    titulo(T("evAssuntos")); lista(R.assuntos.slice(0,10));
+    if(R.falta.length){ y+=50; texto(T("evFalta")+":",m,y,29,mudo,400); R.falta.forEach(f=>quebrar(f,L-2*m,28).forEach(t=>{ y+=40; texto(t,m,y,28,azul,400); })); }
+    y+=90;
+    for(let i=0;i<12;i++) caixa(L/2-87+i*15,y+(i===6?0:12),9,i===6?60:48,4.5,i===6?laranja:claro);
+    texto("12tons",L/2,y+100,32,claro,500,"center");
+    y+=150;
+  };
+  c.width=L; c.height=10; pintar();          // primeira passada só mede a altura
+  c.height=Math.ceil(y); x.fillStyle="#0f172a"; x.fillRect(0,0,L,c.height); pintar();
+  return c;
+}
+function prepararImagem(){
+  desenharImagem(el("evNome").value.trim()).toBlob(b=>{
+    if(!b) return;
+    imagemPronta=new File([b],"sortom-evolucao.png",{type:"image/png"});
+    let antigo=el("evImagem").src; el("evImagem").src=URL.createObjectURL(b);
+    if(antigo.startsWith("blob:")) URL.revokeObjectURL(antigo);
+    let pode=false; try{ pode=!!navigator.canShare&&navigator.canShare({files:[imagemPronta]}); }catch(e){}
+    el("evEnviar").hidden=!pode;
+    el("evBaixar").className=pode?"":"principal";
+  },"image/png");
+}
+function baixar(arquivo){
+  let a=document.createElement("a"), u=URL.createObjectURL(arquivo);
+  a.href=u; a.download=arquivo.name; document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),10000);
+}
+el("evCompartilhar").addEventListener("click",()=>{
+  try{ el("evNome").value=localStorage.getItem(CHAVE_NOME)||""; }catch(e){}
+  prepararImagem();
+  el("evEnvio").showModal();
+});
+el("evNome").addEventListener("input",()=>{ try{ localStorage.setItem(CHAVE_NOME,el("evNome").value.trim()); }catch(e){} prepararImagem(); });
+el("evEnviar").addEventListener("click",()=>{ if(imagemPronta) navigator.share({files:[imagemPronta]}).catch(()=>{}); });
+el("evBaixar").addEventListener("click",()=>{ if(imagemPronta) baixar(imagemPronta); });
+
+// Cópia de segurança: histórico e coleções. Restaurar só acrescenta, nunca apaga nem soma duas vezes
+el("evSalvar").addEventListener("click",()=>{
+  anotar();
+  baixar(new File([JSON.stringify({app:"sortom",versao:1,historico:lerHistorico(),colecoes})],"sortom-copia-"+diaLocal(new Date())+".json",{type:"application/json"}));
+});
+el("evRestaurar").addEventListener("click",()=>el("evArquivo").click());
+el("evArquivo").addEventListener("change",async()=>{
+  let arq=el("evArquivo").files[0], d=null;
+  el("evArquivo").value="";
+  if(!arq) return;
+  try{ d=JSON.parse(await arq.text()); }catch(e){}
+  if(!d||d.app!=="sortom"||!d.historico||typeof d.historico.dias!=="object"){ el("evAviso").textContent=T("evInvalida"); return; }
+  let h=lerHistorico(), num=n=>Number.isFinite(n)&&n>0?Math.round(n):0, trocas={};
+  (Array.isArray(d.colecoes)?d.colecoes:[]).forEach(c=>{
+    if(!c||typeof c.id!=="string"||!/^c[a-z0-9]+$/.test(c.id)||typeof c.nome!=="string"||!notasValidas(c.ints,c.serie)) return;
+    let igual=colecoes.find(k=>k.id===c.id||mesma(k,c));
+    if(igual) trocas[c.id]=igual.id;
+    else colecoes.push({id:c.id,nome:c.nome.slice(0,40),ints:c.ints,serie:!!c.serie});
+  });
+  Object.entries(d.historico.dias||{}).forEach(([dia,itens])=>{
+    if(!/^\d{4}-\d\d-\d\d$/.test(dia)||!itens||typeof itens!=="object") return;
+    Object.entries(itens).forEach(([k,v])=>{
+      let p=/^(acordes|arpejos|escalas):(tonal|barry|pentas|messiaen|minhas):([a-z0-9]+)\|(\d+)$/.exec(k);
+      if(!p||!Array.isArray(v)||Number(p[4])>11||!assuntoValido(p[2],p[3])) return;
+      let chave=p[2]==="minhas"&&trocas[p[3]]?k.replace(p[3],trocas[p[3]]):k, a=h.dias[dia]=h.dias[dia]||{}, atual=a[chave];
+      if(atual&&atual[1]>=num(v[1])) return;
+      let det={}; Object.entries(v[2]||{}).forEach(([g,x])=>{ if(/^(\d{1,2})?[tq]?$/.test(g)&&g) det[g]=num(x); });
+      a[chave]=[num(v[0]),num(v[1]),det];
+    });
+  });
+  Object.entries(d.historico.nomes||{}).forEach(([id,n])=>{ if(typeof n==="string"&&!h.nomes[id]) h.nomes[id]=n.slice(0,40); });
+  try{ localStorage.setItem(CHAVE_HIST,JSON.stringify(h)); localStorage.setItem(CHAVE_COLECOES,JSON.stringify(colecoes)); }catch(e){}
+  aplicar(); desenhar();
+  el("evAviso").textContent=T("evRestaurada");
+});
+const assuntoValido=(f,x)=>f==="tonal"?["maior","natural","harmonica","melodica"].includes(x):f==="barry"?["maior","menor"].includes(x):f==="pentas"?PENTAS.hasOwnProperty(x):f==="messiaen"?MESSIAEN.hasOwnProperty(x):true;
 el("abas").addEventListener("click",e=>{
   let b=e.target.closest("button");
   if(!b||b.dataset.aba===tela) return;
   apagarHist=false;
+  el("evAviso").textContent="";
   tela=b.dataset.aba;
   desenhar();
   try{
