@@ -1098,7 +1098,7 @@ function trocarIdioma(novo){
 })();
 
 // Guia rápido: abre sempre, até a pessoa pedir para não abrir mais.
-// Não abre se houver um ciclo pela metade.
+// Abre mesmo com um ciclo pela metade: ao fechar o guia, o ciclo está lá, no mesmo ponto.
 (function(){
   const CHAVE_GUIA="sorteador_guia_off_v1";
   let passo=0, desligado=false;
@@ -1170,7 +1170,7 @@ function trocarIdioma(novo){
     if(dx<0){ if(passo<TEXTOS[idioma].guia.length-1) ir(passo+1); } else ir(passo-1);
   });
 
-  if(!desligado && ordemAtual.length===0) abrir();
+  if(!desligado) abrir();
 })();
 
 // Abertura: some sozinha; um toque pula
