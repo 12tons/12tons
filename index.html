@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sorteador de Tonalidades</title>
 
 <style>
@@ -30,7 +31,7 @@ button {
 
 button:hover { background: #eceff1; }
 
-.ativo {
+.ativo, .ativo:hover {
   background: #2b2b2b;
   color: white;
 }
@@ -104,6 +105,20 @@ button:hover { background: #eceff1; }
 .acorde:not(:last-child) {
   border-right: 1px solid #d6dde5;
 }
+
+/* Telas menores: tônica à esquerda e os 7 acordes em duas fileiras (4 + 3) */
+@media (max-width: 1000px) {
+  .linha { grid-template-columns: 90px repeat(4, minmax(0, 1fr)); }
+  .tonica { grid-row: span 2; display: flex; align-items: center; }
+  .acorde { font-size: 20px; padding: 8px 2px; }
+  .acorde:nth-child(5) { border-right: none; }
+}
+
+@media (max-width: 600px) {
+  .linha { grid-template-columns: 52px repeat(4, minmax(0, 1fr)); padding: 8px 4px; }
+  .tonica { font-size: 18px; padding: 8px 4px; }
+  .acorde { font-size: clamp(12px, 3.7vw, 14px); }
+}
 </style>
 </head>
 
@@ -148,23 +163,20 @@ button:hover { background: #eceff1; }
 
 const ciclo = ["C","G","D","A","E","B","F#","Db","Ab","Eb","Bb","F"];
 
+// Nos menores, C#m e G#m no lugar de Dbm e Abm (Dbm não tem armadura usual)
+const cicloMenor = ["Cm","Gm","Dm","Am","Em","Bm","F#m","C#m","G#m","Ebm","Bbm","Fm"];
+
+// Positivo = sustenidos, negativo = bemóis
 const armaduras = {
-  "C":{tipo:"n",qtd:0},
-  "G":{tipo:"#",qtd:1},
-  "D":{tipo:"#",qtd:2},
-  "A":{tipo:"#",qtd:3},
-  "E":{tipo:"#",qtd:4},
-  "B":{tipo:"#",qtd:5},
-  "F#":{tipo:"#",qtd:6},
-  "Db":{tipo:"b",qtd:5},
-  "Ab":{tipo:"b",qtd:4},
-  "Eb":{tipo:"b",qtd:3},
-  "Bb":{tipo:"b",qtd:2},
-  "F":{tipo:"b",qtd:1}
+  "C":0, "G":1, "D":2, "A":3, "E":4, "B":5, "F#":6,
+  "Db":-5, "Ab":-4, "Eb":-3, "Bb":-2, "F":-1,
+  "Am":0, "Em":1, "Bm":2, "F#m":3, "C#m":4, "G#m":5,
+  "Ebm":-6, "Bbm":-5, "Fm":-4, "Cm":-3, "Gm":-2, "Dm":-1
 };
 
 let tipoAcorde="tetrade";
 let listaAtual=[];
+let ordemAtual=[];
 let embaralhadas=[];
 let modo="quintas";
 let menorModo="natural";
@@ -180,6 +192,7 @@ function setAcorde(t){
   tipoAcorde=t;
   limparAtivos(["btn-triade","btn-tetrade"]);
   document.getElementById("btn-"+t).classList.add("ativo");
+  desenharTabela();
 }
 
 function selecionar(t){
@@ -189,7 +202,7 @@ function selecionar(t){
     listaAtual=ciclo.slice();
     document.getElementById("submenuMenor").style.display="none";
   } else {
-    listaAtual=ciclo.map(n=>n+"m");
+    listaAtual=cicloMenor.slice();
     document.getElementById("submenuMenor").style.display="block";
   }
 
@@ -207,6 +220,7 @@ function setMenorModo(m){
   menorModo=m;
   limparAtivos(["btn-natural","btn-harmonica","btn-melodica"]);
   document.getElementById("btn-"+m).classList.add("ativo");
+  desenharTabela();
 }
 
 function embaralhar(a){
@@ -214,6 +228,7 @@ function embaralhar(a){
     let j=Math.floor(Math.random()*(i+1));
     [a[i],a[j]]=[a[j],a[i]];
   }
+  return a;
 }
 
 function iniciar(){
@@ -223,59 +238,36 @@ function iniciar(){
 
 function resetar(){
   iniciar();
+  ordemAtual=[];
   document.getElementById("ordem").innerText="—";
   document.getElementById("ciclo").innerHTML="";
   document.getElementById("armadura").innerText="";
 }
 
 function mostrarArmadura(t){
-  let base=t.replace("m","");
-  let arm=armaduras[base];
-  if(!arm){document.getElementById("armadura").innerText="";return;}
-  let s=arm.tipo==="#"?"♯":"♭";
-  document.getElementById("armadura").innerText = arm.qtd===0?"sem acidentes":s.repeat(arm.qtd);
+  let qtd=armaduras[t];
+  document.getElementById("armadura").innerText =
+    qtd===0 ? "sem acidentes" : (qtd>0?"♯":"♭").repeat(Math.abs(qtd));
 }
 
-function corrigirEnarmonia(n){
-  return n
-    .replace("E#","F")
-    .replace("B#","C")
-    .replace("Cb","B")
-    .replace("Fb","E");
+function semitomDe(nome){
+  let s=semitons[nome[0]];
+  if(nome.includes("#")) s++;
+  if(nome.includes("b")) s--;
+  return (s+12)%12;
 }
 
-function nota(letra, alvo, usarBemol){
-  let base=semitons[letra];
-  if(base%12===alvo) return letra;
-  if(usarBemol){
-    if((base+11)%12===alvo) return letra+"b";
-    if((base+1)%12===alvo) return letra+"#";
-  } else {
-    if((base+1)%12===alvo) return letra+"#";
-    if((base+11)%12===alvo) return letra+"b";
-  }
-  return letra;
+// Mantém a letra do grau e põe os acidentes necessários (inclusive dobrados)
+function nota(letra, alvo){
+  let dif=(alvo-semitons[letra]+12)%12;
+  if(dif>6) dif-=12;
+  return letra+(dif>0?"#":"b").repeat(Math.abs(dif));
 }
 
 function escala(t,ints){
-  let base=t.replace("m","");
-  let l=base[0];
-  let idx=letras.indexOf(l);
-
-  let usarBemol = armaduras[base]?.tipo==="b";
-
-  let semi=semitons[l];
-  if(base.includes("#")) semi++;
-  if(base.includes("b")) semi--;
-  semi=(semi+12)%12;
-
-  let esc=[];
-  for(let i=0;i<7;i++){
-    let letra=letras[(idx+i)%7];
-    let alvo=(semi+ints[i])%12;
-    esc.push(corrigirEnarmonia(nota(letra,alvo,usarBemol)));
-  }
-  return esc;
+  let idx=letras.indexOf(t[0]);
+  let semi=semitomDe(t);
+  return ints.map((n,i)=>nota(letras[(idx+i)%7],(semi+n)%12));
 }
 
 function campo(t){
@@ -286,54 +278,44 @@ function campo(t){
   const mel=[0,2,3,5,7,9,11];
 
   let e;
+  let triade=tipoAcorde==="triade";
 
   if(!t.includes("m")){
     e=escala(t,maior);
+    if(triade) return [e[0],e[1]+"m",e[2]+"m",e[3],e[4],e[5]+"m",e[6]+"°"];
     return [e[0]+"7M",e[1]+"m7",e[2]+"m7",e[3]+"7M",e[4]+"7",e[5]+"m7",e[6]+"ø"];
   }
 
   if(menorModo==="natural"){
     e=escala(t,nat);
+    if(triade) return [e[0]+"m",e[1]+"°",e[2],e[3]+"m",e[4]+"m",e[5],e[6]];
     return [e[0]+"m7",e[1]+"ø",e[2]+"7M",e[3]+"m7",e[4]+"m7",e[5]+"7M",e[6]+"7"];
   }
 
   if(menorModo==="harmonica"){
     e=escala(t,har);
+    if(triade) return [e[0]+"m",e[1]+"°",e[2]+"(#5)",e[3]+"m",e[4],e[5],e[6]+"°"];
     return [e[0]+"m(7M)",e[1]+"ø",e[2]+"7M(#5)",e[3]+"m7",e[4]+"7",e[5]+"7M",e[6]+"°"];
   }
 
   if(menorModo==="melodica"){
     e=escala(t,mel);
+    if(triade) return [e[0]+"m",e[1]+"m",e[2]+"(#5)",e[3],e[4],e[5]+"°",e[6]+"°"];
     return [e[0]+"m7M6",e[1]+"m7",e[2]+"maj7(#5)",e[3]+"7(#11)",e[4]+"7(b13)",e[5]+"ø",e[6]+"ø"];
   }
 }
 
 function gerarCiclo(t){
 
+  // A tonalidade sorteada vem primeiro; as outras 11, em ordem aleatória
   if(modo==="random"){
-    return embaralhar(listaAtual.slice());
+    return [t].concat(embaralhar(listaAtual.filter(n=>n!==t)));
   }
 
   if(modo==="cromaticoAsc"||modo==="cromaticoDesc"){
-
-    const sharp=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
-    const flat=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
-
-    let base=t.replace("m","");
-    let usarBemol=armaduras[base]?.tipo==="b";
-    let crom=usarBemol?flat:sharp;
-
-    let idx=crom.indexOf(base);
-    if(idx===-1){crom=sharp;idx=crom.indexOf(base);}
-
-    let out=[];
-    for(let i=0;i<12;i++){
-      let pos=modo==="cromaticoAsc"?(idx+i)%12:(idx-i+12)%12;
-      let n=crom[pos];
-      if(t.includes("m")) n+="m";
-      out.push(corrigirEnarmonia(n));
-    }
-    return out;
+    let crom=listaAtual.slice().sort((a,b)=>semitomDe(a)-semitomDe(b));
+    let idx=crom.indexOf(t);
+    return crom.map((_,i)=>crom[modo==="cromaticoAsc"?(idx+i)%12:(idx-i+12)%12]);
   }
 
   let i=listaAtual.indexOf(t);
@@ -351,14 +333,17 @@ function sortear(){
 
   let t=embaralhadas.pop();
 
-  let ordemAtual = gerarCiclo(t);
+  ordemAtual = gerarCiclo(t);
   document.getElementById("ordem").innerText = ordemAtual.join(" → ");
 
   mostrarArmadura(t);
+  desenharTabela();
+}
 
+function desenharTabela(){
   let html="";
   ordemAtual.forEach(function(ton){
-    let acordes=campo(ton).map(a=>"<div class='acorde'>"+a+"</div>").join("");
+    let acordes=campo(ton).map(a=>"<div class='acorde'>"+a.replace("(","<wbr>(")+"</div>").join("");
     html+="<div class='linha'><div class='tonica'>"+ton+"</div>"+acordes+"</div>";
   });
 
