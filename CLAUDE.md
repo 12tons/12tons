@@ -16,6 +16,7 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
 - `sw.js`: uso offline. Busca na internet primeiro; só mudar a versão do cache ao mudar o próprio `sw.js`,
   a lista de arquivos ou os ícones.
 - `manifest.json`, `icon-*.png`, `apple-touch-icon.png`, `icon.svg` (desenho original do ícone).
+- `testes/`: testes automáticos (ver "Como testar"). Não fazem parte do app.
 - `README.md`: é a página de perfil do GitHub da conta 12tons, não a documentação do app.
 
 ## Cuidados
@@ -68,6 +69,10 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
 - Evolução: conta um tom depois de 10 s nele, até 10 min por vez, sem somar o aparelho dormindo ou o app em
   segundo plano. Guarda também o grau e se era tríade ou tétrade. Gera imagem para compartilhar e tem cópia
   de segurança (histórico e coleções); restaurar só acrescenta.
+- Só os que faltam: a opção "Quais tons" aparece quando o assunto escolhido tem histórico e algum tom recebeu
+  menos da metade da média, no período marcado na Evolução (mesma regra da dica de lá). Sorteia um ciclo só com
+  esses tons, na ordem escolhida. Na Evolução, com um assunto filtrado, "Estudar os que faltam" começa direto.
+  Quando tudo se equilibra, a opção some e volta a sortear os 12.
 - Durante o estudo, a tela não apaga sozinha.
 - Feedback: perguntas dentro do app, nos 6 idiomas, enviadas para **um** formulário do Google, "Feedback 12tons",
   que serve para todos os apps do dono (campo App). Tipo e aparelho vão sempre em português. O envio direto
@@ -75,16 +80,19 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
   preenchido. O Mustimer ainda usa seis formulários; o dono decide depois se muda para este.
 
 ## Como testar
-- Servir a pasta por HTTP (`python3 -m http.server`), não abrir o arquivo direto: em `file://` o
-  localStorage às vezes não persiste ao recarregar.
+- `python3 testes/rodar.py` roda tudo em cerca de 2 minutos; `python3 testes/rodar.py som retomar` roda só esses.
+  Precisa de Python com `playwright`, do Chrome e, para o som, de `numpy`. Rodar **antes de pedir o ok para
+  publicar**. `SORTOM_FOTOS=pasta` guarda fotos das telas.
+- Função nova ganha um `testes/teste_*.py`. Se um teste falhar porque o app mudou de propósito, atualizar o teste.
+- Os testes não têm acesso à internet, para não mandar respostas falsas para a planilha do dono.
+- Para testar à mão, servir a pasta por HTTP (`python3 -m http.server`), não abrir o arquivo direto: em
+  `file://` o localStorage às vezes não persiste ao recarregar.
 - Ao mexer na partitura, conferir por programa as notas desenhadas (posição, armadura e acidentes) contra a
   teoria, em todos os tons, escalas, graus e instrumentos. Ao mexer no som, conferir que os 17 instrumentos
   soam as mesmas notas que o piano.
-- Nos testes, interceptar `docs.google.com` para não mandar respostas falsas para a planilha do dono.
 - Conferir os 6 idiomas em telas de 320, 360 e 390 px.
 
 ## Ideias para depois
-- "Sortear só os que faltam", usando a Evolução.
 - Integração com o Mustimer (o dono ainda está pensando).
 - Escalas de dominante do Barry Harris (7 diminuta e 7♭5 diminuta).
 - Separar os saxofones, que hoje estão em duplas (soprano/tenor e alto/barítono).
