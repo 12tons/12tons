@@ -102,9 +102,10 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
   preenchido. O Mustimer ainda usa seis formulários; o dono decide depois se muda para este.
 
 ## Como testar
-- `python3 testes/rodar.py` roda tudo em cerca de 2 minutos; `python3 testes/rodar.py som retomar` roda só esses.
+- `python3 testes/rodar.py` roda tudo em cerca de 4 minutos; `python3 testes/rodar.py som retomar` roda só esses.
   Precisa de Python com `playwright`, do Chrome e, para o som, de `numpy`. Rodar **antes de pedir o ok para
   publicar**. `SORTOM_FOTOS=pasta` guarda fotos das telas.
+- `testes/teste_uso_aleatorio.py 0 40` faz milhares de toques ao acaso: bom antes de lançamentos.
 - Função nova ganha um `testes/teste_*.py`. Se um teste falhar porque o app mudou de propósito, atualizar o teste.
 - Os testes não têm acesso à internet, para não mandar respostas falsas para a planilha do dono.
 - Para testar à mão, servir a pasta por HTTP (`python3 -m http.server`), não abrir o arquivo direto: em

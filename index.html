@@ -91,7 +91,8 @@ header p { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
 .seg .larga { grid-column: 1 / -1; }
 .links { display: grid; grid-template-columns: 1fr 1fr; }
 .links button { text-align: left; }
-.links button:nth-child(even) { text-align: right; }
+.links button:nth-child(even), .links button[hidden] + button { text-align: right; }
+.links button[hidden] + button + button { text-align: left; }
 .links button { background: none; border: none; color: #93c5fd; font-size: 0.88rem; min-height: 44px; padding: 0 2px; }
 #semColecao { font-size: 0.9rem; line-height: 1.45; }
 #editor input, #editorProg input, #evNome { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-light); border-radius: 10px; margin-bottom: 16px; }
@@ -698,10 +699,10 @@ pt: {
   pular:'Pular', voltar:'Anterior', avancar:'Próximo', pronto:'Começar', naoAbrir:'Não abrir mais ao iniciar',
   aviso:'Combinado! Se quiser rever o guia mais tarde, é só tocar neste botão.', entendi:'Entendi',
   guia:[
-    ['Um tom de cada vez','<p>Pratique acordes, escalas ou uma música nos <strong>12 tons</strong>.</p><p>O app mostra só a tonalidade atual, com a armadura e o campo harmônico. As próximas ficam escondidas, para você pensar em cada uma quando ela chegar.</p>'],
+    ['Um tom de cada vez','<p>Pratique acordes, escalas, progressões ou uma música nos <strong>12 tons</strong>.</p><p>O app mostra só a tonalidade atual, com a armadura e o campo harmônico. As próximas ficam escondidas, para você pensar em cada uma quando ela chegar.</p>'],
     ['Escolha o que estudar','<ul><li><strong>Acordes, arpejos ou escalas</strong>, com tríades, tétrades, modos, pentatônicas, Barry Harris, Messiaen ou suas próprias coleções de notas.</li><li><strong>Progressões:</strong> ii–V–I, blues ou as suas, com condução de vozes.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li><li><strong>Instrumento:</strong> a partitura já sai transposta para ele.</li></ul>'],
     ['Com ou sem sorteio','<ul><li><strong>Sorteado:</strong> o app sorteia o tom em que o ciclo começa.</li><li><strong>Eu escolho:</strong> você marca o tom inicial e segue a ordem a partir dele, sem sorteio.</li><li><strong>Só os que faltam:</strong> aparece quando você já tem histórico no assunto e sorteia apenas os tons menos estudados.</li></ul>'],
-    ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As 12 barras mostram quanto falta.</p><p>Em arpejos e escalas, toque em um grau (I, II, III…) para ver e ouvir.</p><p>Se fechar o app no meio, é só tocar em <strong>Retomar</strong> quando voltar.</p>']
+    ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As barras mostram quanto falta.</p><p>Em arpejos e escalas, toque em um grau (I, II, III…) para ver e ouvir.</p><p>Se fechar o app no meio, é só tocar em <strong>Retomar</strong> quando voltar. A aba <strong>Evolução</strong> guarda o que você já estudou.</p>']
   ]
 },
 en: {
@@ -709,7 +710,7 @@ en: {
   progEscala:"Chords from the minor scale",
   minhasProgs:"My progressions", suaProg:"Your progression", novaProg:"+ New progression", edNovaProg:"New progression", edEditarProg:"Edit progression", edProgRepetida:"A progression with this name already exists.", edProgPadrao:"Progression {n}", edApagarProg:"Delete progression", progMaior:"Major", progMenor:"Minor", progTom:"Key", progAjudaNotas:"Tap the notes to add chords. Build it in {n}; the app transposes it to all 12 keys.", progPoucos:"Add at least two chords.", progAntes:"Move earlier", progDepois:"Move later", progTirar:"Remove chord", progCompAjuda:"Anyone who opens the link can add the progression to their own app. You can also keep the link as a backup.", progImpTitulo:"Import progressions", progImpErro:"No progression found in this text. Check that the link is complete.", progImpRecebidas:"Progressions received",
   progressoes:"Progressions", prog:"Progression", alvo:"Target chord", bluesMenor:"Minor blues", compassos:"12 bars", progAjuda:"Playback adds the bass.",
-  quais:"Which keys", todos:"All 12", soFaltam:"Only missing ones ({n})", faltamCurto:"Only missing ones", faltamDica:"Least practiced in this subject ({p}): {l}", evEstudar:"Practice the missing ones",
+  quais:"Which keys", todos:"All 12", soFaltam:"Least practiced ({n})", faltamCurto:"Least practiced keys", faltamDica:"Least practiced in this subject ({p}): {l}", evEstudar:"Practice these keys",
   fbBotao:"Send feedback", fbTipo:"What would you like to send?", fbTipos:"Problem|Suggestion|Question|Praise|Other", fbAparelho:"On which device?", fbOutro:"Other", fbDetalhes:"Tell us the details", fbContato:"Your email, if you would like a reply (optional)", fbNota:"It goes to a 12tons Google Form, along with your language, device and browser.", fbEnviar:"Send", fbEnviando:"Sending…", fbEnviado:"Sent. Thank you for helping improve SorTom!", fbFalta:"Please write the details before sending.", fbErro:"It could not be sent. Check your connection and try again, or open the form: your text goes with it.", fbAbrir:"Open the form",
   evDia:"day",
   evGraus:"By degree", evDica:"Pick a subject in the list to see it by degree too.", evCompartilhar:"Share progress", evNome:"Your name (optional)", evBaixar:"Download image", evSalvar:"Save backup", evRestaurar:"Restore backup", evRestaurada:"Backup restored.", evInvalida:"This file is not a SorTom backup.", evCopiaNota:"Changing devices? The backup includes your history, collections and progressions.", evImagem:"Practice progress",
@@ -743,10 +744,10 @@ en: {
   pular:'Skip', voltar:'Back', avancar:'Next', pronto:'Get started', naoAbrir:"Don't open this on startup",
   aviso:'Got it! To see the guide again later, just tap this button.', entendi:'OK',
   guia:[
-    ['One key at a time','<p>Practice chords, scales or a tune in <strong>all 12 keys</strong>.</p><p>The app shows only the current key, with its key signature and diatonic chords. The next ones stay hidden, so you think about each key when it comes up.</p>'],
+    ['One key at a time','<p>Practice chords, scales, progressions or a tune in <strong>all 12 keys</strong>.</p><p>The app shows only the current key, with its key signature and diatonic chords. The next ones stay hidden, so you think about each key when it comes up.</p>'],
     ['Choose what to practice','<ul><li><strong>Chords, arpeggios or scales</strong>, with triads, seventh chords, modes, pentatonics, Barry Harris, Messiaen or your own note collections.</li><li><strong>Progressions:</strong> ii–V–I, blues or your own, with smooth voice leading.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li><li><strong>Instrument:</strong> the sheet music is transposed for it.</li></ul>'],
-    ['Random or not','<ul><li><strong>Random:</strong> the app picks the key the cycle starts on.</li><li><strong>I choose:</strong> you set the starting key and follow the order from there, with nothing left to chance.</li><li><strong>Only missing ones:</strong> shows up once you have history in a subject and picks just the keys you practiced least.</li></ul>'],
-    ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The 12 bars show how far you have come.</p><p>In arpeggios and scales, tap a degree (I, II, III…) to see and hear it.</p><p>If you close the app midway, just tap <strong>Resume</strong> when you come back.</p>']
+    ['Random or not','<ul><li><strong>Random:</strong> the app picks the key the cycle starts on.</li><li><strong>I choose:</strong> you set the starting key and follow the order from there, with nothing left to chance.</li><li><strong>Least practiced:</strong> shows up once you have history in a subject and picks only from those keys.</li></ul>'],
+    ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The bars show how far you have come.</p><p>In arpeggios and scales, tap a degree (I, II, III…) to see and hear it.</p><p>If you close the app midway, just tap <strong>Resume</strong> when you come back. The <strong>Progress</strong> tab keeps track of what you have practiced.</p>']
   ]
 },
 es: {
@@ -788,21 +789,21 @@ es: {
   pular:'Omitir', voltar:'Anterior', avancar:'Siguiente', pronto:'Empezar', naoAbrir:'No abrir más al iniciar',
   aviso:'¡Listo! Si quieres volver a ver la guía más tarde, solo toca este botón.', entendi:'Entendido',
   guia:[
-    ['Un tono a la vez','<p>Practica acordes, escalas o una canción en los <strong>12 tonos</strong>.</p><p>La app muestra solo la tonalidad actual, con su armadura y su campo armónico. Las siguientes quedan ocultas, para que pienses en cada una cuando llegue.</p>'],
+    ['Un tono a la vez','<p>Practica acordes, escalas, progresiones o una canción en los <strong>12 tonos</strong>.</p><p>La app muestra solo la tonalidad actual, con su armadura y su campo armónico. Las siguientes quedan ocultas, para que pienses en cada una cuando llegue.</p>'],
     ['Elige qué estudiar','<ul><li><strong>Acordes, arpegios o escalas</strong>, con tríadas, tétradas, modos, pentatónicas, Barry Harris, Messiaen o tus propias colecciones de notas.</li><li><strong>Progresiones:</strong> ii–V–I, blues o las tuyas, con conducción de voces.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li><li><strong>Instrumento:</strong> la partitura ya sale transportada para él.</li></ul>'],
     ['Con o sin sorteo','<ul><li><strong>Al azar:</strong> la app sortea el tono en el que empieza el ciclo.</li><li><strong>Yo elijo:</strong> marcas el tono inicial y sigues el orden desde ahí, sin sorteo.</li><li><strong>Solo los que faltan:</strong> aparece cuando ya tienes historial en el tema y sortea solo los tonos menos estudiados.</li></ul>'],
-    ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las 12 barras muestran cuánto falta.</p><p>En arpegios y escalas, toca un grado (I, II, III…) para verlo y escucharlo.</p><p>Si cierras la app a mitad del ciclo, toca <strong>Retomar</strong> al volver.</p>']
+    ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las barras muestran cuánto falta.</p><p>En arpegios y escalas, toca un grado (I, II, III…) para verlo y escucharlo.</p><p>Si cierras la app a mitad del ciclo, toca <strong>Retomar</strong> al volver. La pestaña <strong>Evolución</strong> guarda lo que ya has estudiado.</p>']
   ]
 },
 de: {
   progFund:"Grundton", progTipo:"Typ", progTipos:"Dur|Moll|Überm.|ø|°|sus4|sus2", progSet:"Sexte oder Septime", progSemSet:"Ohne", progTens:"Tensions (bis {n})", progBaixo:"Bass", progBaixoFund:"Grundton", progOuvirTudo:"Alles anhören", progOuvirUm:"Akkord anhören", progMais:"Akkord hinzufügen", progAjudaEditar:"Zum Ändern einen Akkord antippen.",
   progEscala:"Akkorde aus der Molltonleiter",
-  minhasProgs:"Meine Kadenzen", suaProg:"Deine Kadenz", novaProg:"+ Neue Kadenz", edNovaProg:"Neue Kadenz", edEditarProg:"Kadenz bearbeiten", edProgRepetida:"Eine Kadenz mit diesem Namen gibt es schon.", edProgPadrao:"Kadenz {n}", edApagarProg:"Kadenz löschen", progMaior:"Dur", progMenor:"Moll", progTom:"Tonart", progAjudaNotas:"Tippe Töne an, um Akkorde hinzuzufügen. Baue sie in {n}; die App transponiert in alle 12 Tonarten.", progPoucos:"Füge mindestens zwei Akkorde hinzu.", progAntes:"Nach vorne", progDepois:"Nach hinten", progTirar:"Akkord entfernen", progCompAjuda:"Wer den Link öffnet, kann die Kadenz in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", progImpTitulo:"Kadenzen importieren", progImpErro:"In diesem Text ist keine Kadenz. Prüfe, ob der Link vollständig ist.", progImpRecebidas:"Empfangene Kadenzen",
-  progressoes:"Kadenzen", prog:"Akkordfolge", alvo:"Zielakkord", bluesMenor:"Moll-Blues", compassos:"12 Takte", progAjuda:"Beim Anhören spielt der Bass mit.",
+  minhasProgs:"Meine Akkordfolgen", suaProg:"Deine Akkordfolge", novaProg:"+ Neue Akkordfolge", edNovaProg:"Neue Akkordfolge", edEditarProg:"Akkordfolge bearbeiten", edProgRepetida:"Eine Akkordfolge mit diesem Namen gibt es schon.", edProgPadrao:"Akkordfolge {n}", edApagarProg:"Akkordfolge löschen", progMaior:"Dur", progMenor:"Moll", progTom:"Tonart", progAjudaNotas:"Tippe Töne an, um Akkorde hinzuzufügen. Baue sie in {n}; die App transponiert in alle 12 Tonarten.", progPoucos:"Füge mindestens zwei Akkorde hinzu.", progAntes:"Nach vorne", progDepois:"Nach hinten", progTirar:"Akkord entfernen", progCompAjuda:"Wer den Link öffnet, kann die Akkordfolge in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", progImpTitulo:"Akkordfolgen importieren", progImpErro:"In diesem Text ist keine Akkordfolge. Prüfe, ob der Link vollständig ist.", progImpRecebidas:"Empfangene Akkordfolgen",
+  progressoes:"Akkordfolgen", prog:"Akkordfolge", alvo:"Zielakkord", bluesMenor:"Moll-Blues", compassos:"12 Takte", progAjuda:"Beim Anhören spielt der Bass mit.",
   quais:"Welche Tonarten", todos:"Alle 12", soFaltam:"Nur fehlende ({n})", faltamCurto:"Nur fehlende", faltamDica:"Am wenigsten geübt bei diesem Thema ({p}): {l}", evEstudar:"Fehlende üben",
   fbBotao:"Feedback senden", fbTipo:"Was möchtest du senden?", fbTipos:"Problem|Vorschlag|Frage|Lob|Anderes", fbAparelho:"Auf welchem Gerät?", fbOutro:"Anderes", fbDetalhes:"Beschreibe die Details", fbContato:"Deine E-Mail, falls du eine Antwort möchtest (optional)", fbNota:"Geht an ein Google-Formular von 12tons, zusammen mit Sprache, Gerät und Browser.", fbEnviar:"Senden", fbEnviando:"Wird gesendet…", fbEnviado:"Gesendet. Danke, dass du hilfst, SorTom zu verbessern!", fbFalta:"Bitte beschreibe zuerst die Details.", fbErro:"Senden nicht möglich. Prüfe die Verbindung und versuche es erneut, oder öffne das Formular: Dein Text wird übernommen.", fbAbrir:"Formular öffnen",
   evDia:"Tag",
-  evGraus:"Nach Stufe", evDica:"Wähle ein Thema aus der Liste, um es auch nach Stufen zu sehen.", evCompartilhar:"Verlauf teilen", evNome:"Dein Name (optional)", evBaixar:"Bild herunterladen", evSalvar:"Backup speichern", evRestaurar:"Backup laden", evRestaurada:"Backup geladen.", evInvalida:"Diese Datei ist kein SorTom-Backup.", evCopiaNota:"Neues Gerät? Das Backup enthält den Verlauf, deine Sammlungen und Kadenzen.", evImagem:"Übefortschritt",
+  evGraus:"Nach Stufe", evDica:"Wähle ein Thema aus der Liste, um es auch nach Stufen zu sehen.", evCompartilhar:"Verlauf teilen", evNome:"Dein Name (optional)", evBaixar:"Bild herunterladen", evSalvar:"Backup speichern", evRestaurar:"Backup laden", evRestaurada:"Backup geladen.", evInvalida:"Diese Datei ist kein SorTom-Backup.", evCopiaNota:"Neues Gerät? Das Backup enthält den Verlauf, deine Sammlungen und Akkordfolgen.", evImagem:"Übefortschritt",
   abaEstudar:"Üben", abaEvolucao:"Verlauf", evPeriodo:"Zeitraum", ev7:"7 Tage", ev30:"30 Tage", evTudo:"Gesamt", evTempo:"geübt", evDias:"Tage", evTons:"Tonarten", evPorTom:"Nach Tonart", evFiltro:"Alles, was ich geübt habe", evAssuntos:"Was du geübt hast", evMenos:"Am wenigsten geübt", evMais:"Am meisten geübt", evFalta:"Noch nicht geübt", evVazio:"In diesem Zeitraum ist nichts erfasst. Starte einen Zyklus, dann notiert die App deine Tonarten.", evNota:"Eine Tonart zählt, wenn du mindestens 10 Sekunden bei ihr bleibst, höchstens 10 Minuten pro Mal. Der Verlauf bleibt nur auf diesem Gerät.", evApagar:"Verlauf löschen", menNat:"natürlich Moll",
   retomarTitulo:"Unterbrochene Sitzung", retomar:"Fortsetzen",
   conviteTitulo:"SorTom installieren", conviteTexto:"Startet per Symbol und läuft offline.", conviteBotao:"Installieren",
@@ -833,10 +834,10 @@ de: {
   pular:'Überspringen', voltar:'Zurück', avancar:'Weiter', pronto:'Loslegen', naoAbrir:'Beim Start nicht mehr öffnen',
   aviso:'Alles klar! Wenn du die Anleitung später noch einmal sehen möchtest, tippe einfach auf diesen Button.', entendi:'Verstanden',
   guia:[
-    ['Eine Tonart nach der anderen','<p>Übe Akkorde, Tonleitern oder ein Stück in <strong>allen 12 Tonarten</strong>.</p><p>Die App zeigt nur die aktuelle Tonart mit Vorzeichen und leitereigenen Akkorden. Die nächsten bleiben verborgen, damit du an jede erst denkst, wenn sie dran ist.</p><p>Notennamen international: <strong>B</strong> = H, <strong>Bb</strong> = B.</p>'],
-    ['Wähle, was du übst','<ul><li><strong>Akkorde, Arpeggien oder Tonleitern</strong> mit Dreiklängen, Vierklängen, Modi, Pentatonik, Barry Harris, Messiaen oder eigenen Tonsammlungen.</li><li><strong>Kadenzen:</strong> ii–V–I, Blues oder eigene, mit guter Stimmführung.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li><li><strong>Instrument:</strong> Die Noten werden passend transponiert.</li></ul>'],
+    ['Eine Tonart nach der anderen','<p>Übe Akkorde, Tonleitern, Akkordfolgen oder ein Stück in <strong>allen 12 Tonarten</strong>.</p><p>Die App zeigt nur die aktuelle Tonart mit Vorzeichen und leitereigenen Akkorden. Die nächsten bleiben verborgen, damit du an jede erst denkst, wenn sie dran ist.</p><p>Notennamen international: <strong>B</strong> = H, <strong>Bb</strong> = B.</p>'],
+    ['Wähle, was du übst','<ul><li><strong>Akkorde, Arpeggien oder Tonleitern</strong> mit Dreiklängen, Vierklängen, Modi, Pentatonik, Barry Harris, Messiaen oder eigenen Tonsammlungen.</li><li><strong>Akkordfolgen:</strong> ii–V–I, Blues oder eigene, mit guter Stimmführung.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li><li><strong>Instrument:</strong> Die Noten werden passend transponiert.</li></ul>'],
     ['Mit oder ohne Zufall','<ul><li><strong>Zufällig:</strong> Die App lost aus, mit welcher Tonart der Zyklus beginnt.</li><li><strong>Selbst wählen:</strong> Du legst die Starttonart fest und folgst von dort der Reihenfolge, ohne Auslosung.</li><li><strong>Nur fehlende:</strong> erscheint, sobald es zu einem Thema einen Verlauf gibt, und lost nur die am wenigsten geübten Tonarten aus.</li></ul>'],
-    ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die 12 Balken zeigen, wie weit du bist.</p><p>Bei Arpeggien und Tonleitern tippst du auf eine Stufe (I, II, III…), um sie zu sehen und zu hören.</p><p>Wenn du die App zwischendurch schließt, tippe später auf <strong>Fortsetzen</strong>.</p>']
+    ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die Balken zeigen, wie weit du bist.</p><p>Bei Arpeggien und Tonleitern tippst du auf eine Stufe (I, II, III…), um sie zu sehen und zu hören.</p><p>Wenn du die App zwischendurch schließt, tippe später auf <strong>Fortsetzen</strong>. Unter <strong>Verlauf</strong> siehst du, was du schon geübt hast.</p>']
   ]
 },
 fr: {
@@ -878,10 +879,10 @@ fr: {
   pular:'Passer', voltar:'Précédent', avancar:'Suivant', pronto:'Commencer', naoAbrir:'Ne plus ouvrir au démarrage',
   aviso:"C'est noté ! Pour revoir le guide plus tard, il suffit de toucher ce bouton.", entendi:'Compris',
   guia:[
-    ['Une tonalité à la fois',"<p>Travaillez des accords, des gammes ou un morceau dans les <strong>12 tonalités</strong>.</p><p>L'app n'affiche que la tonalité en cours, avec son armure et les accords de sa gamme. Les suivantes restent cachées, pour que vous pensiez à chacune au moment où elle arrive.</p>"],
+    ['Une tonalité à la fois',"<p>Travaillez des accords, des gammes, des progressions ou un morceau dans les <strong>12 tonalités</strong>.</p><p>L'app n'affiche que la tonalité en cours, avec son armure et les accords de sa gamme. Les suivantes restent cachées, pour que vous pensiez à chacune au moment où elle arrive.</p>"],
     ['Choisissez quoi travailler','<ul><li><strong>Accords, arpèges ou gammes</strong>, avec triades, tétrades, modes, pentatoniques, Barry Harris, Messiaen ou vos propres collections de notes.</li><li><strong>Progressions :</strong> ii–V–I, blues ou les vôtres, avec conduite des voix.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li><li><strong>Instrument :</strong> la partition est transposée pour lui.</li></ul>'],
     ['Avec ou sans tirage',"<ul><li><strong>Au hasard :</strong> l'app tire au sort la tonalité de départ.</li><li><strong>Je choisis :</strong> vous fixez la tonalité de départ et suivez l'ordre à partir de là, sans tirage.</li><li><strong>Seulement les manquantes :</strong> apparaît dès qu'un sujet a un historique et ne tire que les tonalités les moins travaillées.</li></ul>"],
-    ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les 12 barres montrent où vous en êtes.</p><p>Pour les arpèges et les gammes, touchez un degré (I, II, III…) pour le voir et l'écouter.</p><p>Si vous fermez l'app en cours de cycle, touchez <strong>Reprendre</strong> au retour.</p>"]
+    ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les barres montrent où vous en êtes.</p><p>Pour les arpèges et les gammes, touchez un degré (I, II, III…) pour le voir et l'écouter.</p><p>Si vous fermez l'app en cours de cycle, touchez <strong>Reprendre</strong> au retour. L'onglet <strong>Progrès</strong> garde ce que vous avez déjà travaillé.</p>"]
   ]
 },
 it: {
@@ -923,10 +924,10 @@ it: {
   pular:'Salta', voltar:'Indietro', avancar:'Avanti', pronto:'Inizia', naoAbrir:"Non aprire più all'avvio",
   aviso:'Va bene! Se vuoi rivedere la guida più tardi, tocca questo pulsante.', entendi:'Ho capito',
   guia:[
-    ['Una tonalità alla volta',"<p>Studia accordi, scale o un brano in tutte le <strong>12 tonalità</strong>.</p><p>L'app mostra solo la tonalità attuale, con l'armatura di chiave e gli accordi della scala. Le successive restano nascoste, così pensi a ognuna quando arriva.</p>"],
+    ['Una tonalità alla volta',"<p>Studia accordi, scale, progressioni o un brano in tutte le <strong>12 tonalità</strong>.</p><p>L'app mostra solo la tonalità attuale, con l'armatura di chiave e gli accordi della scala. Le successive restano nascoste, così pensi a ognuna quando arriva.</p>"],
     ['Scegli cosa studiare','<ul><li><strong>Accordi, arpeggi o scale</strong>, con triadi, quadriadi, modi, pentatoniche, Barry Harris, Messiaen o le tue raccolte di note.</li><li><strong>Progressioni:</strong> ii–V–I, blues o le tue, con condotta delle voci.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li><li><strong>Strumento:</strong> la partitura è già trasposta.</li></ul>'],
     ['Con o senza sorteggio',"<ul><li><strong>A caso:</strong> l'app sorteggia la tonalità da cui parte il ciclo.</li><li><strong>Scelgo io:</strong> imposti la tonalità iniziale e segui l'ordine da lì, senza sorteggio.</li><li><strong>Solo quelle che mancano:</strong> compare quando hai già una cronologia nell'argomento e sorteggia solo le tonalità meno studiate.</li></ul>"],
-    ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le 12 barre mostrano a che punto sei.</p><p>In arpeggi e scale, tocca un grado (I, II, III…) per vederlo e ascoltarlo.</p><p>Se chiudi l'app a metà ciclo, tocca <strong>Riprendi</strong> quando torni.</p>"]
+    ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le barre mostrano a che punto sei.</p><p>In arpeggi e scale, tocca un grado (I, II, III…) per vederlo e ascoltarlo.</p><p>Se chiudi l'app a metà ciclo, tocca <strong>Riprendi</strong> quando torni. La scheda <strong>Progressi</strong> conserva ciò che hai già studiato.</p>"]
   ]
 }
 };
@@ -1938,6 +1939,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca,compassos,barras){
   let larg=colunas.map(c=>colunas.length>4&&c.some((n,k)=>k&&n.grau-c[k-1].grau===1)?1.5:1), soma=larg.reduce((a,b)=>a+b,0);
   let centro=i=>x+(L-6-x)*(larg.slice(0,i).reduce((a,b)=>a+b,0)+larg[i]/2)/soma+3;
   let meia=cabeca==="semibreve"?8.45:5.9, melodia=colunas[0].length===1;
+  let rodape=melodia?13:20;   // em acordes, um acidente na nota grave desce mais que a nota
   let fundo=clave==="sol8"?67:clave==="fa"?42:clave==="do"?42:58, topo=clave.startsWith("sol")?-15:-3;
   // Altura fixa por instrumento, para a tela não pular de um tom para o outro
   let alt=n=>12*Math.floor(n/7)+12+semitons[letras[n%7]], g0=0;
@@ -1990,10 +1992,10 @@ function linhaDePauta(t,colunas,rotulos,cabeca,compassos,barras){
       }
       else if(ac!==vigente) svg+=use(SIMBOLO[ac],coluna-meia-LARGURA[SIMBOLO[ac]]-(melodia?1.8:1.2),yy);
     });
-    svg+="<text x='"+(plano?plano[i].meio:centro(i)).toFixed(1)+"' y='"+(fundo+13)+"'>"+rotulos[i]+"</text></g>";
+    svg+="<text x='"+(plano?plano[i].meio:centro(i)).toFixed(1)+"' y='"+(fundo+rodape)+"'>"+rotulos[i]+"</text></g>";
   });
 
-  return { cabe:sobra>=0, topo, altura:fundo+18-topo, svg:"<path class='linhas' fill='none' d='"+linhas+"'/><g fill='currentColor'>"+svg+"</g>" };
+  return { cabe:sobra>=0, topo, altura:fundo+rodape+5-topo, svg:"<path class='linhas' fill='none' d='"+linhas+"'/><g fill='currentColor'>"+svg+"</g>" };
 }
 
 function nomeDoModo(i){
