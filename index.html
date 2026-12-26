@@ -1091,7 +1091,7 @@ function campo(t){
   if(menorModo==="melodica"){
     e=escala(t,mel);
     if(triade) return [e[0]+"m",e[1]+"m",e[2]+"(#5)",e[3],e[4],e[5]+"°",e[6]+"°"];
-    // m6: na função de tônica, a sétima maior fica subentendida
+    // m6 na tônica: acorde com a sexta; quem improvisa usa a melódica, com a sétima maior
     return [e[0]+"m6",e[1]+"m7",e[2]+"7M(#5)",e[3]+"7(#11)",e[4]+"7(b13)",e[5]+"ø",e[6]+"ø"];
   }
 }
@@ -1701,7 +1701,10 @@ function linhaDePauta(t,colunas,rotulos,cabeca){
   });
   x+=6;
 
-  let passo=(L-6-x)/colunas.length, meia=cabeca==="semibreve"?8.45:5.9, melodia=colunas[0].length===1;
+  // Com sete acordes na linha, o que tem segunda (a cabeça deslocada) ganha mais espaço
+  let larg=colunas.map(c=>colunas.length>4&&c.some((n,k)=>k&&n.grau-c[k-1].grau===1)?1.5:1), soma=larg.reduce((a,b)=>a+b,0);
+  let centro=i=>x+(L-6-x)*(larg.slice(0,i).reduce((a,b)=>a+b,0)+larg[i]/2)/soma+3;
+  let meia=cabeca==="semibreve"?8.45:5.9, melodia=colunas[0].length===1;
   let fundo=clave==="sol8"?67:clave==="fa"?42:clave==="do"?42:58, topo=clave.startsWith("sol")?-15:-3;
   // Altura fixa por instrumento, para a tela não pular de um tom para o outro
   let alt=n=>12*Math.floor(n/7)+12+semitons[letras[n%7]], g0=0;
@@ -1714,7 +1717,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca){
     let lado=[];
     notas.forEach((n,k)=>lado.push(k>0&&n.grau-notas[k-1].grau===1&&!lado[k-1]));
     svg+="<g class='coluna'>";
-    let coluna=x+passo*(i+.5)+3-(lado.includes(true)?meia*.6:0);
+    let coluna=centro(i)-(lado.includes(true)?meia*.6:0);
     notas.forEach((n,k)=>{
       let yy=y(n.grau), ac=ACIDENTE(n.nome), cx=coluna+(lado[k]?2*meia-.4:0);
       for(let l=50;l<=yy;l+=10) linhas+="M"+(cx-meia-4).toFixed(1)+" "+l+"h"+(2*meia+8);
@@ -1725,7 +1728,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca){
       if(melodia) noCompasso[n.grau]=ac;
       if(ac!==vigente) svg+=use(SIMBOLO[ac],coluna-meia-LARGURA[SIMBOLO[ac]]-(melodia?1.8:1.2),yy);
     });
-    svg+="<text x='"+(x+passo*(i+.5)+3).toFixed(1)+"' y='"+(fundo+13)+"'>"+rotulos[i]+"</text></g>";
+    svg+="<text x='"+centro(i).toFixed(1)+"' y='"+(fundo+13)+"'>"+rotulos[i]+"</text></g>";
   });
 
   return { topo, altura:fundo+18-topo, svg:"<path class='linhas' fill='none' d='"+linhas+"'/><g fill='currentColor'>"+svg+"</g>" };
@@ -1828,7 +1831,9 @@ function desenharCampo(t){
 
   let cifras=campo(t), notas=notasDaEscala(t), g=escolha.grau<7?escolha.grau:0, minimo=INSTRUMENTOS[escolha.instrumento][2];
   let quebra=a=>a.replace("(","<wbr>("), pula=tipoAcorde==="triade"?[0,2,4]:[0,2,4,6];
-  let empilha=i=>pula.map(k=>notas[(i+k)%7]);
+  // Na melódica, a tônica é o acorde de sexta (Cm6: C Eb G A); a sétima maior fica na escala
+  let sexta=t.includes("m")&&menorModo==="melodica"&&pula.length===4;
+  let empilha=i=>pula.map(k=>notas[(i+(sexta&&i===0&&k===6?5:k))%7]);
 
   if(escolha.forma==="acordes"){
     el("campo").innerHTML=cifras.map((a,i)=>"<li class='grau acorde'><button type='button' data-acorde='"+i+"'><small>"+GRAUS[i]+"</small><span>"+quebra(a)+"</span></button></li>").join("");

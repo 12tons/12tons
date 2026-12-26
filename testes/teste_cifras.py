@@ -4,7 +4,7 @@ from comum import *
 
 # Intervalos de cada cifra: tríades e tétrades (as tensões entre parênteses não mudam a tétrade)
 TRI = {'': (0,4,7), 'm': (0,3,7), '°': (0,3,6), '(#5)': (0,4,8)}
-TET = {'7M': (0,4,7,11), 'm7': (0,3,7,10), '7': (0,4,7,10), 'ø': (0,3,6,10), '°': (0,3,6,9), 'm(7M)': (0,3,7,11), 'm6': (0,3,7,11),   # sétima maior subentendida na tônica
+TET = {'7M': (0,4,7,11), 'm7': (0,3,7,10), '7': (0,4,7,10), 'ø': (0,3,6,10), '°': (0,3,6,9), 'm(7M)': (0,3,7,11), 'm6': (0,3,7,9),
       
        '7M(#5)': (0,4,8,11), '7(#11)': (0,4,7,10), '7(b13)': (0,4,7,10)}
 
@@ -25,5 +25,6 @@ with sync_playwright() as p:
                     for g, c in enumerate(cifras):
                         nota, tipo = re.fullmatch(r'([A-G](?:##|bb|#|b)?)(.*)', c).groups()
                         esperado = [(raiz + iv[(g+q) % 7]) % 12 for q in range(0, 7 if ac == 'tetrade' else 5, 2)]
+                        if (modo, ac, g) == ('melodica', 'tetrade', 0): esperado[3] = (raiz + 9) % 12   # a tônica da melódica é m6
                         assert [(pc(nota)+x) % 12 for x in tabela[tipo]] == esperado, (ins, modo, titulo, g+1, c); n += 1
     assert n == 17*4*2*12*7 and not e, (n, e); b.close()

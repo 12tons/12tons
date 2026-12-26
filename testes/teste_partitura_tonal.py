@@ -35,6 +35,7 @@ with sync_playwright() as p:
                         rel=root if sc=='maior' else (root+3)%12
                         assert (ks*7)%12==rel,(w,ks)
                         step=[0,2,4] if ac=='triade' else [0,2,4,6]
+                        grau=lambda k:[0,2,4,5] if (sc,ac,k)==('melodica','tetrade',0) else step   # tonica m6
                         col={}
                         for x,m in notes: col.setdefault(x,[]).append(m)
                         y0,yh=float(vb.split()[1]),float(vb.split()[3])
@@ -42,10 +43,10 @@ with sync_playwright() as p:
                         if forma=='acordes':
                             assert len(notes)==7*len(step)
                             for k in range(7):
-                                c=[m for _,m in notes[k*len(step):(k+1)*len(step)]]; assert c==sorted(c) and [m%12 for m in c]==[(root+iv[(k+q)%7])%12 for q in step] and c[-1]-c[0]<12
+                                c=[m for _,m in notes[k*len(step):(k+1)*len(step)]]; assert c==sorted(c) and [m%12 for m in c]==[(root+iv[(k+q)%7])%12 for q in grau(k)] and c[-1]-c[0]<12
                         else:
                             m=[v for _,v in notes]; idx=step if forma=='arpejos' else range(7)
-                            assert [v%12 for v in m[:-1]]==[(root+iv[(g+q)%7])%12 for q in idx] and m[-1]-m[0]==12 and m==sorted(m) and mn<=m[0]<mn+12,(ins,w,g,m)
+                            assert [v%12 for v in m[:-1]]==[(root+iv[(g+q)%7])%12 for q in (grau(g) if forma=='arpejos' else idx)] and m[-1]-m[0]==12 and m==sorted(m) and mn<=m[0]<mn+12,(ins,w,g,m)
                             rng.setdefault(ins,[]).extend(m)
                         n+=1
     assert n==18768,n; print({k:(min(v),max(v)) for k,v in rng.items()})
