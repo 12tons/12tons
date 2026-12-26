@@ -15,7 +15,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(**chrome()); cx = b.new_context(viewport=dict(width=390, height=844), locale='pt-BR', timezone_id='America/Bahia'); pg = cx.new_page()
     e = []; pg.on('pageerror', lambda x: e.append(str(x))); pg.add_init_script("localStorage.setItem('sorteador_guia_off_v1','1')")
     abre = lambda: (pg.goto(U), pg.click('#abertura')); v = lambda x: pg.locator(x).is_visible(); abre()
-    n = 0; pior = 0; juntas = []
+    n = 0; pior = 0; juntas = []; paralelas = []
     for ins, (_, tr, _) in pg.evaluate('INSTRUMENTOS').items():
         for k, esp in ESPERADO.items():
             for alvo in (ALVO if k.endswith('m') else ['m6']):
@@ -39,12 +39,17 @@ with sync_playwright() as p:
                         assert sorted(x % 12 for x in vozes) == sorted((real+semi+x) % 12 for x in TIPOS[tipo]), (onde, c, s)
                     for i in range(1, len(som)):
                         a, d = som[i-1], som[i]; passo = [y-x for x, y in zip(a[1:], d[1:])]; pior = max(pior, *map(abs, passo))
+                        assert abs(d[0]-a[0]) <= 8, (onde, a, d)
                         if cifras[i] == cifras[i-1]: assert not any(passo), onde
                         elif len({(x > 0)-(x < 0) for x in passo}) == 1 and (passo[0] > 0) == (d[0] > a[0]): juntas.append((onde, cifras[i-1], cifras[i]))
+                        # quintas e oitavas paralelas, entre quaisquer vozes e também com o baixo
+                        for x in range(len(a)):
+                            for y in range(x+1, len(a)):
+                                if a[x] != d[x] and (a[y]-a[x]) % 12 == (d[y]-d[x]) % 12 in (0, 7): paralelas.append((ins, k, alvo, titulo, cifras[i-1], cifras[i], a, d))
                         # sétima da menor e da dominante resolve descendo por grau quando o baixo anda em quartas
                         if (d[0]-a[0]) % 12 == 5 and len(passo) == 4 and re.search(r'm7$|ø|7(\(b13\))?$', cifras[i-1]) and k not in ('blues', 'bluesm'):
                             sete = next(j for j, x in enumerate(a[1:]) if (x-a[0]) % 12 == 10); assert passo[sete] in (0, -1, -2), (onde, cifras[i-1:i+1], a, d)
-    assert n == 17*12*(5+3*3), n; assert pior <= 5, pior; assert not juntas, (len(juntas), {(j[0][1],j[0][2],j[1],j[2]) for j in juntas})
+    assert n == 17*12*(5+3*3), n; assert pior <= 3, pior; assert not paralelas, (len(paralelas), {(q[1], q[2]) for q in paralelas}, paralelas[:3]); assert not juntas, (len(juntas), {(j[0][1],j[0][2],j[1],j[2]) for j in juntas})
 
     # Uso: escolher, estudar, trocar o alvo no mesmo tom, reabrir e retomar
     pg.evaluate("localStorage.removeItem('sorteador_estado_v1')"); abre()

@@ -75,7 +75,8 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
   I–V–vi–IV (tríades) e blues; em menor, ii–V–i, i–VI–ii–V e blues menor. Nas menores, a pessoa escolhe o acorde
   de chegada: m7, m(7M) ou m6. Os códigos (`251`, `bluesm`...) ficam no histórico: não mudar.
 - Condução de vozes nas progressões, a pedido do dono: nada de blocos paralelos. `conduzir` escolhe as inversões
-  para as vozes andarem pouco, com notas comuns paradas e sem tudo andar junto com o baixo. A partitura mostra
+  para as vozes andarem pouco, com notas comuns paradas e sem tudo andar junto com o baixo.
+  Quintas e oitavas paralelas são proibidas, também entre as vozes e o baixo; nenhuma voz anda mais de 3 semitons. A partitura mostra
   as vozes; o som acrescenta o baixo na fundamental, que não está escrito.
 - Só os que faltam: a opção "Quais tons" aparece quando o assunto escolhido tem histórico e algum tom recebeu
   menos da metade da média, no período marcado na Evolução (mesma regra da dica de lá). Sorteia um ciclo só com

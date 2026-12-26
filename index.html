@@ -1828,10 +1828,10 @@ function desenharProgressao(t){
   el("campo").innerHTML=acordes.map((a,i)=>"<li class='grau acorde'><button type='button' data-acorde='"+i+"'><small>"+a.grau+"</small><span>"+a.cifra.replace("(","<wbr>(")+"</span></button></li>").join("");
   el("tituloPauta").innerHTML=nomeDaProg(escolha.prog)+" <small>• "+T("progAjuda")+"</small>";
 
-  // Baixo no som real, a partir de E2; se encostar nas vozes, a linha inteira usa uma região mais grave
-  let queda=INSTRUMENTOS[escolha.instrumento][1];
-  for(let piso of [40,36,33]){
-    let baixos=acordes.map(a=>piso+(semitomDe(a.notas[0])-queda-piso+72)%12);
+  // Baixo no som real; se encostar nas vozes, a linha inteira usa uma região mais grave
+  let queda=INSTRUMENTOS[escolha.instrumento][1], fundamentais=acordes.map(a=>(semitomDe(a.notas[0])-queda+12)%12);
+  for(let piso of [40,38,36,33,31]){
+    let baixos=linhaDoBaixo(fundamentais,piso);
     desenharPauta(t,conduzir(acordes.map(a=>a.notas),baixos),acordes.map(a=>a.cifra),"semibreve",4,true);
     let livre=somAtual.every((v,i)=>baixos[i]<v[0]-2);
     somAtual=somAtual.map((v,i)=>[baixos[i],...v]);
@@ -1839,8 +1839,21 @@ function desenharProgressao(t){
   }
 }
 
+// O baixo anda por grau quando pode e, nos saltos, por quarta ou quinta; nunca salta uma sétima
+function linhaDoBaixo(fundamentais,piso){
+  let opcoes=fundamentais.map(f=>[0,1].map(o=>piso+(f-piso%12+12)%12+12*o).filter(b=>b<piso+15));
+  let passo=(a,b)=>{ let d=Math.abs(a-b); return d>7?50:d>4?5:d; };
+  let melhor=opcoes[0].map(b=>({b,custo:0,antes:null}));
+  opcoes.slice(1).forEach(l=>{
+    melhor=l.map(b=>melhor.map(a=>({b,custo:a.custo+passo(a.b,b)+(b-piso)*.02,antes:a})).reduce((x,y)=>y.custo<x.custo?y:x));
+  });
+  let fim=melhor.reduce((x,y)=>y.custo<x.custo?y:x), saida=[];
+  for(;fim;fim=fim.antes) saida.unshift(fim.b);
+  return saida;
+}
+
 // Escolhe a posição de cada acorde para a passagem inteira soar bem: vozes andam pouco, notas comuns ficam
-// paradas, e se evita que tudo ande junto com o baixo ou em quintas e oitavas paralelas
+// paradas, tudo não anda junto com o baixo, e quintas e oitavas paralelas são proibidas
 function conduzir(acordes,baixos){
   let minimo=minimoDosAcordes(), queda=INSTRUMENTOS[escolha.instrumento][1];   // baixos: som real; vozes: escrito
   let posicoes=acordes.map(notas=>notas.flatMap((_,k)=>{
@@ -1855,7 +1868,7 @@ function conduzir(acordes,baixos){
     let A=[baixos[i-1]+queda,...a.m], B=[baixos[i]+queda,...b.m];
     for(let x=0;x<A.length;x++) for(let y=x+1;y<A.length;y++){
       let q=(A[y]-A[x])%12, z=(B[y]-B[x])%12;
-      if(q===z&&(q===7||q===0)&&A[x]!==B[x]) custo+=2;
+      if(q===z&&(q===7||q===0)&&A[x]!==B[x]) custo+=40;   // na prática, proibido
     }
     return custo;
   };
