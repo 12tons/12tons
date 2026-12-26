@@ -77,12 +77,18 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
   de chegada: m7, m(7M) ou m6. Os códigos (`251`, `bluesm`...) ficam no histórico: não mudar.
 - Condução de vozes nas progressões, a pedido do dono: nada de blocos paralelos. `conduzir` escolhe as inversões
   para as vozes andarem pouco, com notas comuns paradas e sem tudo andar junto com o baixo.
-  Quintas e oitavas paralelas são proibidas, também entre as vozes e o baixo; nenhuma voz anda mais de 3 semitons. A partitura mostra
+  Quintas e oitavas paralelas são proibidas, também entre as vozes e o baixo; nas prontas, nenhuma voz anda mais de
+  3 semitons, e a sétima resolve descendo. A partitura mostra
   as vozes; o som acrescenta o baixo na fundamental, que não está escrito.
-- Progressões da pessoa: montadas em C ou Cm, de 2 a 16 acordes, com 12 tipos (`TIPOS_LIVRES`). Tocar numa nota
-  acrescenta o acorde mais comum daquele grau; depois dá para trocar o tipo, mover e tirar. O tipo é escolhido
+- Progressões da pessoa: montadas em C ou Cm, de 2 a 16 acordes. O editor segue a faixa de acordes do Logic Pro
+  (referência do dono): fundamental, tipo, sexta ou sétima, tensões que ligam e desligam, e baixo. Com o "+" marcado,
+  tocar numa nota acrescenta o acorde daquele grau; na menor, da natural, harmônica ou melódica. O tipo é escolhido
   acorde por acorde, então "Acorde de chegada" não aparece nelas. Compartilham, importam e entram na cópia de
-  segurança como as coleções. A ordem de `TIPOS_LIVRES` vai nos links: só acrescentar no fim.
+  segurança como as coleções. O formato de cada acorde (5 números) vai nos links: não mudar.
+- Tensões precisam soar (regra do dono): a 5ª justa sai e o acorde tem 5 ou 6 vozes com duas ou três tensões, contando
+  o baixo. Ex.: G7(b9,#11,13) = G no baixo, F Ab B C# E. Vale também para o 7(b13) das progressões prontas. Sem
+  sexta nem sétima, a 5ª fica. Uma nona, uma 11 e uma 13 por vez. No menu Acordes, o campo harmônico continua em
+  tétrades simples.
 - Só os que faltam: a opção "Quais tons" aparece quando o assunto escolhido tem histórico e algum tom recebeu
   menos da metade da média, no período marcado na Evolução (mesma regra da dica de lá). Sorteia um ciclo só com
   esses tons, na ordem escolhida. Na Evolução, com um assunto filtrado, "Estudar os que faltam" começa direto.

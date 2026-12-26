@@ -101,19 +101,23 @@ header p { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
 #edNotas button { margin: 0; width: auto; min-height: 50px; padding: 4px 0; }
 #edNotas small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
 #edNotas button:disabled { cursor: default; }
-#epAcordes, #epTipos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#epAcordes, #epTipos, #epSetimas, #epTensoes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#epMenor { margin-top: 12px; }
 #epAcordes { margin-top: 14px; }
-#epAcordes:empty, #epAcordes:empty + #epMover { display: none; }
 #epAcordes button { min-height: 50px; padding: 4px 0; }
 #epAcordes small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
 #epAcordes button[aria-pressed="true"] { border-color: var(--laranja); }
+#epAcordes .mais { color: #93c5fd; font-size: 1.2rem; border-style: dashed; }
+#epAcordes .tocando { color: var(--laranja); }
+#editorProg #epOuvir { margin-top: 6px; min-height: 44px; padding: 6px; font-size: 0.88rem; }
+#epDetalhe label { display: block; margin: 14px 0 6px; }
 #epMover { display: grid; grid-template-columns: 52px 52px 1fr; gap: 6px; margin-top: 6px; }
 #epMover button { margin: 0; min-height: 44px; padding: 6px; font-size: 0.88rem; }
-#epMover button:disabled, #epNotas button:disabled { opacity: 0.4; cursor: default; }
+#epMover button:disabled, #epNotas button:disabled, #epSetimas button:disabled, #epTensoes button:disabled, #epOuvir:disabled { opacity: 0.4; cursor: default; }
 #editorProg .rotulo { font-size: 0.88rem; line-height: 1.4; }
 #editorProg p.rotulo { margin: 14px 0 6px; }
 #epNotas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-#epNotas button, #epTipos button { min-height: 44px; padding: 4px 0; }
+#epNotas button, #epTipos button, #epSetimas button, #epTensoes button { min-height: 44px; padding: 4px 0; }
 #epErro { color: #fca5a5; min-height: 1.4em; margin: 8px 0; font-size: 0.88rem; }
 #editorProg .principal, #editorProg .principal + button { margin-top: 6px; }
 #editorProg #epApagar { background: none; color: #fca5a5; margin-top: 4px; }
@@ -563,12 +567,25 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
     <input type="text" id="epNome" maxlength="40" autocomplete="off">
     <span class="rotulo" id="epRotTom" data-t="progTom"></span>
     <div class="seg seg-2" id="epTom" role="group" aria-labelledby="epRotTom"><button type="button" data-menor="" data-t="progMaior"></button><button type="button" data-menor="1" data-t="progMenor"></button></div>
+    <div id="epMenor">
+      <span class="rotulo" id="epRotEscala" data-t="progEscala"></span>
+      <div class="seg seg-3" id="epEscala" role="group" aria-labelledby="epRotEscala"><button type="button" data-escala="natural" data-t="natural"></button><button type="button" data-escala="harmonica" data-t="harmonica"></button><button type="button" data-escala="melodica" data-t="melodica"></button></div>
+    </div>
     <div class="seg" id="epAcordes" role="group"></div>
+    <button type="button" id="epOuvir"></button>
     <div id="epMover"><button type="button" data-mover="-1">←</button><button type="button" data-mover="1">→</button><button type="button" data-mover="0" data-t="progTirar"></button></div>
     <p class="rotulo" id="epAjuda"></p>
     <div class="seg" id="epNotas" role="group" aria-labelledby="epAjuda"></div>
-    <p class="rotulo" id="epRotTipo" data-t="progAjudaTipo"></p>
-    <div class="seg" id="epTipos" role="group" aria-labelledby="epRotTipo"></div>
+    <div id="epDetalhe">
+      <p class="rotulo" id="epRotTipo" data-t="progTipo"></p>
+      <div class="seg" id="epTipos" role="group" aria-labelledby="epRotTipo"></div>
+      <p class="rotulo" id="epRotSet" data-t="progSet"></p>
+      <div class="seg" id="epSetimas" role="group" aria-labelledby="epRotSet"></div>
+      <p class="rotulo" id="epRotTens"></p>
+      <div class="seg" id="epTensoes" role="group" aria-labelledby="epRotTens"></div>
+      <label class="rotulo" for="epBaixo" data-t="progBaixo"></label>
+      <select id="epBaixo"></select>
+    </div>
     <p id="epErro" role="alert"></p>
     <button type="submit" class="principal" data-t="edSalvar"></button>
     <button type="button" id="epCancelar" data-t="edCancelar"></button>
@@ -643,8 +660,10 @@ const el = id => document.getElementById(id);
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
-  minhasProgs:"Minhas progressões", suaProg:"Sua progressão", novaProg:"+ Nova progressão", edNovaProg:"Nova progressão", edEditarProg:"Editar progressão", edProgRepetida:"Já existe uma progressão com esse nome.", edProgPadrao:"Progressão {n}", edApagarProg:"Apagar progressão", progMaior:"Maior", progMenor:"Menor", progTom:"Tonalidade", progAjudaNotas:"Toque nas notas para acrescentar acordes. Monte em {n}; o app transpõe para os 12 tons.", progAjudaTipo:"Tipo do acorde marcado", progPoucos:"Acrescente pelo menos dois acordes.", progAntes:"Mover para antes", progDepois:"Mover para depois", progTirar:"Tirar acorde", progCompAjuda:"Quem abrir o link pode adicionar a progressão ao próprio app. Guarde o link também como cópia de segurança.", progImpTitulo:"Importar progressões", progImpErro:"Não achei nenhuma progressão nesse texto. Confira se o link está inteiro.", progImpRecebidas:"Progressões recebidas",
-  progressoes:"Progressões", prog:"Progressão", alvo:"Acorde de chegada", bluesMenor:"Blues menor", compassos:"12 compassos", progAjuda:"Escutar inclui o baixo na fundamental.",
+  progFund:"Fundamental", progTipo:"Tipo", progTipos:"Maior|Menor|Aum.|ø|°|sus4|sus2", progSet:"Sexta ou sétima", progSemSet:"Sem", progTens:"Tensões (até {n})", progBaixo:"Baixo", progBaixoFund:"Na fundamental", progOuvirTudo:"Escutar tudo", progOuvirUm:"Escutar acorde", progMais:"Acrescentar acorde", progAjudaEditar:"Para mudar um acorde, toque nele.",
+  progEscala:"Acordes da escala menor",
+  minhasProgs:"Minhas progressões", suaProg:"Sua progressão", novaProg:"+ Nova progressão", edNovaProg:"Nova progressão", edEditarProg:"Editar progressão", edProgRepetida:"Já existe uma progressão com esse nome.", edProgPadrao:"Progressão {n}", edApagarProg:"Apagar progressão", progMaior:"Maior", progMenor:"Menor", progTom:"Tonalidade", progAjudaNotas:"Toque nas notas para acrescentar acordes. Monte em {n}; o app transpõe para os 12 tons.", progPoucos:"Acrescente pelo menos dois acordes.", progAntes:"Mover para antes", progDepois:"Mover para depois", progTirar:"Tirar acorde", progCompAjuda:"Quem abrir o link pode adicionar a progressão ao próprio app. Guarde o link também como cópia de segurança.", progImpTitulo:"Importar progressões", progImpErro:"Não achei nenhuma progressão nesse texto. Confira se o link está inteiro.", progImpRecebidas:"Progressões recebidas",
+  progressoes:"Progressões", prog:"Progressão", alvo:"Acorde de chegada", bluesMenor:"Blues menor", compassos:"12 compassos", progAjuda:"Escutar inclui o baixo.",
   quais:"Quais tons", todos:"Todos os 12", soFaltam:"Só os que faltam ({n})", faltamCurto:"Só os que faltam", faltamDica:"Menos estudados neste assunto ({p}): {l}", evEstudar:"Estudar os que faltam",
   fbBotao:"Enviar feedback", fbTipo:"O que você quer enviar?", fbTipos:"Problema|Sugestão|Dúvida|Elogio|Outro", fbAparelho:"Em qual aparelho?", fbOutro:"Outro", fbDetalhes:"Conte os detalhes", fbContato:"Seu e-mail, se quiser resposta (opcional)", fbNota:"Vai para um formulário do Google da 12tons, junto com o idioma, o aparelho e o navegador.", fbEnviar:"Enviar", fbEnviando:"Enviando…", fbEnviado:"Enviado. Obrigado por ajudar a melhorar o SorTom!", fbFalta:"Escreva os detalhes antes de enviar.", fbErro:"Não foi possível enviar. Confira a internet e tente de novo, ou abra o formulário: seu texto vai junto.", fbAbrir:"Abrir o formulário",
   evDia:"dia",
@@ -686,8 +705,10 @@ pt: {
   ]
 },
 en: {
-  minhasProgs:"My progressions", suaProg:"Your progression", novaProg:"+ New progression", edNovaProg:"New progression", edEditarProg:"Edit progression", edProgRepetida:"A progression with this name already exists.", edProgPadrao:"Progression {n}", edApagarProg:"Delete progression", progMaior:"Major", progMenor:"Minor", progTom:"Key", progAjudaNotas:"Tap the notes to add chords. Build it in {n}; the app transposes it to all 12 keys.", progAjudaTipo:"Type of the selected chord", progPoucos:"Add at least two chords.", progAntes:"Move earlier", progDepois:"Move later", progTirar:"Remove chord", progCompAjuda:"Anyone who opens the link can add the progression to their own app. You can also keep the link as a backup.", progImpTitulo:"Import progressions", progImpErro:"No progression found in this text. Check that the link is complete.", progImpRecebidas:"Progressions received",
-  progressoes:"Progressions", prog:"Progression", alvo:"Target chord", bluesMenor:"Minor blues", compassos:"12 bars", progAjuda:"Playback adds the root in the bass.",
+  progFund:"Root", progTipo:"Type", progTipos:"Major|Minor|Aug.|ø|°|sus4|sus2", progSet:"Sixth or seventh", progSemSet:"None", progTens:"Tensions (up to {n})", progBaixo:"Bass", progBaixoFund:"Root", progOuvirTudo:"Play all", progOuvirUm:"Play chord", progMais:"Add chord", progAjudaEditar:"To change a chord, tap it.",
+  progEscala:"Chords from the minor scale",
+  minhasProgs:"My progressions", suaProg:"Your progression", novaProg:"+ New progression", edNovaProg:"New progression", edEditarProg:"Edit progression", edProgRepetida:"A progression with this name already exists.", edProgPadrao:"Progression {n}", edApagarProg:"Delete progression", progMaior:"Major", progMenor:"Minor", progTom:"Key", progAjudaNotas:"Tap the notes to add chords. Build it in {n}; the app transposes it to all 12 keys.", progPoucos:"Add at least two chords.", progAntes:"Move earlier", progDepois:"Move later", progTirar:"Remove chord", progCompAjuda:"Anyone who opens the link can add the progression to their own app. You can also keep the link as a backup.", progImpTitulo:"Import progressions", progImpErro:"No progression found in this text. Check that the link is complete.", progImpRecebidas:"Progressions received",
+  progressoes:"Progressions", prog:"Progression", alvo:"Target chord", bluesMenor:"Minor blues", compassos:"12 bars", progAjuda:"Playback adds the bass.",
   quais:"Which keys", todos:"All 12", soFaltam:"Only missing ones ({n})", faltamCurto:"Only missing ones", faltamDica:"Least practiced in this subject ({p}): {l}", evEstudar:"Practice the missing ones",
   fbBotao:"Send feedback", fbTipo:"What would you like to send?", fbTipos:"Problem|Suggestion|Question|Praise|Other", fbAparelho:"On which device?", fbOutro:"Other", fbDetalhes:"Tell us the details", fbContato:"Your email, if you would like a reply (optional)", fbNota:"It goes to a 12tons Google Form, along with your language, device and browser.", fbEnviar:"Send", fbEnviando:"Sending…", fbEnviado:"Sent. Thank you for helping improve SorTom!", fbFalta:"Please write the details before sending.", fbErro:"It could not be sent. Check your connection and try again, or open the form: your text goes with it.", fbAbrir:"Open the form",
   evDia:"day",
@@ -729,8 +750,10 @@ en: {
   ]
 },
 es: {
-  minhasProgs:"Mis progresiones", suaProg:"Tu progresión", novaProg:"+ Nueva progresión", edNovaProg:"Nueva progresión", edEditarProg:"Editar progresión", edProgRepetida:"Ya existe una progresión con ese nombre.", edProgPadrao:"Progresión {n}", edApagarProg:"Borrar progresión", progMaior:"Mayor", progMenor:"Menor", progTom:"Tonalidad", progAjudaNotas:"Toca las notas para añadir acordes. Ármala en {n}; la app la transporta a los 12 tonos.", progAjudaTipo:"Tipo del acorde marcado", progPoucos:"Añade al menos dos acordes.", progAntes:"Mover antes", progDepois:"Mover después", progTirar:"Quitar acorde", progCompAjuda:"Quien abra el enlace puede añadir la progresión a su propia app. Guarda el enlace también como copia de seguridad.", progImpTitulo:"Importar progresiones", progImpErro:"No encontré ninguna progresión en ese texto. Revisa que el enlace esté completo.", progImpRecebidas:"Progresiones recibidas",
-  progressoes:"Progresiones", prog:"Progresión", alvo:"Acorde de llegada", bluesMenor:"Blues menor", compassos:"12 compases", progAjuda:"Al escuchar, suena también el bajo en la fundamental.",
+  progFund:"Fundamental", progTipo:"Tipo", progTipos:"Mayor|Menor|Aum.|ø|°|sus4|sus2", progSet:"Sexta o séptima", progSemSet:"Sin", progTens:"Tensiones (hasta {n})", progBaixo:"Bajo", progBaixoFund:"En la fundamental", progOuvirTudo:"Escuchar todo", progOuvirUm:"Escuchar acorde", progMais:"Añadir acorde", progAjudaEditar:"Para cambiar un acorde, tócalo.",
+  progEscala:"Acordes de la escala menor",
+  minhasProgs:"Mis progresiones", suaProg:"Tu progresión", novaProg:"+ Nueva progresión", edNovaProg:"Nueva progresión", edEditarProg:"Editar progresión", edProgRepetida:"Ya existe una progresión con ese nombre.", edProgPadrao:"Progresión {n}", edApagarProg:"Borrar progresión", progMaior:"Mayor", progMenor:"Menor", progTom:"Tonalidad", progAjudaNotas:"Toca las notas para añadir acordes. Ármala en {n}; la app la transporta a los 12 tonos.", progPoucos:"Añade al menos dos acordes.", progAntes:"Mover antes", progDepois:"Mover después", progTirar:"Quitar acorde", progCompAjuda:"Quien abra el enlace puede añadir la progresión a su propia app. Guarda el enlace también como copia de seguridad.", progImpTitulo:"Importar progresiones", progImpErro:"No encontré ninguna progresión en ese texto. Revisa que el enlace esté completo.", progImpRecebidas:"Progresiones recibidas",
+  progressoes:"Progresiones", prog:"Progresión", alvo:"Acorde de llegada", bluesMenor:"Blues menor", compassos:"12 compases", progAjuda:"Al escuchar, suena también el bajo.",
   quais:"Qué tonos", todos:"Los 12", soFaltam:"Solo los que faltan ({n})", faltamCurto:"Solo los que faltan", faltamDica:"Menos estudiados en este tema ({p}): {l}", evEstudar:"Estudiar los que faltan",
   fbBotao:"Enviar comentarios", fbTipo:"¿Qué quieres enviar?", fbTipos:"Problema|Sugerencia|Duda|Elogio|Otro", fbAparelho:"¿En qué dispositivo?", fbOutro:"Otro", fbDetalhes:"Cuéntanos los detalles", fbContato:"Tu correo, si quieres respuesta (opcional)", fbNota:"Va a un formulario de Google de 12tons, junto con el idioma, el dispositivo y el navegador.", fbEnviar:"Enviar", fbEnviando:"Enviando…", fbEnviado:"Enviado. ¡Gracias por ayudar a mejorar SorTom!", fbFalta:"Escribe los detalles antes de enviar.", fbErro:"No se pudo enviar. Revisa la conexión e inténtalo de nuevo, o abre el formulario: tu texto va incluido.", fbAbrir:"Abrir el formulario",
   evDia:"día",
@@ -772,8 +795,10 @@ es: {
   ]
 },
 de: {
-  minhasProgs:"Meine Kadenzen", suaProg:"Deine Kadenz", novaProg:"+ Neue Kadenz", edNovaProg:"Neue Kadenz", edEditarProg:"Kadenz bearbeiten", edProgRepetida:"Eine Kadenz mit diesem Namen gibt es schon.", edProgPadrao:"Kadenz {n}", edApagarProg:"Kadenz löschen", progMaior:"Dur", progMenor:"Moll", progTom:"Tonart", progAjudaNotas:"Tippe Töne an, um Akkorde hinzuzufügen. Baue sie in {n}; die App transponiert in alle 12 Tonarten.", progAjudaTipo:"Typ des gewählten Akkords", progPoucos:"Füge mindestens zwei Akkorde hinzu.", progAntes:"Nach vorne", progDepois:"Nach hinten", progTirar:"Akkord entfernen", progCompAjuda:"Wer den Link öffnet, kann die Kadenz in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", progImpTitulo:"Kadenzen importieren", progImpErro:"In diesem Text ist keine Kadenz. Prüfe, ob der Link vollständig ist.", progImpRecebidas:"Empfangene Kadenzen",
-  progressoes:"Kadenzen", prog:"Akkordfolge", alvo:"Zielakkord", bluesMenor:"Moll-Blues", compassos:"12 Takte", progAjuda:"Beim Anhören spielt der Bass den Grundton dazu.",
+  progFund:"Grundton", progTipo:"Typ", progTipos:"Dur|Moll|Überm.|ø|°|sus4|sus2", progSet:"Sexte oder Septime", progSemSet:"Ohne", progTens:"Tensions (bis {n})", progBaixo:"Bass", progBaixoFund:"Grundton", progOuvirTudo:"Alles anhören", progOuvirUm:"Akkord anhören", progMais:"Akkord hinzufügen", progAjudaEditar:"Zum Ändern einen Akkord antippen.",
+  progEscala:"Akkorde aus der Molltonleiter",
+  minhasProgs:"Meine Kadenzen", suaProg:"Deine Kadenz", novaProg:"+ Neue Kadenz", edNovaProg:"Neue Kadenz", edEditarProg:"Kadenz bearbeiten", edProgRepetida:"Eine Kadenz mit diesem Namen gibt es schon.", edProgPadrao:"Kadenz {n}", edApagarProg:"Kadenz löschen", progMaior:"Dur", progMenor:"Moll", progTom:"Tonart", progAjudaNotas:"Tippe Töne an, um Akkorde hinzuzufügen. Baue sie in {n}; die App transponiert in alle 12 Tonarten.", progPoucos:"Füge mindestens zwei Akkorde hinzu.", progAntes:"Nach vorne", progDepois:"Nach hinten", progTirar:"Akkord entfernen", progCompAjuda:"Wer den Link öffnet, kann die Kadenz in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", progImpTitulo:"Kadenzen importieren", progImpErro:"In diesem Text ist keine Kadenz. Prüfe, ob der Link vollständig ist.", progImpRecebidas:"Empfangene Kadenzen",
+  progressoes:"Kadenzen", prog:"Akkordfolge", alvo:"Zielakkord", bluesMenor:"Moll-Blues", compassos:"12 Takte", progAjuda:"Beim Anhören spielt der Bass mit.",
   quais:"Welche Tonarten", todos:"Alle 12", soFaltam:"Nur fehlende ({n})", faltamCurto:"Nur fehlende", faltamDica:"Am wenigsten geübt bei diesem Thema ({p}): {l}", evEstudar:"Fehlende üben",
   fbBotao:"Feedback senden", fbTipo:"Was möchtest du senden?", fbTipos:"Problem|Vorschlag|Frage|Lob|Anderes", fbAparelho:"Auf welchem Gerät?", fbOutro:"Anderes", fbDetalhes:"Beschreibe die Details", fbContato:"Deine E-Mail, falls du eine Antwort möchtest (optional)", fbNota:"Geht an ein Google-Formular von 12tons, zusammen mit Sprache, Gerät und Browser.", fbEnviar:"Senden", fbEnviando:"Wird gesendet…", fbEnviado:"Gesendet. Danke, dass du hilfst, SorTom zu verbessern!", fbFalta:"Bitte beschreibe zuerst die Details.", fbErro:"Senden nicht möglich. Prüfe die Verbindung und versuche es erneut, oder öffne das Formular: Dein Text wird übernommen.", fbAbrir:"Formular öffnen",
   evDia:"Tag",
@@ -815,8 +840,10 @@ de: {
   ]
 },
 fr: {
-  minhasProgs:"Mes progressions", suaProg:"Votre progression", novaProg:"+ Nouvelle progression", edNovaProg:"Nouvelle progression", edEditarProg:"Modifier la progression", edProgRepetida:"Une progression porte déjà ce nom.", edProgPadrao:"Progression {n}", edApagarProg:"Supprimer la progression", progMaior:"Majeur", progMenor:"Mineur", progTom:"Tonalité", progAjudaNotas:"Touchez les notes pour ajouter des accords. Composez en {n} ; l'app transpose dans les 12 tonalités.", progAjudaTipo:"Type de l'accord sélectionné", progPoucos:"Ajoutez au moins deux accords.", progAntes:"Déplacer avant", progDepois:"Déplacer après", progTirar:"Retirer l'accord", progCompAjuda:"Toute personne qui ouvre le lien peut ajouter la progression à son app. Gardez aussi le lien comme sauvegarde.", progImpTitulo:"Importer des progressions", progImpErro:"Aucune progression trouvée dans ce texte. Vérifiez que le lien est complet.", progImpRecebidas:"Progressions reçues",
-  progressoes:"Progressions", prog:"Progression", alvo:"Accord d'arrivée", bluesMenor:"Blues mineur", compassos:"12 mesures", progAjuda:"À l'écoute, la basse joue aussi la fondamentale.",
+  progFund:"Fondamentale", progTipo:"Type", progTipos:"Majeur|Mineur|Aug.|ø|°|sus4|sus2", progSet:"Sixte ou septième", progSemSet:"Sans", progTens:"Tensions ({n} max.)", progBaixo:"Basse", progBaixoFund:"À la fondamentale", progOuvirTudo:"Tout écouter", progOuvirUm:"Écouter l'accord", progMais:"Ajouter un accord", progAjudaEditar:"Pour modifier un accord, touchez-le.",
+  progEscala:"Accords de la gamme mineure",
+  minhasProgs:"Mes progressions", suaProg:"Votre progression", novaProg:"+ Nouvelle progression", edNovaProg:"Nouvelle progression", edEditarProg:"Modifier la progression", edProgRepetida:"Une progression porte déjà ce nom.", edProgPadrao:"Progression {n}", edApagarProg:"Supprimer la progression", progMaior:"Majeur", progMenor:"Mineur", progTom:"Tonalité", progAjudaNotas:"Touchez les notes pour ajouter des accords. Composez en {n} ; l'app transpose dans les 12 tonalités.", progPoucos:"Ajoutez au moins deux accords.", progAntes:"Déplacer avant", progDepois:"Déplacer après", progTirar:"Retirer l'accord", progCompAjuda:"Toute personne qui ouvre le lien peut ajouter la progression à son app. Gardez aussi le lien comme sauvegarde.", progImpTitulo:"Importer des progressions", progImpErro:"Aucune progression trouvée dans ce texte. Vérifiez que le lien est complet.", progImpRecebidas:"Progressions reçues",
+  progressoes:"Progressions", prog:"Progression", alvo:"Accord d'arrivée", bluesMenor:"Blues mineur", compassos:"12 mesures", progAjuda:"À l'écoute, la basse joue aussi.",
   quais:"Quelles tonalités", todos:"Les 12", soFaltam:"Seulement les manquantes ({n})", faltamCurto:"Seulement les manquantes", faltamDica:"Les moins travaillées sur ce sujet ({p}) : {l}", evEstudar:"Travailler les manquantes",
   fbBotao:"Envoyer un retour", fbTipo:"Que voulez-vous envoyer ?", fbTipos:"Problème|Suggestion|Question|Compliment|Autre", fbAparelho:"Sur quel appareil ?", fbOutro:"Autre", fbDetalhes:"Donnez les détails", fbContato:"Votre e-mail, si vous souhaitez une réponse (facultatif)", fbNota:"Envoyé à un formulaire Google de 12tons, avec la langue, l'appareil et le navigateur.", fbEnviar:"Envoyer", fbEnviando:"Envoi…", fbEnviado:"Envoyé. Merci d'aider à améliorer SorTom !", fbFalta:"Écrivez les détails avant d'envoyer.", fbErro:"L'envoi a échoué. Vérifiez la connexion et réessayez, ou ouvrez le formulaire : votre texte y sera repris.", fbAbrir:"Ouvrir le formulaire",
   evDia:"jour",
@@ -858,8 +885,10 @@ fr: {
   ]
 },
 it: {
-  minhasProgs:"Le mie progressioni", suaProg:"La tua progressione", novaProg:"+ Nuova progressione", edNovaProg:"Nuova progressione", edEditarProg:"Modifica progressione", edProgRepetida:"Esiste già una progressione con questo nome.", edProgPadrao:"Progressione {n}", edApagarProg:"Elimina progressione", progMaior:"Maggiore", progMenor:"Minore", progTom:"Tonalità", progAjudaNotas:"Tocca le note per aggiungere accordi. Componila in {n}; l'app la traspone nelle 12 tonalità.", progAjudaTipo:"Tipo dell'accordo selezionato", progPoucos:"Aggiungi almeno due accordi.", progAntes:"Sposta prima", progDepois:"Sposta dopo", progTirar:"Togli accordo", progCompAjuda:"Chi apre il link può aggiungere la progressione alla propria app. Conserva il link anche come copia di sicurezza.", progImpTitulo:"Importa progressioni", progImpErro:"Nessuna progressione trovata in questo testo. Controlla che il link sia completo.", progImpRecebidas:"Progressioni ricevute",
-  progressoes:"Progressioni", prog:"Progressione", alvo:"Accordo di arrivo", bluesMenor:"Blues minore", compassos:"12 battute", progAjuda:"All'ascolto si aggiunge il basso con la fondamentale.",
+  progFund:"Fondamentale", progTipo:"Tipo", progTipos:"Maggiore|Minore|Aum.|ø|°|sus4|sus2", progSet:"Sesta o settima", progSemSet:"Senza", progTens:"Tensioni (fino a {n})", progBaixo:"Basso", progBaixoFund:"Alla fondamentale", progOuvirTudo:"Ascolta tutto", progOuvirUm:"Ascolta accordo", progMais:"Aggiungi accordo", progAjudaEditar:"Per cambiare un accordo, toccalo.",
+  progEscala:"Accordi della scala minore",
+  minhasProgs:"Le mie progressioni", suaProg:"La tua progressione", novaProg:"+ Nuova progressione", edNovaProg:"Nuova progressione", edEditarProg:"Modifica progressione", edProgRepetida:"Esiste già una progressione con questo nome.", edProgPadrao:"Progressione {n}", edApagarProg:"Elimina progressione", progMaior:"Maggiore", progMenor:"Minore", progTom:"Tonalità", progAjudaNotas:"Tocca le note per aggiungere accordi. Componila in {n}; l'app la traspone nelle 12 tonalità.", progPoucos:"Aggiungi almeno due accordi.", progAntes:"Sposta prima", progDepois:"Sposta dopo", progTirar:"Togli accordo", progCompAjuda:"Chi apre il link può aggiungere la progressione alla propria app. Conserva il link anche come copia di sicurezza.", progImpTitulo:"Importa progressioni", progImpErro:"Nessuna progressione trovata in questo testo. Controlla che il link sia completo.", progImpRecebidas:"Progressioni ricevute",
+  progressoes:"Progressioni", prog:"Progressione", alvo:"Accordo di arrivo", bluesMenor:"Blues minore", compassos:"12 battute", progAjuda:"All'ascolto si aggiunge il basso.",
   quais:"Quali tonalità", todos:"Tutte e 12", soFaltam:"Solo quelle che mancano ({n})", faltamCurto:"Solo quelle che mancano", faltamDica:"Meno studiate in questo argomento ({p}): {l}", evEstudar:"Studia quelle che mancano",
   fbBotao:"Invia un feedback", fbTipo:"Cosa vuoi inviare?", fbTipos:"Problema|Suggerimento|Domanda|Complimento|Altro", fbAparelho:"Su quale dispositivo?", fbOutro:"Altro", fbDetalhes:"Racconta i dettagli", fbContato:"La tua e-mail, se vuoi una risposta (facoltativa)", fbNota:"Va a un modulo Google di 12tons, insieme a lingua, dispositivo e browser.", fbEnviar:"Invia", fbEnviando:"Invio…", fbEnviado:"Inviato. Grazie per aiutarci a migliorare SorTom!", fbFalta:"Scrivi i dettagli prima di inviare.", fbErro:"Invio non riuscito. Controlla la connessione e riprova, oppure apri il modulo: il tuo testo sarà già inserito.", fbAbrir:"Apri il modulo",
   evDia:"giorno",
@@ -951,16 +980,37 @@ const ACORDES_PROG={
   maior:{I:[0,0,"7M"],ii:[1,2,"m7"],iii:[2,4,"m7"],IV:[3,5,"7M"],V:[4,7,"7"],vi:[5,9,"m7"],I7:[0,0,"7"],IV7:[3,5,"7"]},
   menor:{i:[0,0,"alvo"],ii:[1,2,"ø"],iv:[3,5,"m7"],V:[4,7,"7(b13)"],VI:[5,8,"7M"],VI7:[5,8,"7"]}
 };
-const TIPOS_ACORDE={"7M":[0,4,7,11],m7:[0,3,7,10],"7":[0,4,7,10],"7(b13)":[0,4,7,10],"ø":[0,3,6,10],m6:[0,3,7,9],"m(7M)":[0,3,7,11]};
+const TIPOS_ACORDE={"7M":[0,4,7,11],m7:[0,3,7,10],"7":[0,4,7,10],"7(b13)":[0,4,8,10],"ø":[0,3,6,10],m6:[0,3,7,9],"m(7M)":[0,3,7,11]};
 const tipoAlvo=()=>escolha.alvo==="m7M"?"m(7M)":escolha.alvo;
 
-// Progressões da pessoa: { id, nome, menor, acordes: [[semitons desde a tônica, número do tipo], ...] }.
-// O número do tipo é a posição nesta lista e vai nos links e no aparelho: só acrescentar no fim, até 16
-const TIPOS_LIVRES=["7M","7","m7","ø","6","m6","m(7M)","°","7(b13)","7sus4","","m"];
-Object.assign(TIPOS_ACORDE,{"6":[0,4,7,9],"°":[0,3,6,9],"7sus4":[0,5,7,10],"":[0,4,7],m:[0,3,7]});
+// Progressões da pessoa: { id, nome, menor, acordes: [acorde, ...] }. Cada acorde são 5 números:
+// [semitons desde a tônica, tipo, sexta ou sétima, tensões, baixo]. Vão nos links e no aparelho: não mudar a ordem.
+// Tipo: 0 maior, 1 menor, 2 aumentado, 3 ø, 4 °, 5 sus4, 6 sus2. Sétima: 0 sem, 1 sexta, 2 menor, 3 maior.
+// Tensões: soma dos bits, na ordem de TENS. Baixo: -1 = fundamental, ou semitons desde a tônica
+const TENS=["b9","9","#9","11","#11","b13","13"], TENS_SEMI=[1,2,3,5,6,8,9], TENS_LETRA=[1,1,1,3,3,5,5];
+const TERCA=[[4,2],[3,2],[4,2],[3,2],[3,2],[5,3],[2,1]], QUINTA=[7,7,8,6,6,7,7], SETIMA=[null,[9,5],[10,6],[11,6]];
+const SETIMAS_DO_TIPO=[[0,1,2,3],[0,1,2,3],[0,2,3],[2],[2],[0,2],[0,2]];
+const setimaDe=(t,x)=>t===4?[9,6]:SETIMA[x];
+// Uma nona, uma 11 e uma 13 por vez: a nova substitui a antiga. Devolve os bits que saem quando este entra
+const saiCom=[2|4,1|4,1|2,1<<4,1<<3,1<<6,1<<5];
+const temTens=(x,i)=>!!(x>>i&1);
+// Tensões que não cabem: a mesma nota já está no acorde, ou o mesmo grau alterado (b13 com sexta, #11 com sus4)
+const tensLivre=(t,x,i)=>{
+  let tem=[TERCA[t],[QUINTA[t],4],setimaDe(t,x)].filter(Boolean);
+  return !tem.some(([n,l])=>n===TENS_SEMI[i]||l===TENS_LETRA[i]);
+};
+// Até 6 vozes no total, contando o baixo: a 5ª alterada e o baixo trocado também ocupam uma
+const maxTens=(t,b)=>3-(QUINTA[t]!==7?1:0)-(b>=0?1:0);
+// Deixa o acorde coerente depois de uma troca (ø só tem sétima menor, por exemplo)
+function ajustar([n,t,x,m,b]){
+  if(!SETIMAS_DO_TIPO[t].includes(x)) x=SETIMAS_DO_TIPO[t].includes(2)?2:0;
+  if(b===n) b=-1;
+  let cabem=TENS.map((_,i)=>i).filter(i=>temTens(m,i)&&tensLivre(t,x,i)).filter((i,_,l)=>!l.some(j=>j<i&&saiCom[i]>>j&1)).slice(0,maxTens(t,b));
+  return [n,t,x,cabem.reduce((s,i)=>s+(1<<i),0),b];
+}
 const CHAVE_PROGS="sorteador_progressoes_v1", MAX_ACORDES=16;
-const progValida=a=>Array.isArray(a)&&a.length>1&&a.length<=MAX_ACORDES&&a.every(x=>Array.isArray(x)&&x.length===2&&
-  Number.isInteger(x[0])&&x[0]>=0&&x[0]<12&&Number.isInteger(x[1])&&x[1]>=0&&x[1]<TIPOS_LIVRES.length);
+const progValida=a=>Array.isArray(a)&&a.length>1&&a.length<=MAX_ACORDES&&a.every(x=>Array.isArray(x)&&x.length===5&&x.every(Number.isInteger)&&
+  x[0]>=0&&x[0]<12&&x[1]>=0&&x[1]<7&&x[2]>=0&&x[2]<4&&x[3]>=0&&x[3]<128&&x[4]>=-1&&x[4]<12&&ajustar(x).join()===x.join());
 let progs=[];
 try{
   let lidas=JSON.parse(localStorage.getItem(CHAVE_PROGS));
@@ -969,26 +1019,63 @@ try{
 const minhaProg=k=>progs.find(x=>x.id===k);
 const progDe=k=>PROGRESSOES.hasOwnProperty(k)?PROGRESSOES[k]:minhaProg(k);
 const progAtual=()=>progDe(escolha.prog)||PROGRESSOES["251"];
+// Letras de cada tipo, a partir da fundamental. No 7(b13), a tensão entra no lugar da 5ª
+const PASSOS={m6:[0,2,4,5],"7(b13)":[0,2,5,6]};
+const passosDe=tipo=>PASSOS[tipo]||[0,2,4,6];
 const nomeDaProg=(k,nomes={})=>{ let p=progDe(k); return !p ? nomes[k]||T("suaProg") : p.nome||(p.menor?T("bluesMenor"):"Blues"); };
 
 // Grau e notas de um acorde livre. A letra segue a função: Db7 (♭II) e C#° (♯I) são a mesma tecla, com nomes diferentes
-function acordeLivre(raiz,semi,tipo,menor){
-  let dim=tipo==="ø"||tipo==="°", baixa=dim||tipo[0]==="m";
+function acordeLivre(raiz,[semi,t,x,m,b],menor){
+  let dim=t===3||t===4, baixa=dim||t===1;
   let sobe=dim&&(semi===1||!menor&&(semi===3||semi===8))||semi===6&&baixa;
   let letra=[0,1,1,2,2,3,4,4,5,5,6,6][semi]-(sobe?1:0);
   let natural=(menor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11])[letra], dif=semi-natural;
   let romano=GRAUS[letra]; if(baixa) romano=romano.toLowerCase();
-  let s=(semitomDe(raiz)+semi)%12, l=LETRA(raiz)+letra;
-  let passos=tipo==="6"||tipo==="m6"?[0,2,4,5]:tipo==="7sus4"?[0,3,4,6]:[0,2,4,6];
-  let monta=l=>TIPOS_ACORDE[tipo].map((n,i)=>{
-    let x=nota(letras[(l+passos[i])%7],(s+n)%12);
-    return tipo==="°"&&i===3&&x.length>2 ? nota(letras[(l+5)%7],(s+n)%12) : x;   // A em vez de Bbb
-  });
-  let notas=monta(l), dobrados=n=>n.filter(x=>x.length>2).length+(n[0].length>2?9:0);
-  // Fora da escala, usa o nome mais simples (E7 em vez de Fb7 com Ebb)
-  if(dif&&dobrados(notas)) [1,6].map(k=>monta((l+k)%7)).forEach(o=>{ if(dobrados(o)<dobrados(notas)) notas=o; });
-  return {grau:(dif>0?"♯":dif<0?"♭":"")+romano,cifra:notas[0]+tipo,notas};
+  let s=(semitomDe(raiz)+semi)%12, l0=LETRA(raiz)+letra;
+
+  // Vozes: sem tensões, o acorde inteiro. Com tensões, elas soam e a 5ª justa sai (menos
+  // nos acordes sem sexta nem sétima, que ficariam vazios); a fundamental fica no baixo
+  // (e volta às vozes quando só há uma tensão que não seja a nona, ou quando o baixo é outra nota)
+  let quais=TENS.map((_,i)=>i).filter(i=>temTens(m,i)), nona=quais.some(i=>i<3), set=setimaDe(t,x);
+  let F=[0,0], T3=TERCA[t], Q=[QUINTA[t],4], tens=quais.map(i=>[TENS_SEMI[i],TENS_LETRA[i]]);
+  let comF=!quais.length||b>=0||quais.length===1&&!nona, comQ=!quais.length||Q[0]!==7||!set;
+  let vozes=[comF&&F,T3,comQ&&Q,set,...tens].filter(Boolean), pilha=[T3,comQ&&Q,set,comF&&F,...tens].filter(Boolean);
+  let monta=l=>{
+    let nomeia=v=>v.map(([n,k])=>nota(letras[(l+k)%7],(s+n)%12)), base=nomeia(vozes);
+    // Tensões e a 7ª do ° com acidente dobrado viram a nota simples (A em vez de Bbb), se a letra vizinha estiver livre
+    let simples=(x,v)=>{
+      if(x.length<3||!(tens.includes(v)||t===4&&v===set)) return x;
+      return [1,6].map(k=>nota(letras[(LETRA(x)+k)%7],(s+v[0])%12)).find(y=>y.length<3&&!base.some(z=>z[0]===y[0]))||x;
+    };
+    let nomes=new Map(vozes.map((v,i)=>[v,simples(base[i],v)]));
+    return {raiz:nota(letras[l%7],s),notas:vozes.map(v=>nomes.get(v)),nomes};
+  };
+  let a=monta(l0), dobrados=a=>a.notas.filter(x=>x.length>2).length+(a.raiz.length>2?9:0);
+  // Fora da escala, ou com acidente triplo, usa o nome mais simples (E7 em vez de Fb7 com Ebb)
+  if((dif||a.notas.some(x=>x.length>3))&&dobrados(a)) [1,6].map(k=>monta((l0+k)%7)).forEach(o=>{ if(dobrados(o)<dobrados(a)) a=o; });
+
+  let emOrdem=v=>v.map(k=>a.nomes.get(k)), notas=emOrdem(vozes.slice().sort((p,q)=>p[0]-q[0])), ordens=null;
+  if(vozes.length>4){
+    // Cinco vozes ou mais: abertas, com as tensões em cima, em vez de um bloco de notas vizinhas
+    ordens=[emOrdem(pilha)];
+    if(!comF&&!comQ&&set) ordens.push(emOrdem([set,T3,tens[2],tens[0],tens[1]]));
+    // e as inversões, fechadas ou com a segunda voz de cima uma oitava abaixo (drop 2)
+    notas.forEach((_,k)=>{
+      let v=notas.slice(k).concat(notas.slice(0,k)), d=v.slice(), [x]=d.splice(-2,1);
+      ordens.push(v,[x,...d]);
+    });
+  }
+  let cifra=[["","6","7","7M"],["m","m6","m7","m(7M)"],["(#5)","","7(#5)","7M(#5)"],["","","ø"],["","","°"],["sus4","","7sus4"],["sus2","","7sus2"]][t][x];
+  if(quais.length){ let l=quais.map(i=>TENS[i]).join(","); cifra=cifra.endsWith(")")?cifra.slice(0,-1)+","+l+")":cifra+"("+l+")"; }
+  let baixo=a.raiz;
+  if(b>=0){
+    let alvo=(semitomDe(raiz)+b)%12, tentativas=[0,1,1,2,2,3,4,4,5,5,6,6].map(k=>nota(letras[(LETRA(a.raiz)+k)%7],alvo));
+    baixo=a.notas.find(x=>semitomDe(x)===alvo)||[tentativas[(alvo-s+12)%12],...tentativas].find(x=>x.length<3);
+    cifra+="/"+baixo;
+  }
+  return {grau:(dif>0?"♯":dif<0?"♭":"")+romano,cifra:a.raiz+cifra,raiz:baixo,notas,ordens,tensao:quais.length>0};
 }
+const quebraCifra=c=>c.replace(/[(/]/g,"<wbr>$&").replace(/,/g,",<wbr>");
 
 // Pentatônicas e Messiaen só existem como escala; Barry Harris vale também para acordes e arpejos
 const soEscala=f=>["pentas","messiaen","minhas"].includes(f);
@@ -1756,7 +1843,7 @@ function parar(){
     t.saida.gain.setTargetAtTime(0,audio.currentTime,.015);
     setTimeout(()=>t.saida.disconnect(),150);
   }catch(e){}
-  document.querySelectorAll("#pauta .tocando").forEach(x=>x.classList.remove("tocando"));
+  document.querySelectorAll("#pauta .tocando, #epAcordes .tocando").forEach(x=>x.classList.remove("tocando"));
   desenharSom();
 }
 
@@ -1778,7 +1865,7 @@ function tocar(so){
     saida.connect(limite).connect(audio.destination);
     let esta={saida,relogios:[]};
     tocando=esta;
-    let colunas=document.querySelectorAll("#pauta .coluna");
+    let colunas=document.querySelectorAll(el("editorProg").open?"#epAcordes [data-i]":"#pauta .coluna");
     quais.forEach((c,i)=>{
       somAtual[c].forEach(n=>notaSonora(audio,saida,n,t0+i*passo,i===quais.length-1?dura*1.3:dura,acordes?.17:.34));
       esta.relogios.push(setTimeout(()=>{
@@ -1803,20 +1890,24 @@ function desenharSom(){
   el("somAuto").setAttribute("aria-pressed",String(somLigado));
 }
 
+// Alturas reais para o som: o escrito menos a transposição (violão e baixo soam uma oitava abaixo)
+function alturasReais(colunas){
+  let inst=escolha.instrumento, queda=INSTRUMENTOS[inst][1]+(inst==="violao"||inst==="baixo"?12:0);
+  let alturas=colunas.map(c=>c.map(n=>midiDe(n)-queda));
+  if(colunas[0].length>1) while(Math.min(...alturas.flat())<48) alturas=alturas.map(c=>c.map(n=>n+12));   // acordes graves embolam
+  return alturas;
+}
+
 // colunas: lista de acordes (cada um, uma lista de notas); rotulos: texto sob cada coluna
 function desenharPauta(t,colunas,rotulos,cabeca,porLinha=colunas.length,compassos=false){
-  // Alturas reais para o som: o escrito menos a transposição (violão e baixo soam uma oitava abaixo)
-  let inst=escolha.instrumento, queda=INSTRUMENTOS[inst][1]+(inst==="violao"||inst==="baixo"?12:0);
-  let alturas=colunas.map(c=>c.map(n=>12*(Math.floor(n.grau/7)+1)+semitons[n.nome[0]]+ACIDENTE(n.nome)-queda));
-  if(colunas[0].length>1) while(Math.min(...alturas.flat())<48) alturas=alturas.map(c=>c.map(n=>n+12));   // acordes graves embolam
   parar();
-  somAtual=alturas;
+  somAtual=alturasReais(colunas);
 
   // Compassos com muitos acidentes não cabem de quatro em quatro
   if(compassos) while(porLinha>1&&colunas.some((_,i)=>i%porLinha===0&&!linhaDePauta(t,colunas.slice(i,i+porLinha),rotulos.slice(i,i+porLinha),cabeca,true).cabe)) porLinha--;
   let partes=[], topo, altura;
   for(let i=0;i<colunas.length;i+=porLinha){
-    let s=linhaDePauta(t,colunas.slice(i,i+porLinha),rotulos.slice(i,i+porLinha),cabeca,compassos);
+    let s=linhaDePauta(t,colunas.slice(i,i+porLinha),rotulos.slice(i,i+porLinha),cabeca,compassos&&Math.max(...colunas.flat().map(n=>n.grau)));
     topo=s.topo; altura=s.altura;
     partes.push("<g transform='translate(0 "+partes.length*altura+")'>"+s.svg+"</g>");
   }
@@ -1853,7 +1944,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca,compassos){
   while(alt(g0)<minimo) g0++;
   fundo=Math.max(fundo,y(g0-1)+8); topo=Math.min(topo,y(g0+14)-15);
   if(!melodia){ fundo=Math.max(58,fundo); topo=Math.min(-15,topo); }
-  if(compassos) topo=Math.min(-32,topo);   // a condução de vozes pode subir mais que os acordes soltos
+  if(compassos) topo=Math.min(-32,topo,y(compassos)-13);   // a condução de vozes pode subir mais que os acordes soltos
 
   // Nas progressões, cada compasso recebe a largura de que precisa e os acidentes vizinhos ficam lado a lado
   let plano=compassos?colunas.map((notas,i)=>{
@@ -1944,25 +2035,33 @@ const midiDe=n=>12*(Math.floor(n.grau/7)+1)+semitons[n.nome[0]]+ACIDENTE(n.nome)
 function desenharProgressao(t){
   let p=progAtual(), raiz=t.replace("m",""), tabela=ACORDES_PROG[p.menor?"menor":"maior"];
   let acordes=p.acordes.map(g=>{
-    if(Array.isArray(g)) return acordeLivre(raiz,g[0],TIPOS_LIVRES[g[1]],p.menor);
+    if(Array.isArray(g)) return acordeLivre(raiz,g,p.menor);
     let [letra,semi,tipo]=tabela[g], l=LETRA(raiz)+letra, s=semitomDe(raiz)+semi;
     if(tipo==="alvo") tipo=tipoAlvo();
-    let notas=TIPOS_ACORDE[tipo].map((n,i)=>nota(letras[(l+(tipo==="m6"&&i===3?5:2*i))%7],(s+n)%12));
+    let notas=TIPOS_ACORDE[tipo].map((n,i)=>nota(letras[(l+passosDe(tipo)[i])%7],(s+n)%12));
     if(p.triades){ notas.pop(); tipo=tipo.replace(/7M?$/,""); }
-    return {grau:g.replace("7",""),cifra:notas[0]+tipo,notas};
+    return {grau:g.replace("7",""),cifra:notas[0]+tipo,raiz:notas[0],notas,tensao:tipo==="7(b13)"};
   });
-  el("campo").innerHTML=acordes.map((a,i)=>"<li class='grau acorde'><button type='button' data-acorde='"+i+"'><small>"+a.grau+"</small><span>"+a.cifra.replace("(","<wbr>(")+"</span></button></li>").join("");
+  el("campo").innerHTML=acordes.map((a,i)=>"<li class='grau acorde'><button type='button' data-acorde='"+i+"'><small>"+a.grau+"</small><span>"+quebraCifra(a.cifra)+"</span></button></li>").join("");
   el("tituloPauta").innerHTML=seguro(nomeDaProg(escolha.prog))+" <small>• "+T("progAjuda")+"</small>";
 
-  // Baixo no som real; se encostar nas vozes, a linha inteira usa uma região mais grave
-  let queda=INSTRUMENTOS[escolha.instrumento][1], fundamentais=acordes.map(a=>(semitomDe(a.notas[0])-queda+12)%12);
+  let {vozes,som}=vozesDe(acordes);
+  desenharPauta(t,vozes,acordes.map(a=>a.cifra),"semibreve",4,true);
+  somAtual=som;
+}
+
+// Vozes (escritas, para a partitura) e som real, com o baixo na frente
+function vozesDe(acordes){
+  // Se o baixo encostar nas vozes, a linha inteira usa uma região mais grave
+  let queda=INSTRUMENTOS[escolha.instrumento][1], fundamentais=acordes.map(a=>(semitomDe(a.raiz)-queda+12)%12), vozes, som;
   for(let piso of [40,38,36,33,31]){
     let baixos=linhaDoBaixo(fundamentais,piso);
-    desenharPauta(t,conduzir(acordes.map(a=>a.notas),baixos),acordes.map(a=>a.cifra),"semibreve",4,true);
-    let livre=somAtual.every((v,i)=>baixos[i]<v[0]-2);
-    somAtual=somAtual.map((v,i)=>[baixos[i],...v]);
-    if(livre) break;
+    vozes=conduzir(acordes,baixos);
+    let alturas=alturasReais(vozes);
+    som=alturas.map((v,i)=>[baixos[i],...v]);
+    if(som.every(v=>v[0]<v[1]-2)) break;
   }
+  return {vozes,som};
 }
 
 // O baixo anda por grau quando pode e, nos saltos, por quarta ou quinta; nunca salta uma sétima
@@ -1978,38 +2077,41 @@ function linhaDoBaixo(fundamentais,piso){
   return saida;
 }
 
-// De tríade para tétrade (ou o contrário) uma voz entra ou sai: a que deixa as outras andarem menos
+// Quando o número de vozes muda, algumas entram ou saem: as que deixam as outras andarem menos
 function emparelhar(a,b){
-  if(a.length===b.length) return [a,b];
-  let [curta,longa]=a.length<b.length?[a,b]:[b,a], melhor=null, menos=1e9;
-  longa.forEach((_,k)=>{
-    let l=longa.filter((_,j)=>j!==k), c=l.reduce((s,x,j)=>s+Math.abs(x-curta[j]),0);
-    if(c<menos){ menos=c; melhor=l; }
-  });
-  return a.length<b.length?[a,melhor]:[melhor,b];
+  let menor=(longa,curta)=>{
+    if(longa.length===curta.length) return {l:longa,c:longa.reduce((s,x,j)=>s+Math.abs(x-curta[j]),0)};
+    return longa.map((_,k)=>menor(longa.filter((_,j)=>j!==k),curta)).reduce((x,y)=>y.c<x.c?y:x);
+  };
+  return a.length<b.length ? [a,menor(b,a).l] : [menor(a,b).l,b];
 }
 
 // Escolhe a posição de cada acorde para a passagem inteira soar bem: vozes andam pouco, notas comuns ficam
 // paradas, tudo não anda junto com o baixo, e quintas e oitavas paralelas são proibidas
 function conduzir(acordes,baixos){
   let minimo=minimoDosAcordes(), queda=INSTRUMENTOS[escolha.instrumento][1];   // baixos: som real; vozes: escrito
-  let posicoes=acordes.map(notas=>notas.flatMap((_,k)=>{
-    let v=subir(notas.slice(k).concat(notas.slice(0,k)),minimo), acima=v.map(n=>({nome:n.nome,grau:n.grau+7}));
-    return [v,acima].map(x=>({v:x,m:x.map(midiDe),inv:k})).filter(x=>x.m[0]<minimo+15);
+  let posicoes=acordes.map(({notas,tensao,ordens})=>(ordens||notas.map((_,k)=>notas.slice(k).concat(notas.slice(0,k)))).flatMap((lista,k)=>{
+    let v=subir(lista,minimo), acima=v.map(n=>({nome:n.nome,grau:n.grau+7}));
+    return [v,acima].map(x=>({v:x,m:x.map(midiDe),inv:tensao?0:k,tensao})).filter(x=>x.m[0]<minimo+15&&x.m[x.m.length-1]<minimo+27);
   }));
+  posicoes=posicoes.map((l,i)=>l.length?l:[acordes[i].ordens?acordes[i].ordens[0]:acordes[i].notas].map(o=>{ let v=subir(o,minimo); return {v,m:v.map(midiDe),inv:0,tensao:true}; }));
   let passagem=(a,b,i)=>{
     let [de,para]=emparelhar(a.m,b.m), d=para.map((x,k)=>x-de[k]), db=baixos[i]-baixos[i-1];
     let custo=d.reduce((s,x)=>s+Math.abs(x),0);
     if(!custo) return 0;
     if(d.every(x=>x>0)||d.every(x=>x<0)) custo+=Math.sign(d[0])===Math.sign(db)?14:2;
+    // Quando o baixo sobe uma quarta (ii–V, V–I), a sétima resolve descendo por grau ou fica parada
+    if((db+12)%12===5) de.forEach((x,k)=>{ if((x-baixos[i-1]-queda+120)%12===10&&(d[k]>0||d[k]<-2)) custo+=10; });
     let A=[baixos[i-1]+queda,...de], B=[baixos[i]+queda,...para];
     for(let x=0;x<A.length;x++) for(let y=x+1;y<A.length;y++){
       let q=(A[y]-A[x])%12, z=(B[y]-B[x])%12;
-      if(q===z&&(q===7||q===0)&&A[x]!==B[x]) custo+=40;   // na prática, proibido
+      if(q===z&&(q===7||q===0)&&A[x]!==B[x]) custo+=300;   // na prática, proibido
     }
     return custo;
   };
-  let altura=x=>Math.abs(x.m[0]-minimo-5)*.15;
+  // Com tensões, evita vozes vizinhas a meio tom, principalmente as duas de cima
+  let altura=x=>Math.abs(x.m[0]-minimo-5)*.15+
+    (x.tensao?x.m.reduce((s,n,k)=>s+(k&&n-x.m[k-1]===1?(k===x.m.length-1?6:3):0),0):0);
   let melhor=posicoes[0].map(x=>({x,custo:(x.inv?3:0)+altura(x),antes:null}));
   for(let i=1;i<acordes.length;i++) melhor=posicoes[i].map(x=>{
     let op=melhor.map(a=>({x,custo:a.custo+passagem(a.x,x,i)+altura(x),antes:a}));
@@ -2206,16 +2308,18 @@ function copiar(texto,dentro,pronto){
 }
 
 let marcadasEnvio=new Set();
-// #progressoes=M227100.Nome~m...  (M = maior, m = menor; cada acorde: semitons e tipo, em hexadecimal)
-const criarLinkProg=lista=>ENDERECO+"#progressoes="+lista.map(c=>(c.menor?"m":"M")+c.acordes.map(([s,t])=>s.toString(16)+t.toString(16)).join("")+"."+emLink(c.nome)).join("~");
+// #progressoes=M2120000...Nome~m...  (M = maior, m = menor; cada acorde, 5 letras ou algarismos em base 36:
+// semitons, tipo*4+sétima, tensões em duas casas, baixo+1)
+const criarLinkProg=lista=>ENDERECO+"#progressoes="+lista.map(c=>(c.menor?"m":"M")+c.acordes.map(([n,t,x,m,b])=>
+  n.toString(36)+(t*4+x).toString(36)+m.toString(36).padStart(2,"0")+(b+1).toString(36)).join("")+"."+emLink(c.nome)).join("~");
 function lerLinkProg(texto){
   let achado=/#progressoes=(\S+)/.exec(texto);
   if(!achado) return [];
   return achado[1].split("~").slice(0,200).map(x=>{
-    let m=/^([Mm])((?:[0-9a-b][0-9a-f]){2,16})\.([^.]*)/.exec(x), nome="";
+    let m=/^([Mm])((?:[0-9a-z]{5}){2,16})\.([^.]*)/.exec(x), nome="";
     if(!m) return null;
     try{ nome=decodeURIComponent(m[3]).replace(/\s+/g," ").trim().slice(0,40); }catch(e){}
-    let acordes=m[2].match(/../g).map(k=>[parseInt(k[0],16),parseInt(k[1],16)]);
+    let acordes=m[2].match(/.{5}/g).map(k=>{ let n=i=>parseInt(k[i],36); return [n(0),n(1)>>2,n(1)&3,n(2)*36+n(3),n(4)-1]; });
     return nome&&progValida(acordes) ? {nome,menor:m[1]==="m",acordes} : null;
   }).filter(Boolean);
 }
@@ -2276,7 +2380,7 @@ el("envioCopiar").addEventListener("click",()=>
 
 // Importar: pelo link aberto (lista já vem pronta) ou colando o texto
 let recebidas=null, recebeProgs=false;
-const cifrasEmC=c=>c.acordes.map(([n,k])=>acordeLivre("C",n,TIPOS_LIVRES[k],c.menor).cifra).join(" ");
+const cifrasEmC=c=>c.acordes.map(a=>acordeLivre("C",a,c.menor).cifra).join(" ");
 function abrirEntrada(lista,comProgs=false){
   recebidas=lista; recebeProgs=comProgs;
   el("entradaTitulo").textContent=T(comProgs ? (lista?"progImpRecebidas":"progImpTitulo") : (lista?"impRecebidas":"impTitulo"));
@@ -2471,12 +2575,21 @@ el("edApagar").addEventListener("click",()=>{
   fecharEditor(colecoes[0]?colecoes[0].id:"");
 });
 
-// Editor de progressões, sempre em C ou Cm. Tocar numa nota acrescenta o acorde mais comum daquele grau
+// Editor de progressões, sempre em C ou Cm, na lógica da faixa de acordes do Logic Pro (referência do dono).
+// Com o "+" marcado, tocar numa nota acrescenta o acorde daquele grau; com um acorde marcado, muda esse acorde
 const novoIdProg=()=>"p"+novoId().slice(1);
-const TIPO_COMUM={maior:["7M","7","m7","7M","m7","7M","ø","7","7M","m7","7","ø"],menor:["m6","7M","ø","7M","ø","m7","ø","7(b13)","7M","ø","7","°"]};
-let editandoProg=null, apagarProgArmado=false, edAcordes=[], edMenor=false, edSel=-1;
+const T9=1<<1, TS11=1<<4, TB9=1, TB13=1<<5;
+const COMUNS={
+  maior:[[0,3],[0,2],[1,2],[0,3],[1,2],[0,3],[3,2],[0,2],[0,3],[1,2],[0,2],[3,2]],
+  natural:[[1,2],[0,3],[3,2],[0,3],[3,2],[1,2],[3,2],[1,2],[0,3],[3,2],[0,2],[4,2]],
+  harmonica:[[1,3],[0,3],[3,2],[2,3],[3,2],[1,2],[3,2],[0,2,TB9+TB13],[0,3],[3,2],[0,2],[4,2]],
+  melodica:[[1,1],[0,3],[1,2],[2,3],[3,2],[0,2,T9+TS11],[3,2],[0,2,TB13],[0,3],[3,2],[0,2],[3,2]]
+};
+const NOTAS_EDITOR=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+let edEscala="harmonica", editandoProg=null, apagarProgArmado=false, edAcordes=[], edMenor=false, edSel=-1;   // edSel -1 = "+"
 function abrirEditorProg(c){
   editandoProg=c; apagarProgArmado=false;
+  parar();
   let n=1;
   while(progs.some(x=>x.nome===T("edProgPadrao",{n}))) n++;
   el("epTitulo").textContent=T(c?"edEditarProg":"edNovaProg");
@@ -2486,44 +2599,84 @@ function abrirEditorProg(c){
   el("epApagar").textContent=T("edApagarProg");
   edAcordes=c?c.acordes.map(x=>x.slice()):[];
   edMenor=c?!!c.menor:tipoAtual()==="menor";
-  edSel=edAcordes.length-1;
+  edSel=-1;
   desenharEditorProg();
   el("editorProg").showModal();
 }
 function desenharEditorProg(){
-  let livre=(n,k)=>acordeLivre("C",n,TIPOS_LIVRES[k],edMenor), sel=edAcordes[edSel];
+  let sel=edAcordes[edSel], cheio=edAcordes.length>=MAX_ACORDES;
+  let botao=(dado,v,texto,marcado,fora)=>"<button type='button' data-"+dado+"='"+v+"' aria-pressed='"+!!marcado+"'"+(fora?" disabled":"")+">"+texto+"</button>";
+  parar();
   el("epErro").textContent="";
   el("epTom").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(!!b.dataset.menor===edMenor)));
-  el("epAcordes").innerHTML=edAcordes.map(([n,k],i)=>{ let a=livre(n,k); return "<button type='button' data-i='"+i+"' aria-pressed='"+(i===edSel)+"'><small>"+a.grau+"</small>"+a.cifra+"</button>"; }).join("");
+  el("epMenor").hidden=!edMenor||!!sel;
+  el("epEscala").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.escala===edEscala)));
+  el("epAcordes").innerHTML=edAcordes.map((x,i)=>{ let a=acordeLivre("C",x,edMenor); return botao("i",i,"<small>"+a.grau+"</small><span>"+quebraCifra(a.cifra)+"</span>",i===edSel); }).join("")+
+    (cheio?"":"<button type='button' class='mais' data-mais='1' aria-label='"+seguro(T("progMais"))+"' aria-pressed='"+!sel+"'>+</button>");
+  el("epOuvir").textContent=T(sel?"progOuvirUm":"progOuvirTudo");
+  el("epOuvir").disabled=!edAcordes.length;
+  el("epMover").hidden=el("epDetalhe").hidden=!sel;
   el("epMover").querySelectorAll("button").forEach(b=>{
     let m=Number(b.dataset.mover);
     b.disabled=m!==0&&!edAcordes[edSel+m];
     if(m) b.setAttribute("aria-label",T(m<0?"progAntes":"progDepois"));
   });
-  el("epAjuda").textContent=T("progAjudaNotas",{n:edMenor?"Cm":"C"});
-  el("epNotas").innerHTML=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"].map((x,i)=>"<button type='button' data-n='"+i+"'"+(edAcordes.length>=MAX_ACORDES?" disabled":"")+">"+x+"</button>").join("");
-  el("epRotTipo").hidden=el("epTipos").hidden=!sel;
-  if(sel) el("epTipos").innerHTML=TIPOS_LIVRES.map((_,k)=>"<button type='button' data-k='"+k+"' aria-pressed='"+(k===sel[1])+"'>"+livre(sel[0],k).cifra+"</button>").join("");
+  el("epAjuda").textContent=sel ? T("progFund") : T("progAjudaNotas",{n:edMenor?"Cm":"C"})+(edAcordes.length?" "+T("progAjudaEditar"):"");
+  el("epNotas").innerHTML=NOTAS_EDITOR.map((x,i)=>botao("n",i,x,sel&&sel[0]===i,!sel&&cheio)).join("");
+  if(!sel) return;
+  let [n,t,x,m,b]=sel, max=maxTens(t,b), tem=TENS.filter((_,i)=>temTens(m,i)).length;
+  el("epTipos").innerHTML=T("progTipos").split("|").map((k,i)=>botao("t",i,k,i===t)).join("");
+  el("epSetimas").innerHTML=[T("progSemSet"),"6","7","7M"].map((k,i)=>botao("x",i,k,i===x,!SETIMAS_DO_TIPO[t].includes(i))).join("");
+  el("epRotTens").textContent=T("progTens",{n:max});
+  el("epTensoes").innerHTML=TENS.map((k,i)=>botao("m",i,k,temTens(m,i),!tensLivre(t,x,i)||!temTens(m,i)&&tem>=max&&!trocaTens(m,i))).join("");
+  el("epBaixo").replaceChildren(new Option(T("progBaixoFund"),"-1"),...NOTAS_EDITOR.map((k,i)=>new Option(k,i)).filter((_,i)=>i!==n));
+  el("epBaixo").value=b;
 }
-el("epTom").addEventListener("click",e=>{ let b=e.target.closest("button"); if(b){ edMenor=!!b.dataset.menor; desenharEditorProg(); } });
-el("epAcordes").addEventListener("click",e=>{ let b=e.target.closest("button"); if(b){ edSel=Number(b.dataset.i); desenharEditorProg(); el("epAcordes").children[edSel].focus({preventScroll:true}); } });
-el("epNotas").addEventListener("click",e=>{
-  let b=e.target.closest("button");
-  if(!b||b.disabled) return;
-  let n=Number(b.dataset.n), tipo=edMenor&&n===0?tipoAlvo():TIPO_COMUM[edMenor?"menor":"maior"][n];
-  edAcordes.splice(++edSel,0,[n,TIPOS_LIVRES.indexOf(tipo)]);
+const trocaTens=(m,i)=>m&saiCom[i];
+function mudarAcorde(muda,foco){
+  let a=edAcordes[edSel].slice();
+  muda(a);
+  edAcordes[edSel]=ajustar(a);
+  desenharEditorProg();
+  let b=foco&&document.querySelector(foco);
+  if(b) b.focus({preventScroll:true});
+}
+const cliqueEm=(id,f)=>el(id).addEventListener("click",e=>{ let b=e.target.closest("button"); if(b&&!b.disabled) f(b); });
+cliqueEm("epTom",b=>{ edMenor=!!b.dataset.menor; desenharEditorProg(); });
+cliqueEm("epEscala",b=>{ edEscala=b.dataset.escala; desenharEditorProg(); });
+cliqueEm("epAcordes",b=>{
+  edSel=b.dataset.mais||Number(b.dataset.i)===edSel?-1:Number(b.dataset.i);
+  desenharEditorProg();
+  let foco=el("epAcordes").querySelector("[aria-pressed='true']");
+  if(foco) foco.focus({preventScroll:true});
+});
+cliqueEm("epNotas",b=>{
+  let n=Number(b.dataset.n);
+  if(edSel>=0) return mudarAcorde(a=>{ a[0]=n; },"#epNotas [data-n='"+n+"']");
+  let [t,x,m=0]=COMUNS[edMenor?edEscala:"maior"][n];
+  edAcordes.push([n,t,x,m,-1]);
   desenharEditorProg();
   el("epNotas").children[n].focus({preventScroll:true});
 });
-el("epTipos").addEventListener("click",e=>{ let b=e.target.closest("button"); if(b){ let k=Number(b.dataset.k); edAcordes[edSel][1]=k; desenharEditorProg(); el("epTipos").children[k].focus({preventScroll:true}); } });
-el("epMover").addEventListener("click",e=>{
-  let b=e.target.closest("button");
-  if(!b||b.disabled) return;
+cliqueEm("epTipos",b=>mudarAcorde(a=>{ a[1]=Number(b.dataset.t); },"#epTipos [data-t='"+b.dataset.t+"']"));
+cliqueEm("epSetimas",b=>mudarAcorde(a=>{ a[2]=Number(b.dataset.x); },"#epSetimas [data-x='"+b.dataset.x+"']"));
+cliqueEm("epTensoes",b=>mudarAcorde(a=>{ let i=Number(b.dataset.m); a[3]=temTens(a[3],i)?a[3]&~(1<<i):a[3]&~saiCom[i]|1<<i; },"#epTensoes [data-m='"+b.dataset.m+"']"));
+el("epBaixo").addEventListener("change",e=>mudarAcorde(a=>{ a[4]=Number(e.target.value); }));
+cliqueEm("epMover",b=>{
   let m=Number(b.dataset.mover);
   if(m){ [edAcordes[edSel],edAcordes[edSel+m]]=[edAcordes[edSel+m],edAcordes[edSel]]; edSel+=m; }
-  else { edAcordes.splice(edSel,1); edSel=edAcordes.length?Math.max(0,edSel-1):-1; }
+  else { edAcordes.splice(edSel,1); edSel=-1; }
   desenharEditorProg();
 });
+el("epOuvir").addEventListener("click",()=>{
+  if(tocando){ parar(); return; }
+  let inst=escolha.instrumento;
+  escolha.instrumento="piano";   // só para o cálculo: o som não depende do instrumento da partitura
+  somAtual=vozesDe(edAcordes.map(x=>acordeLivre("C",x,edMenor))).som;
+  escolha.instrumento=inst;
+  tocar(edSel>=0?edSel:undefined);
+});
+el("editorProg").addEventListener("close",parar);
 function fecharEditorProg(id){
   try{ localStorage.setItem(CHAVE_PROGS,JSON.stringify(progs)); }catch(e){}
   escolha.prog=id;
