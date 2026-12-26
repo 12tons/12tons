@@ -154,6 +154,7 @@ dialog .principal + button, #envioCopiar + form button { margin-top: 8px; }
 #campo.seis li { width: calc(16.66% - 5px); }
 #campo.cinco li { width: calc(20% - 5px); }
 #campo li.grau { min-height: 52px; padding: 0; }
+#campo li.acorde { min-height: 62px; }
 #campo button { flex: 1; width: 100%; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; background: none; border: 1px solid transparent; border-radius: 10px; }
 #campo button[aria-pressed="true"] { background: rgba(59, 130, 246, 0.25); border-color: var(--primary); color: var(--azul); }
 #tituloPauta { margin-top: 16px; font-weight: 600; font-size: 1.05rem; }
@@ -165,6 +166,14 @@ dialog .principal + button, #envioCopiar + form button { margin-top: 8px; }
 select { width: 100%; min-height: 44px; padding: 8px 36px 8px 12px; font: inherit; font-size: 1rem; color: var(--text); border: 1px solid var(--card-light); border-radius: 10px; -webkit-appearance: none; appearance: none; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; }
 select:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 .trocou { animation: surgir 0.25s ease; }
+.som { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.som button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; font-size: 0.9rem; font-weight: 600; border-radius: 21px; border: 1px solid var(--card-light); background: var(--bg); }
+#escutar { min-width: 116px; color: var(--azul); }
+#somAuto { font-weight: 500; color: var(--muted); }
+#somAuto[aria-pressed="true"] { color: var(--azul); }
+#somAuto[aria-pressed="true"] .corte, #somAuto[aria-pressed="false"] .ondas { display: none; }
+#pauta .tocando { fill: var(--laranja); }
+#pauta .tocando text { fill: var(--laranja); }
 .acoes { display: flex; justify-content: space-between; margin-top: 8px; }
 .acoes button { background: none; border: none; color: #93c5fd; font-size: 0.88rem; min-height: 44px; padding: 0 6px; }
 .acoes button:disabled { opacity: 0.35; cursor: default; }
@@ -320,6 +329,10 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
       <p id="tituloPauta" aria-live="polite"></p>
       <p id="mesmas" hidden></p>
       <svg id="pauta" role="img"></svg>
+      <div class="som">
+        <button type="button" id="escutar"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="escutarIcone" d=""/></svg><span></span></button>
+        <button type="button" id="somAuto" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="ondas" d="M15.5 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/><path class="corte" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span data-t="somAuto"></span></button>
+      </div>
     </div>
     <div class="acoes">
       <button type="button" id="anterior" data-t="anterior">Anterior</button>
@@ -442,6 +455,7 @@ const el = id => document.getElementById(id);
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
+  escutar:"Escutar", parar:"Parar", somAuto:"Tocar sozinho",
   instalarAgora:"Instalar agora", aguarde:"Se você acabou de abrir o app, aguarde meio minuto: o botão de instalar pode aparecer aqui.", liberado:"O navegador já liberou a instalação.",
   edOrdem:"Ordem das notas", edEscala:"Escala", edSerie:"Série", edAjudaSerie:"Toque nas notas na ordem da série. Pode começar por qualquer uma: o app transpõe para os 12 tons.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversão|retrógrado da inversão", compartilhar:"Compartilhar", importar:"Importar", compAjuda:"Quem abrir o link pode adicionar a coleção ao próprio app. Guarde o link também como cópia de segurança.", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar coleções", impAjuda:"Cole aqui o link que você recebeu ou guardou.", impAdicionar:"Adicionar", impErro:"Não achei nenhuma coleção nesse texto. Confira se o link está inteiro.", impRecebidas:"Coleções recebidas", impJaTem:"você já tem",
   minhas:"Minhas coleções", suaColecao:"Sua coleção de notas", novaColecao:"+ Nova coleção", editarColecao:"Editar", semColecao:"Você ainda não criou nenhuma. Monte uma e ela aparece aqui.", edNova:"Nova coleção", edEditar:"Editar coleção", edNome:"Nome", edAjuda:"Marque as notas a partir de C. O app transpõe para os 12 tons.", edSalvar:"Salvar", edApagar:"Apagar coleção", edConfirma:"Toque de novo para apagar", edCancelar:"Cancelar", edPoucas:"Marque pelo menos mais uma nota.", edRepetido:"Já existe uma coleção com esse nome.", edPadrao:"Coleção {n}",
@@ -471,10 +485,11 @@ pt: {
     ['Um tom de cada vez','<p>Pratique acordes, escalas ou uma música nos <strong>12 tons</strong>.</p><p>O app mostra só a tonalidade atual, com a armadura e o campo harmônico. As próximas ficam escondidas, para você pensar em cada uma quando ela chegar.</p>'],
     ['Escolha o que estudar','<ul><li><strong>Acordes, arpejos ou escalas</strong>, com tríades, tétrades, modos, pentatônicas, Barry Harris, Messiaen ou suas próprias coleções de notas.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li><li><strong>Instrumento:</strong> a partitura já sai transposta para ele.</li></ul>'],
     ['Com ou sem sorteio','<ul><li><strong>Sorteado:</strong> o app sorteia o tom em que o ciclo começa.</li><li><strong>Eu escolho:</strong> você marca o tom inicial e segue a ordem a partir dele, sem sorteio.</li></ul>'],
-    ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As 12 barras mostram quanto falta.</p><p>Em arpejos e escalas, toque em um grau (I, II, III…) para ver a partitura dele.</p><p>Se fechar o app no meio, ele volta de onde você parou.</p>']
+    ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As 12 barras mostram quanto falta.</p><p>Em arpejos e escalas, toque em um grau (I, II, III…) para ver e ouvir.</p><p>Se fechar o app no meio, ele volta de onde você parou.</p>']
   ]
 },
 en: {
+  escutar:"Listen", parar:"Stop", somAuto:"Auto-play",
   instalarAgora:"Install now", aguarde:"If you have just opened the app, wait half a minute: the install button may appear here.", liberado:"Your browser is ready to install the app.",
   edOrdem:"Note order", edEscala:"Scale", edSerie:"Row", edAjudaSerie:"Tap the notes in the order of the row. You can start on any note: the app transposes it to all 12 keys.", edQuantas:"Selected notes: {n}", formas:"prime|retrograde|inversion|retrograde inversion", compartilhar:"Share", importar:"Import", compAjuda:"Anyone who opens the link can add the collection to their own app. You can also keep the link as a backup.", compTodas:"All ({n})", enviar:"Send", impTitulo:"Import collections", impAjuda:"Paste the link you received or saved.", impAdicionar:"Add", impErro:"No collection found in this text. Check that the link is complete.", impRecebidas:"Collections received", impJaTem:"you already have it",
   minhas:"My collections", suaColecao:"Your note collection", novaColecao:"+ New collection", editarColecao:"Edit", semColecao:"You have not created any yet. Build one and it will show up here.", edNova:"New collection", edEditar:"Edit collection", edNome:"Name", edAjuda:"Select the notes starting on C. The app transposes them to all 12 keys.", edSalvar:"Save", edApagar:"Delete collection", edConfirma:"Tap again to delete", edCancelar:"Cancel", edPoucas:"Select at least one more note.", edRepetido:"A collection with this name already exists.", edPadrao:"Collection {n}",
@@ -504,10 +519,11 @@ en: {
     ['One key at a time','<p>Practice chords, scales or a tune in <strong>all 12 keys</strong>.</p><p>The app shows only the current key, with its key signature and diatonic chords. The next ones stay hidden, so you think about each key when it comes up.</p>'],
     ['Choose what to practice','<ul><li><strong>Chords, arpeggios or scales</strong>, with triads, seventh chords, modes, pentatonics, Barry Harris, Messiaen or your own note collections.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li><li><strong>Instrument:</strong> the sheet music is transposed for it.</li></ul>'],
     ['Random or not','<ul><li><strong>Random:</strong> the app picks the key the cycle starts on.</li><li><strong>I choose:</strong> you set the starting key and follow the order from there, with nothing left to chance.</li></ul>'],
-    ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The 12 bars show how far you have come.</p><p>In arpeggios and scales, tap a degree (I, II, III…) to see its sheet music.</p><p>If you close the app midway, it picks up where you left off.</p>']
+    ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The 12 bars show how far you have come.</p><p>In arpeggios and scales, tap a degree (I, II, III…) to see and hear it.</p><p>If you close the app midway, it picks up where you left off.</p>']
   ]
 },
 es: {
+  escutar:"Escuchar", parar:"Detener", somAuto:"Sonar solo",
   instalarAgora:"Instalar ahora", aguarde:"Si acabas de abrir la app, espera medio minuto: el botón de instalar puede aparecer aquí.", liberado:"El navegador ya permite la instalación.",
   edOrdem:"Orden de las notas", edEscala:"Escala", edSerie:"Serie", edAjudaSerie:"Toca las notas en el orden de la serie. Puedes empezar por cualquiera: la app la transporta a los 12 tonos.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversión|retrógrado de la inversión", compartilhar:"Compartir", importar:"Importar", compAjuda:"Quien abra el enlace puede añadir la colección a su propia app. Guarda el enlace también como copia de seguridad.", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar colecciones", impAjuda:"Pega aquí el enlace que recibiste o guardaste.", impAdicionar:"Añadir", impErro:"No encontré ninguna colección en ese texto. Revisa que el enlace esté completo.", impRecebidas:"Colecciones recibidas", impJaTem:"ya la tienes",
   minhas:"Mis colecciones", suaColecao:"Tu colección de notas", novaColecao:"+ Nueva colección", editarColecao:"Editar", semColecao:"Todavía no has creado ninguna. Arma una y aparecerá aquí.", edNova:"Nueva colección", edEditar:"Editar colección", edNome:"Nombre", edAjuda:"Marca las notas a partir de C. La app las transporta a los 12 tonos.", edSalvar:"Guardar", edApagar:"Borrar colección", edConfirma:"Toca otra vez para borrar", edCancelar:"Cancelar", edPoucas:"Marca al menos una nota más.", edRepetido:"Ya existe una colección con ese nombre.", edPadrao:"Colección {n}",
@@ -537,10 +553,11 @@ es: {
     ['Un tono a la vez','<p>Practica acordes, escalas o una canción en los <strong>12 tonos</strong>.</p><p>La app muestra solo la tonalidad actual, con su armadura y su campo armónico. Las siguientes quedan ocultas, para que pienses en cada una cuando llegue.</p>'],
     ['Elige qué estudiar','<ul><li><strong>Acordes, arpegios o escalas</strong>, con tríadas, tétradas, modos, pentatónicas, Barry Harris, Messiaen o tus propias colecciones de notas.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li><li><strong>Instrumento:</strong> la partitura ya sale transportada para él.</li></ul>'],
     ['Con o sin sorteo','<ul><li><strong>Al azar:</strong> la app sortea el tono en el que empieza el ciclo.</li><li><strong>Yo elijo:</strong> marcas el tono inicial y sigues el orden desde ahí, sin sorteo.</li></ul>'],
-    ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las 12 barras muestran cuánto falta.</p><p>En arpegios y escalas, toca un grado (I, II, III…) para ver su partitura.</p><p>Si cierras la app a mitad del ciclo, vuelve a donde lo dejaste.</p>']
+    ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las 12 barras muestran cuánto falta.</p><p>En arpegios y escalas, toca un grado (I, II, III…) para verlo y escucharlo.</p><p>Si cierras la app a mitad del ciclo, vuelve a donde lo dejaste.</p>']
   ]
 },
 de: {
+  escutar:"Anhören", parar:"Stopp", somAuto:"Automatisch",
   instalarAgora:"Jetzt installieren", aguarde:"Wenn du die App gerade erst geöffnet hast, warte eine halbe Minute: Der Installationsbutton kann hier erscheinen.", liberado:"Der Browser ist bereit für die Installation.",
   edOrdem:"Reihenfolge der Töne", edEscala:"Skala", edSerie:"Reihe", edAjudaSerie:"Tippe die Töne in der Reihenfolge der Reihe an. Du kannst mit jedem Ton beginnen: Die App transponiert in alle 12 Tonarten.", edQuantas:"Gewählte Töne: {n}", formas:"Grundreihe|Krebs|Umkehrung|Krebsumkehrung", compartilhar:"Teilen", importar:"Importieren", compAjuda:"Wer den Link öffnet, kann die Sammlung in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", compTodas:"Alle ({n})", enviar:"Senden", impTitulo:"Sammlungen importieren", impAjuda:"Füge hier den Link ein, den du erhalten oder gespeichert hast.", impAdicionar:"Hinzufügen", impErro:"In diesem Text ist keine Sammlung. Prüfe, ob der Link vollständig ist.", impRecebidas:"Empfangene Sammlungen", impJaTem:"schon vorhanden",
   minhas:"Meine Sammlungen", suaColecao:"Deine Tonsammlung", novaColecao:"+ Neue Sammlung", editarColecao:"Bearbeiten", semColecao:"Du hast noch keine angelegt. Stelle eine zusammen, dann erscheint sie hier.", edNova:"Neue Sammlung", edEditar:"Sammlung bearbeiten", edNome:"Name", edAjuda:"Wähle die Töne ab C. Die App transponiert sie in alle 12 Tonarten.", edSalvar:"Speichern", edApagar:"Sammlung löschen", edConfirma:"Zum Löschen erneut tippen", edCancelar:"Abbrechen", edPoucas:"Wähle mindestens einen weiteren Ton.", edRepetido:"Eine Sammlung mit diesem Namen gibt es schon.", edPadrao:"Sammlung {n}",
@@ -570,10 +587,11 @@ de: {
     ['Eine Tonart nach der anderen','<p>Übe Akkorde, Tonleitern oder ein Stück in <strong>allen 12 Tonarten</strong>.</p><p>Die App zeigt nur die aktuelle Tonart mit Vorzeichen und leitereigenen Akkorden. Die nächsten bleiben verborgen, damit du an jede erst denkst, wenn sie dran ist.</p><p>Notennamen international: <strong>B</strong> = H, <strong>Bb</strong> = B.</p>'],
     ['Wähle, was du übst','<ul><li><strong>Akkorde, Arpeggien oder Tonleitern</strong> mit Dreiklängen, Vierklängen, Modi, Pentatonik, Barry Harris, Messiaen oder eigenen Tonsammlungen.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li><li><strong>Instrument:</strong> Die Noten werden passend transponiert.</li></ul>'],
     ['Mit oder ohne Zufall','<ul><li><strong>Zufällig:</strong> Die App lost aus, mit welcher Tonart der Zyklus beginnt.</li><li><strong>Selbst wählen:</strong> Du legst die Starttonart fest und folgst von dort der Reihenfolge, ohne Auslosung.</li></ul>'],
-    ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die 12 Balken zeigen, wie weit du bist.</p><p>Bei Arpeggien und Tonleitern tippst du auf eine Stufe (I, II, III…), um ihre Noten zu sehen.</p><p>Wenn du die App zwischendurch schließt, geht es später an derselben Stelle weiter.</p>']
+    ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die 12 Balken zeigen, wie weit du bist.</p><p>Bei Arpeggien und Tonleitern tippst du auf eine Stufe (I, II, III…), um sie zu sehen und zu hören.</p><p>Wenn du die App zwischendurch schließt, geht es später an derselben Stelle weiter.</p>']
   ]
 },
 fr: {
+  escutar:"Écouter", parar:"Arrêter", somAuto:"Lecture auto",
   instalarAgora:"Installer maintenant", aguarde:"Si vous venez d'ouvrir l'app, patientez une demi-minute : le bouton d'installation peut apparaître ici.", liberado:"Le navigateur est prêt pour l'installation.",
   edOrdem:"Ordre des notes", edEscala:"Gamme", edSerie:"Série", edAjudaSerie:"Touchez les notes dans l'ordre de la série. Vous pouvez commencer par n'importe laquelle : l'app la transpose dans les 12 tonalités.", edQuantas:"Notes cochées : {n}", formas:"original|rétrograde|renversement|rétrograde du renversement", compartilhar:"Partager", importar:"Importer", compAjuda:"Toute personne qui ouvre le lien peut ajouter la collection à son app. Gardez aussi le lien comme sauvegarde.", compTodas:"Toutes ({n})", enviar:"Envoyer", impTitulo:"Importer des collections", impAjuda:"Collez ici le lien reçu ou conservé.", impAdicionar:"Ajouter", impErro:"Aucune collection trouvée dans ce texte. Vérifiez que le lien est complet.", impRecebidas:"Collections reçues", impJaTem:"vous l'avez déjà",
   minhas:"Mes collections", suaColecao:"Votre collection de notes", novaColecao:"+ Nouvelle collection", editarColecao:"Modifier", semColecao:"Vous n'en avez pas encore créé. Composez-en une et elle apparaîtra ici.", edNova:"Nouvelle collection", edEditar:"Modifier la collection", edNome:"Nom", edAjuda:"Cochez les notes à partir de C. L'app les transpose dans les 12 tonalités.", edSalvar:"Enregistrer", edApagar:"Supprimer la collection", edConfirma:"Touchez encore pour supprimer", edCancelar:"Annuler", edPoucas:"Cochez au moins une note de plus.", edRepetido:"Une collection porte déjà ce nom.", edPadrao:"Collection {n}",
@@ -603,10 +621,11 @@ fr: {
     ['Une tonalité à la fois',"<p>Travaillez des accords, des gammes ou un morceau dans les <strong>12 tonalités</strong>.</p><p>L'app n'affiche que la tonalité en cours, avec son armure et les accords de sa gamme. Les suivantes restent cachées, pour que vous pensiez à chacune au moment où elle arrive.</p>"],
     ['Choisissez quoi travailler','<ul><li><strong>Accords, arpèges ou gammes</strong>, avec triades, tétrades, modes, pentatoniques, Barry Harris, Messiaen ou vos propres collections de notes.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li><li><strong>Instrument :</strong> la partition est transposée pour lui.</li></ul>'],
     ['Avec ou sans tirage',"<ul><li><strong>Au hasard :</strong> l'app tire au sort la tonalité de départ.</li><li><strong>Je choisis :</strong> vous fixez la tonalité de départ et suivez l'ordre à partir de là, sans tirage.</li></ul>"],
-    ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les 12 barres montrent où vous en êtes.</p><p>Pour les arpèges et les gammes, touchez un degré (I, II, III…) pour voir sa partition.</p><p>Si vous fermez l'app en cours de cycle, elle reprend là où vous en étiez.</p>"]
+    ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les 12 barres montrent où vous en êtes.</p><p>Pour les arpèges et les gammes, touchez un degré (I, II, III…) pour le voir et l'écouter.</p><p>Si vous fermez l'app en cours de cycle, elle reprend là où vous en étiez.</p>"]
   ]
 },
 it: {
+  escutar:"Ascolta", parar:"Ferma", somAuto:"Suona da solo",
   instalarAgora:"Installa ora", aguarde:"Se hai appena aperto l'app, attendi mezzo minuto: il pulsante per installarla può comparire qui.", liberado:"Il browser è pronto per l'installazione.",
   edOrdem:"Ordine delle note", edEscala:"Scala", edSerie:"Serie", edAjudaSerie:"Tocca le note nell'ordine della serie. Puoi iniziare da qualsiasi nota: l'app la traspone nelle 12 tonalità.", edQuantas:"Note selezionate: {n}", formas:"originale|retrogrado|inversione|retrogrado dell'inversione", compartilhar:"Condividi", importar:"Importa", compAjuda:"Chi apre il link può aggiungere la raccolta alla propria app. Conserva il link anche come copia di sicurezza.", compTodas:"Tutte ({n})", enviar:"Invia", impTitulo:"Importa raccolte", impAjuda:"Incolla qui il link ricevuto o salvato.", impAdicionar:"Aggiungi", impErro:"Nessuna raccolta trovata in questo testo. Controlla che il link sia completo.", impRecebidas:"Raccolte ricevute", impJaTem:"ce l'hai già",
   minhas:"Le mie raccolte", suaColecao:"La tua raccolta di note", novaColecao:"+ Nuova raccolta", editarColecao:"Modifica", semColecao:"Non ne hai ancora creata nessuna. Componine una e apparirà qui.", edNova:"Nuova raccolta", edEditar:"Modifica raccolta", edNome:"Nome", edAjuda:"Seleziona le note a partire da C. L'app le traspone nelle 12 tonalità.", edSalvar:"Salva", edApagar:"Elimina raccolta", edConfirma:"Tocca di nuovo per eliminare", edCancelar:"Annulla", edPoucas:"Seleziona almeno un'altra nota.", edRepetido:"Esiste già una raccolta con questo nome.", edPadrao:"Raccolta {n}",
@@ -636,7 +655,7 @@ it: {
     ['Una tonalità alla volta',"<p>Studia accordi, scale o un brano in tutte le <strong>12 tonalità</strong>.</p><p>L'app mostra solo la tonalità attuale, con l'armatura di chiave e gli accordi della scala. Le successive restano nascoste, così pensi a ognuna quando arriva.</p>"],
     ['Scegli cosa studiare','<ul><li><strong>Accordi, arpeggi o scale</strong>, con triadi, quadriadi, modi, pentatoniche, Barry Harris, Messiaen o le tue raccolte di note.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li><li><strong>Strumento:</strong> la partitura è già trasposta.</li></ul>'],
     ['Con o senza sorteggio',"<ul><li><strong>A caso:</strong> l'app sorteggia la tonalità da cui parte il ciclo.</li><li><strong>Scelgo io:</strong> imposti la tonalità iniziale e segui l'ordine da lì, senza sorteggio.</li></ul>"],
-    ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le 12 barre mostrano a che punto sei.</p><p>In arpeggi e scale, tocca un grado (I, II, III…) per vederne la partitura.</p><p>Se chiudi l'app a metà ciclo, riprende da dove eri rimasto.</p>"]
+    ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le 12 barre mostrano a che punto sei.</p><p>In arpeggi e scale, tocca un grado (I, II, III…) per vederlo e ascoltarlo.</p><p>Se chiudi l'app a metà ciclo, riprende da dove eri rimasto.</p>"]
   ]
 }
 };
@@ -921,6 +940,7 @@ function irParaEstudo(){
 }
 
 function irParaOpcoes(){
+  parar();
   tela="opcoes";
   desenhar();
   scrollTo(0,0);
@@ -933,6 +953,7 @@ function andar(passo){
 
 function mudarTela(){
   desenhar();
+  tocarSozinho();
   guardar();
   let c=el("conteudo");
   c.classList.remove("trocou"); void c.offsetWidth; c.classList.add("trocou");
@@ -980,8 +1001,94 @@ function grafia(raiz,ints){
   return melhor[0][1].slice(0,-1);
 }
 
+// Som: gerado na hora, sem arquivos. Um timbre neutro, entre piano e piano elétrico
+const CHAVE_SOM="sorteador_som_v1";
+let somAtual=[], tocando=null, audio=null, onda=null, somLigado=true;
+try{ somLigado=localStorage.getItem(CHAVE_SOM)!=="0"; }catch(e){}
+
+function notaSonora(ctx,saida,midi,quando,dura,forca){
+  if(!onda||onda.ctx!==ctx){
+    let h=[0,1,.55,.32,.2,.13,.08,.06,.04,.03];
+    onda={ctx,w:ctx.createPeriodicWave(new Float32Array(h.length),new Float32Array(h))};
+  }
+  let f=440*Math.pow(2,(midi-69)/12), o=ctx.createOscillator(), filtro=ctx.createBiquadFilter(), g=ctx.createGain();
+  o.setPeriodicWave(onda.w);
+  o.frequency.value=f;
+  filtro.type="lowpass";
+  filtro.frequency.setValueAtTime(Math.min(9000,f*9),quando);
+  filtro.frequency.exponentialRampToValueAtTime(Math.max(700,f*2.5),quando+dura);
+  g.gain.setValueAtTime(0,quando);
+  g.gain.linearRampToValueAtTime(forca,quando+.008);
+  g.gain.exponentialRampToValueAtTime(forca*.35,quando+dura*.6);
+  g.gain.exponentialRampToValueAtTime(.0001,quando+dura);
+  o.connect(filtro).connect(g).connect(saida);
+  o.start(quando); o.stop(quando+dura+.02);
+}
+
+function parar(){
+  if(!tocando) return;
+  let t=tocando; tocando=null;
+  t.relogios.forEach(clearTimeout);
+  try{
+    t.saida.gain.setTargetAtTime(0,audio.currentTime,.015);
+    setTimeout(()=>t.saida.disconnect(),150);
+  }catch(e){}
+  document.querySelectorAll("#pauta .tocando").forEach(x=>x.classList.remove("tocando"));
+  desenharSom();
+}
+
+// Sem argumento, toca tudo o que está na pauta; com ele, só aquela coluna
+function tocar(so){
+  parar();
+  let Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx||!somAtual.length) return;
+  if(!audio){
+    audio=new Ctx();
+    // No iPhone, toca mesmo com a chave do modo silencioso ligada
+    try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+  }
+  let comecarSom=()=>{
+    let acordes=somAtual[0].length>1, passo=acordes?.95:.36, dura=acordes?1.7:.95;
+    let quais=so===undefined?somAtual.map((_,i)=>i):[so];
+    let saida=audio.createGain(), limite=audio.createDynamicsCompressor(), t0=audio.currentTime+.06;
+    saida.gain.value=.9;
+    saida.connect(limite).connect(audio.destination);
+    let esta={saida,relogios:[]};
+    tocando=esta;
+    let colunas=document.querySelectorAll("#pauta .coluna");
+    quais.forEach((c,i)=>{
+      somAtual[c].forEach(n=>notaSonora(audio,saida,n,t0+i*passo,i===quais.length-1?dura*1.3:dura,acordes?.17:.34));
+      esta.relogios.push(setTimeout(()=>{
+        colunas.forEach((x,k)=>x.classList.toggle("tocando",k===c));
+      },(.06+i*passo)*1000));
+    });
+    esta.relogios.push(setTimeout(parar,(.1+(quais.length-1)*passo+dura)*1000));
+    desenharSom();
+  };
+  if(audio.state==="running") comecarSom();
+  else{ let pedido=somAtual; audio.resume().then(()=>{ if(pedido===somAtual&&!tocando) comecarSom(); }).catch(()=>{}); }
+}
+
+// Ao chegar num tom novo: a escala ou o arpejo inteiro; nos acordes, só o I
+function tocarSozinho(){
+  if(somLigado&&tela==="estudo"&&ordemAtual.length) tocar(escolha.forma==="acordes"?0:undefined);
+}
+
+function desenharSom(){
+  el("escutarIcone").setAttribute("d",tocando?"M6 6h12v12H6z":"M7 4.5v15l12-7.5z");
+  el("escutar").lastElementChild.textContent=T(tocando?"parar":"escutar");
+  el("somAuto").setAttribute("aria-pressed",String(somLigado));
+}
+
 // colunas: lista de acordes (cada um, uma lista de notas); rotulos: texto sob cada coluna
 function desenharPauta(t,colunas,rotulos,cabeca,porLinha=colunas.length){
+  // Alturas reais para o som: o escrito menos a transposição (violão e baixo soam uma oitava abaixo)
+  let inst=escolha.instrumento, queda=INSTRUMENTOS[inst][1]+(inst==="violao"||inst==="baixo"?12:0);
+  let alturas=colunas.map(c=>c.map(n=>12*(Math.floor(n.grau/7)+1)+semitons[n.nome[0]]+ACIDENTE(n.nome)-queda));
+  if(colunas[0].length>1) while(Math.min(...alturas.flat())<48) alturas=alturas.map(c=>c.map(n=>n+12));   // acordes graves embolam
+  parar();
+  somAtual=alturas;
+
   let partes=[], topo, altura;
   for(let i=0;i<colunas.length;i+=porLinha){
     let s=linhaDePauta(t,colunas.slice(i,i+porLinha),rotulos.slice(i,i+porLinha),cabeca);
@@ -1023,6 +1130,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca){
     // Notas vizinhas (segundas) num acorde: a de cima vai para a direita
     let lado=[];
     notas.forEach((n,k)=>lado.push(k>0&&n.grau-notas[k-1].grau===1&&!lado[k-1]));
+    svg+="<g class='coluna'>";
     let coluna=x+passo*(i+.5)+3-(lado.includes(true)?meia*.6:0);
     notas.forEach((n,k)=>{
       let yy=y(n.grau), ac=ACIDENTE(n.nome), cx=coluna+(lado[k]?2*meia-.4:0);
@@ -1034,7 +1142,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca){
       if(melodia) noCompasso[n.grau]=ac;
       if(ac!==vigente) svg+=use(SIMBOLO[ac],coluna-meia-LARGURA[SIMBOLO[ac]]-(melodia?1.8:1.2),yy);
     });
-    svg+="<text x='"+(x+passo*(i+.5)+3).toFixed(1)+"' y='"+(fundo+13)+"'>"+rotulos[i]+"</text>";
+    svg+="<text x='"+(x+passo*(i+.5)+3).toFixed(1)+"' y='"+(fundo+13)+"'>"+rotulos[i]+"</text></g>";
   });
 
   return { topo, altura:fundo+18-topo, svg:"<path class='linhas' fill='none' d='"+linhas+"'/><g fill='currentColor'>"+svg+"</g>" };
@@ -1057,7 +1165,7 @@ function desenharBarry(t){
   let cifras=notas.map((n,i)=>i===0?sexta:[2,4,6].includes(i)?sexta+"/"+n:n+"°");
 
   if(escolha.forma==="acordes"){
-    el("campo").innerHTML=cifras.map((a,i)=>"<li><small>"+GRAUS_BARRY[i]+"</small><span>"+a.replace("/","<wbr>/")+"</span></li>").join("");
+    el("campo").innerHTML=cifras.map((a,i)=>"<li class='grau acorde'><button type='button' data-acorde='"+i+"'><small>"+GRAUS_BARRY[i]+"</small><span>"+a.replace("/","<wbr>/")+"</span></button></li>").join("");
     el("tituloPauta").textContent="";
     desenharPauta(t,notas.map((_,i)=>subir(empilha(i),minimoDosAcordes())),GRAUS_BARRY,"semibreve",4);
     return;
@@ -1140,7 +1248,7 @@ function desenharCampo(t){
   let empilha=i=>pula.map(k=>notas[(i+k)%7]);
 
   if(escolha.forma==="acordes"){
-    el("campo").innerHTML=cifras.map((a,i)=>"<li><small>"+GRAUS[i]+"</small><span>"+quebra(a)+"</span></li>").join("");
+    el("campo").innerHTML=cifras.map((a,i)=>"<li class='grau acorde'><button type='button' data-acorde='"+i+"'><small>"+GRAUS[i]+"</small><span>"+quebra(a)+"</span></button></li>").join("");
     el("tituloPauta").textContent="";
     desenharPauta(t,notas.map((_,i)=>subir(empilha(i),minimoDosAcordes())),GRAUS,"semibreve");
     return;
@@ -1209,8 +1317,10 @@ el("nova").addEventListener("click",comecar);
 el("campo").addEventListener("click",e=>{
   let b=e.target.closest("button");
   if(!b) return;
+  if(b.dataset.acorde){ tocar(Number(b.dataset.acorde)); return; }
   let n=Number(b.dataset.grau);
   escolher("grau",n);
+  if(somLigado) tocar();
   el("campo").querySelector("[data-grau='"+n+"']").focus({preventScroll:true});
 });
 ["penta","mess"].forEach(k=>el(k).addEventListener("change",e=>escolher(k,Number(e.target.value))));
@@ -1406,6 +1516,14 @@ el("edApagar").addEventListener("click",()=>{
   fecharEditor(colecoes[0]?colecoes[0].id:"");
 });
 
+el("escutar").addEventListener("click",()=>tocando?parar():tocar());
+el("somAuto").addEventListener("click",()=>{
+  somLigado=!somLigado;
+  try{ localStorage.setItem(CHAVE_SOM,somLigado?"1":"0"); }catch(e){}
+  if(!somLigado) parar();
+  desenharSom();
+});
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) parar(); });
 el("instrumento").addEventListener("change",e=>escolher("instrumento",e.target.value));
 
 el("tons").addEventListener("click",e=>{
@@ -1424,6 +1542,7 @@ function trocarIdioma(novo){
   el("abrirGuia").setAttribute("aria-label",T("guiaAbrir"));
   el("guiaX").setAttribute("aria-label",T("guiaFechar"));
   el("campo").setAttribute("aria-label",T("campo"));
+  desenharSom();
 }
 
 // Idioma: o escolhido aqui, senão o do Mustimer, senão o do aparelho
