@@ -1,0 +1,87 @@
+# SorTom: memória do projeto
+
+Sorteador de tonalidades para estudo de música: acordes, arpejos e escalas nos 12 tons, uma tonalidade
+por vez, com partitura transposta, som e registro do que foi estudado.
+No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irmão: Mustimer
+(`12tons/mustimer`), no mesmo endereço e com a mesma estética.
+
+## Combinados com o dono
+- Ele é músico e não programa: explicar em português claro, sem jargão nem bajulação.
+- Ele decide o que o app faz; a IA cuida do código e recomenda uma opção quando houver escolha.
+- Mostrar numa prévia antes. Nada é publicado sem o ok dele.
+- Dizer com sinceridade o que foi testado e o que não foi (o que depende de celular de verdade, por exemplo).
+
+## Arquivos
+- `index.html`: o app inteiro (HTML, CSS e JavaScript), sem bibliotecas.
+- `sw.js`: uso offline. Busca na internet primeiro; só mudar a versão do cache ao mudar o próprio `sw.js`,
+  a lista de arquivos ou os ícones.
+- `manifest.json`, `icon-*.png`, `apple-touch-icon.png`, `icon.svg` (desenho original do ícone).
+- `README.md`: é a página de perfil do GitHub da conta 12tons, não a documentação do app.
+
+## Cuidados
+- Há alunos usando. Não mudar o endereço, o `id` do manifest nem as chaves do localStorage sem migração.
+  As chaves continuam com o nome antigo, `sorteador_*`:
+  - `sorteador_estado_v1`: opções, ciclo em andamento e ciclo interrompido;
+  - `sorteador_colecoes_v1`: coleções de notas da pessoa;
+  - `sorteador_historico_v1`: Evolução;
+  - `sorteador_lingua_v1`, `sorteador_guia_off_v1`, `sorteador_som_v1`, `sorteador_convite_off_v1`,
+    `sorteador_nome_v1`.
+- O Mustimer divide o mesmo localStorage e o mesmo espaço de cache. O `sw.js` daqui só apaga caches que
+  começam com `sorteador-`; o de lá, só os que começam com `mustimer-`. O Mustimer procura chaves que
+  contenham `lang`, `idioma` ou `locale`: não criar chaves com esses nomes.
+- Os links de coleções já enviados (`#colecoes=...`) precisam continuar abrindo: não mudar o formato.
+- Todo texto novo precisa dos 6 idiomas (objeto `TEXTOS`): pt, en, es, de, fr, it. Atenção a apóstrofos.
+- Nomes digitados pela pessoa passam por `seguro()` ou `textContent`, nunca direto no `innerHTML`.
+- No iPhone, o app instalado guarda dados separados dos do navegador.
+
+## Como funciona por dentro
+- Por dentro, tudo é **som real**. `escrito(t)` converte para o que o instrumento lê; a tela inteira
+  (tom, cifras, partitura) mostra o escrito, com "som real: X" embaixo nos transpositores.
+- `INSTRUMENTOS`: clave, semitons de transposição e nota escrita mais grave.
+- A partitura é desenhada em SVG na hora (`desenharPauta`). Claves e acidentes são contornos da fonte
+  Bravura (SIL OFL). O nome no topo é desenho da fonte Outfit (SIL OFL), a mesma do Mustimer.
+- O som é gerado com Web Audio a partir das mesmas notas da pauta (`tocar`), sempre no som real. Violão e
+  baixo soam uma oitava abaixo do escrito.
+- Telas (`tela`): `opcoes`, `estudo` e `evolucao`. O botão voltar do celular leva às opções.
+
+## Decisões (todas de 2026-12-26)
+- Nome: **SorTom**, com o T laranja, igual em todos os idiomas. Embaixo, "Sorteador de Tonalidades" traduzido.
+- Visual do Mustimer: fundo azul-escuro, azul-claro `#cde3fe` e laranja discreto `#f59e0b`.
+- Uma tonalidade por vez: as próximas ficam escondidas, de propósito, pelo efeito cognitivo.
+- O tom inicial pode ser sorteado ou escolhido (modo linear, sem sorteio).
+- Nos menores, C#m e G#m em vez de Dbm e Abm. Cifras internacionais em todos os idiomas.
+- Escalas: maior, menores e seus modos; pentatônicas (7 tipos); Barry Harris (maior e menor 6 diminuta, também
+  em acordes e arpejos); os 7 modos de Messiaen; coleções da pessoa.
+- Coleções: de 2 a 12 notas, como escala (crescente) ou série (na ordem tocada, com retrógrado, inversão e
+  retrógrado da inversão). Dá para compartilhar por link uma, algumas ou todas, e importar.
+- Abre sempre nas opções. Ciclo pela metade vira o cartão "Sessão interrompida", com "Retomar".
+- Guia rápido abre sempre, até a pessoa desligar; depois, fica no "?".
+- Som: nunca toca sozinho por padrão. Toca no "Escutar", ao tocar num acorde da grade ou se a pessoa ligar
+  "Tocar automaticamente".
+- Abertura: só o dado de 12 lados girando, sem o logo. Começa na posição e no tamanho do ícone, já girando,
+  para emendar com a tela de abertura do Android, que mostra o ícone parado e não dá para tirar. Nada na
+  abertura deve subir de baixo para cima.
+- Ícone: dado claro, no estilo do ícone do Mustimer. A abertura usa a mesma geometria: se um mudar, mudar o outro.
+- O logo 12tons (12 barras, a sétima laranja) fica no rodapé; as barras também mostram o progresso do ciclo.
+- Instalar: convite visível no topo das opções, só no navegador, que a pessoa pode dispensar; botão no rodapé.
+  Instruções próprias por navegador; no Firefox do Mac e do Linux, que não instala, oferece copiar o link.
+- Evolução: conta um tom depois de 10 s nele, até 10 min por vez, sem somar o aparelho dormindo ou o app em
+  segundo plano. Guarda também o grau e se era tríade ou tétrade. Gera imagem para compartilhar e tem cópia
+  de segurança (histórico e coleções); restaurar só acrescenta.
+- Durante o estudo, a tela não apaga sozinha.
+
+## Como testar
+- Servir a pasta por HTTP (`python3 -m http.server`), não abrir o arquivo direto: em `file://` o
+  localStorage às vezes não persiste ao recarregar.
+- Ao mexer na partitura, conferir por programa as notas desenhadas (posição, armadura e acidentes) contra a
+  teoria, em todos os tons, escalas, graus e instrumentos. Ao mexer no som, conferir que os 17 instrumentos
+  soam as mesmas notas que o piano.
+- Conferir os 6 idiomas em telas de 320, 360 e 390 px.
+
+## Ideias para depois
+- "Sortear só os que faltam", usando a Evolução.
+- Integração com o Mustimer (o dono ainda está pensando).
+- Escalas de dominante do Barry Harris (7 diminuta e 7♭5 diminuta).
+- Separar os saxofones, que hoje estão em duplas (soprano/tenor e alto/barítono).
+- Outros apps do dono: afinador com presets (drop, pitagórica, microtonais) e treino de percepção com ditado.
+- O repositório `12tons/12tonsv2` é uma versão antiga e pode ser apagado pelo dono.
