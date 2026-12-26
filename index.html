@@ -194,6 +194,10 @@ dialog h2 { font-size: 1.1rem; margin-bottom: 12px; }
 dialog p { font-size: 0.95rem; line-height: 1.6; }
 dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--card-light); border: none; border-radius: 10px; font-weight: 600; }
 
+#copiarLink { background: var(--primary); color: #fff; }
+#copiarLink + form button { margin-top: 8px; }
+#copiarLink[hidden] + form button { margin-top: 18px; }
+
 /* Abertura: as 12 barras acendem paradas, da esquerda para a direita. Nenhuma sobe, por decisão do dono */
 #abertura {
   position: fixed;
@@ -342,6 +346,7 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
 <dialog id="ajuda" aria-labelledby="ajudaTitulo">
   <h2 id="ajudaTitulo" data-t="instalarTitulo">Instalar o Sorteador</h2>
   <p id="ajudaTexto"></p>
+  <button type="button" id="copiarLink" hidden></button>
   <form method="dialog"><button data-t="fechar">Fechar</button></form>
 </dialog>
 
@@ -368,6 +373,7 @@ pt: {
   instalar:'Instalar app', instalarTitulo:'Instalar o Sorteador', fechar:'Fechar',
   ios:'1. Toque em <b>Compartilhar</b> (quadrado com seta para cima).<br>2. Role e toque em <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>.',
   mac:'1. Na barra superior do Mac, clique em <b>Arquivo</b>.<br>2. Clique em <b>Adicionar ao Dock…</b><br>3. Confirme em <b>Adicionar</b>.',
+  chromium:"Clique no ícone de instalar, no lado direito da barra de endereço.<br><br>Se ele não aparecer, abra o menu do navegador (<b>⋮</b> ou <b>⋯</b>) e procure a opção de instalar esta página como app.", firefoxWin:"1. Clique no ícone de apps da web, na barra de endereço.<br>2. Escolha adicionar à barra de tarefas.<br><br>Precisa do Firefox 143 ou mais novo.", firefoxOutros:"O Firefox ainda não instala apps neste sistema. Você tem duas saídas:<br><br><b>Com ícone próprio:</b> copie o link, abra no {b} e clique em Instalar app.<br><br><b>Aqui no Firefox:</b> salve nos favoritos com <b>{k}</b>. Depois da primeira visita, funciona até sem internet.", ou:" ou ", copiar:"Copiar link", copiado:"Link copiado",
   generico:'Abra o menu do navegador (<b>⋮</b> ou <b>⋯</b>) e toque em <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.',
   guiaAbrir:'Abrir guia rápido', guiaFechar:'Fechar guia', guiaNome:'Guia rápido • {c} de {t}', passo:'Ir para o passo {n}',
   pular:'Pular', voltar:'Anterior', avancar:'Próximo', pronto:'Começar', naoAbrir:'Não abrir mais ao iniciar',
@@ -397,6 +403,7 @@ en: {
   instalar:'Install app', instalarTitulo:'Install Key Randomizer', fechar:'Close',
   ios:'1. Tap <b>Share</b> (square with upward arrow).<br>2. Scroll down and tap <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>.',
   mac:'1. In the top Mac menu bar, click <b>File</b>.<br>2. Click <b>Add to Dock…</b><br>3. Click <b>Add</b>.',
+  chromium:"Click the install icon on the right side of the address bar.<br><br>If it is not there, open the browser menu (<b>⋮</b> or <b>⋯</b>) and look for the option to install this page as an app.", firefoxWin:"1. Click the web apps icon in the address bar.<br>2. Choose to add it to the taskbar.<br><br>Requires Firefox 143 or later.", firefoxOutros:"Firefox cannot install apps on this system yet. You have two options:<br><br><b>With its own icon:</b> copy the link, open it in {b} and click Install app.<br><br><b>Here in Firefox:</b> bookmark it with <b>{k}</b>. After the first visit, it even works offline.", ou:" or ", copiar:"Copy link", copiado:"Link copied",
   generico:'Open your browser menu (<b>⋮</b> or <b>⋯</b>) and select <b>Install app</b> or <b>Add to Home Screen</b>.',
   guiaAbrir:'Open quick guide', guiaFechar:'Close guide', guiaNome:'Quick guide • {c} of {t}', passo:'Go to step {n}',
   pular:'Skip', voltar:'Back', avancar:'Next', pronto:'Get started', naoAbrir:"Don't open this on startup",
@@ -426,6 +433,7 @@ es: {
   instalar:'Instalar app', instalarTitulo:'Instalar el Sorteador', fechar:'Cerrar',
   ios:'1. Toca <b>Compartir</b> (cuadrado con flecha hacia arriba).<br>2. Baja y toca <b>Añadir a pantalla de inicio</b>.<br>3. Toca <b>Añadir</b>.',
   mac:'1. En el menú superior del Mac, haz clic en <b>Archivo</b>.<br>2. Haz clic en <b>Añadir al Dock…</b><br>3. Haz clic en <b>Añadir</b>.',
+  chromium:"Haz clic en el icono de instalar, a la derecha de la barra de direcciones.<br><br>Si no aparece, abre el menú del navegador (<b>⋮</b> o <b>⋯</b>) y busca la opción de instalar esta página como app.", firefoxWin:"1. Haz clic en el icono de aplicaciones web, en la barra de direcciones.<br>2. Elige añadir a la barra de tareas.<br><br>Requiere Firefox 143 o posterior.", firefoxOutros:"Firefox todavía no instala apps en este sistema. Tienes dos opciones:<br><br><b>Con icono propio:</b> copia el enlace, ábrelo en {b} y haz clic en Instalar app.<br><br><b>Aquí en Firefox:</b> guárdalo en marcadores con <b>{k}</b>. Después de la primera visita, funciona incluso sin internet.", ou:" o ", copiar:"Copiar enlace", copiado:"Enlace copiado",
   generico:'Abre el menú del navegador (<b>⋮</b> o <b>⋯</b>) y elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.',
   guiaAbrir:'Abrir guía rápida', guiaFechar:'Cerrar guía', guiaNome:'Guía rápida • {c} de {t}', passo:'Ir al paso {n}',
   pular:'Omitir', voltar:'Anterior', avancar:'Siguiente', pronto:'Empezar', naoAbrir:'No abrir más al iniciar',
@@ -455,6 +463,7 @@ de: {
   instalar:'App installieren', instalarTitulo:'Tonarten-Trainer installieren', fechar:'Schließen',
   ios:'1. Tippe auf <b>Teilen</b> (Quadrat mit Pfeil nach oben).<br>2. Scrolle und tippe auf <b>Zum Home-Bildschirm</b>.<br>3. Tippe auf <b>Hinzufügen</b>.',
   mac:'1. Klicke in der Mac-Menüleiste auf <b>Ablage</b>.<br>2. Klicke auf <b>Zum Dock hinzufügen…</b><br>3. Klicke auf <b>Hinzufügen</b>.',
+  chromium:"Klicke auf das Installationssymbol rechts in der Adressleiste.<br><br>Falls es fehlt, öffne das Browser-Menü (<b>⋮</b> oder <b>⋯</b>) und suche die Option, diese Seite als App zu installieren.", firefoxWin:"1. Klicke auf das Web-App-Symbol in der Adressleiste.<br>2. Wähle das Hinzufügen zur Taskleiste.<br><br>Benötigt Firefox 143 oder neuer.", firefoxOutros:"Firefox kann auf diesem System noch keine Apps installieren. Du hast zwei Möglichkeiten:<br><br><b>Mit eigenem Symbol:</b> Kopiere den Link, öffne ihn in {b} und klicke auf App installieren.<br><br><b>Hier in Firefox:</b> Speichere ein Lesezeichen mit <b>{k}</b>. Nach dem ersten Besuch läuft die App sogar offline.", ou:" oder ", copiar:"Link kopieren", copiado:"Link kopiert",
   generico:'Öffne das Browser-Menü (<b>⋮</b> oder <b>⋯</b>) und wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>.',
   guiaAbrir:'Kurzanleitung öffnen', guiaFechar:'Anleitung schließen', guiaNome:'Kurzanleitung • {c} von {t}', passo:'Zu Schritt {n}',
   pular:'Überspringen', voltar:'Zurück', avancar:'Weiter', pronto:'Loslegen', naoAbrir:'Beim Start nicht mehr öffnen',
@@ -484,6 +493,7 @@ fr: {
   instalar:"Installer l'app", instalarTitulo:"Installer l'app", fechar:'Fermer',
   ios:"1. Appuyez sur <b>Partager</b> (carré avec flèche vers le haut).<br>2. Faites défiler et appuyez sur <b>Sur l'écran d'accueil</b>.<br>3. Appuyez sur <b>Ajouter</b>.",
   mac:'1. Dans la barre de menu du Mac, cliquez sur <b>Fichier</b>.<br>2. Cliquez sur <b>Ajouter au Dock…</b><br>3. Cliquez sur <b>Ajouter</b>.',
+  chromium:"Cliquez sur l'icône d'installation, à droite de la barre d'adresse.<br><br>Si elle n'apparaît pas, ouvrez le menu du navigateur (<b>⋮</b> ou <b>⋯</b>) et cherchez l'option pour installer cette page comme application.", firefoxWin:"1. Cliquez sur l'icône des applications web, dans la barre d'adresse.<br>2. Choisissez l'ajout à la barre des tâches.<br><br>Nécessite Firefox 143 ou plus récent.", firefoxOutros:"Firefox n'installe pas encore d'applications sur ce système. Vous avez deux solutions :<br><br><b>Avec sa propre icône :</b> copiez le lien, ouvrez-le dans {b} et cliquez sur Installer l'app.<br><br><b>Ici dans Firefox :</b> ajoutez un marque-page avec <b>{k}</b>. Après la première visite, l'app fonctionne même hors ligne.", ou:" ou ", copiar:"Copier le lien", copiado:"Lien copié",
   generico:"Ouvrez le menu du navigateur (<b>⋮</b> ou <b>⋯</b>) et choisissez <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>.",
   guiaAbrir:'Ouvrir le guide rapide', guiaFechar:'Fermer le guide', guiaNome:'Guide rapide • {c} sur {t}', passo:"Aller à l'étape {n}",
   pular:'Passer', voltar:'Précédent', avancar:'Suivant', pronto:'Commencer', naoAbrir:'Ne plus ouvrir au démarrage',
@@ -513,6 +523,7 @@ it: {
   instalar:'Installa app', instalarTitulo:"Installa l'app", fechar:'Chiudi',
   ios:"1. Tocca <b>Condividi</b> (quadrato con freccia verso l'alto).<br>2. Scorri e tocca <b>Aggiungi alla schermata Home</b>.<br>3. Tocca <b>Aggiungi</b>.",
   mac:'1. Nella barra dei menu del Mac, fai clic su <b>File</b>.<br>2. Fai clic su <b>Aggiungi al Dock…</b><br>3. Fai clic su <b>Aggiungi</b>.',
+  chromium:"Fai clic sull'icona di installazione, a destra nella barra degli indirizzi.<br><br>Se non compare, apri il menu del browser (<b>⋮</b> o <b>⋯</b>) e cerca l'opzione per installare questa pagina come app.", firefoxWin:"1. Fai clic sull'icona delle app web, nella barra degli indirizzi.<br>2. Scegli di aggiungerla alla barra delle applicazioni.<br><br>Richiede Firefox 143 o successivo.", firefoxOutros:"Firefox non installa ancora app su questo sistema. Hai due soluzioni:<br><br><b>Con un'icona propria:</b> copia il link, aprilo in {b} e fai clic su Installa app.<br><br><b>Qui in Firefox:</b> salvalo nei segnalibri con <b>{k}</b>. Dopo la prima visita funziona anche senza internet.", ou:" o ", copiar:"Copia link", copiado:"Link copiato",
   generico:'Apri il menu del browser (<b>⋮</b> o <b>⋯</b>) e seleziona <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.',
   guiaAbrir:'Apri la guida rapida', guiaFechar:'Chiudi la guida', guiaNome:'Guida rapida • {c} di {t}', passo:'Vai al passo {n}',
   pular:'Salta', voltar:'Indietro', avancar:'Avanti', pronto:'Inizia', naoAbrir:"Non aprire più all'avvio",
@@ -1172,15 +1183,37 @@ function trocarIdioma(novo){
 // Instalar app
 (function(){
   let btn=el("instalar"), convite=null;
+  const ENDERECO="https://12tons.github.io/12tons/";
   if(matchMedia("(display-mode: standalone)").matches || navigator.standalone===true){ btn.hidden=true; return; }
   addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); convite=e; });
   addEventListener("appinstalled",()=>{ btn.hidden=true; });
+  // Qual instrução mostrar quando o navegador não oferece o convite de instalação
+  function ondeEstou(){
+    let ua=navigator.userAgent;
+    if(/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)) return "ios";
+    if(/Android|Mobile/.test(ua)) return "generico";
+    if(/Firefox/.test(ua)) return /Windows/.test(ua)?"firefoxWin":"firefoxOutros";
+    if(/Chrome|Chromium|Edg/.test(ua)) return "chromium";
+    return /Macintosh/.test(ua)&&/Safari/.test(ua)?"mac":"generico";
+  }
+  el("copiarLink").addEventListener("click",()=>{
+    let pronto=()=>{ el("copiarLink").textContent=T("copiado"); };
+    let manual=()=>{
+      let c=document.createElement("textarea"); c.value=ENDERECO; el("ajuda").append(c); c.select();
+      try{ if(document.execCommand("copy")) pronto(); }catch(e){}
+      c.remove();
+    };
+    if(navigator.clipboard) navigator.clipboard.writeText(ENDERECO).then(pronto,manual); else manual();
+  });
   btn.addEventListener("click",async()=>{
     if(convite){ let c=convite; convite=null; c.prompt(); return; }
-    let ua=navigator.userAgent;
-    let ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-    let mac=!ios&&/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(ua);
-    el("ajudaTexto").innerHTML=T(ios?"ios":mac?"mac":"generico");
+    let caso=ondeEstou(), noMac=/Macintosh/.test(navigator.userAgent);
+    el("ajudaTexto").innerHTML=T(caso,{
+      b:(noMac?["Safari","Chrome"]:["Chrome","Chromium","Edge"]).join(", ").replace(/, (?=[^,]*$)/,T("ou")),
+      k:noMac?"⌘D":"Ctrl+D"
+    });
+    el("copiarLink").hidden=caso!=="firefoxOutros";
+    el("copiarLink").textContent=T("copiar");
     el("ajuda").showModal();
   });
 })();
