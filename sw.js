@@ -2,7 +2,7 @@
 // O Mustimer mora no mesmo endereço (12tons.github.io) e divide o espaço de cache:
 // aqui só se apagam caches que começam com PREFIXO.
 const PREFIXO = 'sorteador-';
-const CACHE = PREFIXO + 'v1';
+const CACHE = PREFIXO + 'v2';
 const ARQUIVOS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
