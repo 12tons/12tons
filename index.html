@@ -2625,7 +2625,7 @@ function desenharEditorProg(){
   el("epNotas").innerHTML=NOTAS_EDITOR.map((x,i)=>botao("n",i,x,sel&&sel[0]===i,!sel&&cheio)).join("");
   if(!sel) return;
   let [n,t,x,m,b]=sel, max=maxTens(t,b), tem=TENS.filter((_,i)=>temTens(m,i)).length;
-  el("epTipos").innerHTML=T("progTipos").split("|").map((k,i)=>botao("t",i,k,i===t)).join("");
+  el("epTipos").innerHTML=T("progTipos").split("|").map((k,i)=>botao("tipo",i,k,i===t)).join("");
   el("epSetimas").innerHTML=[T("progSemSet"),"6","7","7M"].map((k,i)=>botao("x",i,k,i===x,!SETIMAS_DO_TIPO[t].includes(i))).join("");
   el("epRotTens").textContent=T("progTens",{n:max});
   el("epTensoes").innerHTML=TENS.map((k,i)=>botao("m",i,k,temTens(m,i),!tensLivre(t,x,i)||!temTens(m,i)&&tem>=max&&!trocaTens(m,i))).join("");
@@ -2658,7 +2658,7 @@ cliqueEm("epNotas",b=>{
   desenharEditorProg();
   el("epNotas").children[n].focus({preventScroll:true});
 });
-cliqueEm("epTipos",b=>mudarAcorde(a=>{ a[1]=Number(b.dataset.t); },"#epTipos [data-t='"+b.dataset.t+"']"));
+cliqueEm("epTipos",b=>mudarAcorde(a=>{ a[1]=Number(b.dataset.tipo); },"#epTipos [data-tipo='"+b.dataset.tipo+"']"));
 cliqueEm("epSetimas",b=>mudarAcorde(a=>{ a[2]=Number(b.dataset.x); },"#epSetimas [data-x='"+b.dataset.x+"']"));
 cliqueEm("epTensoes",b=>mudarAcorde(a=>{ let i=Number(b.dataset.m); a[3]=temTens(a[3],i)?a[3]&~(1<<i):a[3]&~saiCom[i]|1<<i; },"#epTensoes [data-m='"+b.dataset.m+"']"));
 el("epBaixo").addEventListener("change",e=>mudarAcorde(a=>{ a[4]=Number(e.target.value); }));

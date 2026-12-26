@@ -47,13 +47,13 @@ with sync_playwright() as p:
     # Montar
     abre(); pg.click('[data-valor=progressoes]'); assert v('#novaProg') and v('#importarProg') and not v('#editarProg') and not v('#compartilharProg')
     pg.click('#novaProg'); W(); pg.click('#editorProg .principal'); assert 'pelo menos dois' in pg.inner_text('#epErro') and not v('#epDetalhe') and pg.is_disabled('#epOuvir')
-    nota(0, 9, 2, 7); assert acordes() == ['C7M','Am7','Dm7','G7'] and not v('#epDetalhe'); marca(1); assert v('#epDetalhe'); pg.click('#epTipos [data-t="0"]'); assert acordes()[1] == 'A7'
+    nota(0, 9, 2, 7); assert acordes() == ['C7M','Am7','Dm7','G7'] and not v('#epDetalhe'); marca(1); assert v('#epDetalhe'); pg.click('#epTipos [data-tipo="0"]'); assert acordes()[1] == 'A7'
     nota(8); assert acordes()[1] == 'Ab7' and len(acordes()) == 4; nota(9)   # com um acorde marcado, a nota troca a fundamental
     # Tensões: ligam, desligam, substituem a vizinha, param no limite de 6 vozes
     marca(3); tens('b9', '13'); assert acordes()[3] == 'G7(b9,13)'; tens('#11'); assert acordes()[3] == 'G7(b9,#11,13)' and not preso('#9') and not preso('b13') and not preso('9')
     tens('b13'); assert acordes()[3] == 'G7(b9,#11,b13)'; tens('9'); assert acordes()[3] == 'G7(9,#11,b13)'; tens('b13', '9'); assert acordes()[3] == 'G7(#11)'; tens('9'); assert acordes()[3] == 'G7(9,#11)'
-    pg.click('#epSetimas [data-x="1"]'); assert acordes()[3] == 'G6(9,#11)' and preso('13'); pg.click('#epTipos [data-t="4"]'); assert acordes()[3] == 'G°(9)' and pg.is_disabled('#epSetimas [data-x="3"]')
-    pg.click('#epTipos [data-t="0"]'); tens('9'); pg.select_option('#epBaixo', '11'); assert acordes()[3] == 'G7/B'; pg.select_option('#epBaixo', '-1'); assert acordes()[3] == 'G7'
+    pg.click('#epSetimas [data-x="1"]'); assert acordes()[3] == 'G6(9,#11)' and preso('13'); pg.click('#epTipos [data-tipo="4"]'); assert acordes()[3] == 'G°(9)' and pg.is_disabled('#epSetimas [data-x="3"]')
+    pg.click('#epTipos [data-tipo="0"]'); tens('9'); pg.select_option('#epBaixo', '11'); assert acordes()[3] == 'G7/B'; pg.select_option('#epBaixo', '-1'); assert acordes()[3] == 'G7'
     # Escutar no editor: só o acorde marcado, ou tudo
     pg.evaluate("window.log=[];{let f=notaSonora;notaSonora=(c,s,m,q,d,g)=>{log.push(m);return f(c,s,m,q,d,g)}};0"); L = lambda: pg.evaluate("()=>{let l=log.slice();log.length=0;return l}")
     assert L() == []; pg.click('#epOuvir'); W(); assert sorted({x % 12 for x in L()}) == [2,5,7,11] and pg.locator('#epAcordes .tocando').count() == 1; mais(); assert pg.locator('.tocando').count() == 0
