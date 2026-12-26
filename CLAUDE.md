@@ -24,13 +24,14 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
   As chaves continuam com o nome antigo, `sorteador_*`:
   - `sorteador_estado_v1`: opções, ciclo em andamento e ciclo interrompido;
   - `sorteador_colecoes_v1`: coleções de notas da pessoa;
+  - `sorteador_progressoes_v1`: progressões da pessoa;
   - `sorteador_historico_v1`: Evolução;
   - `sorteador_lingua_v1`, `sorteador_guia_off_v1`, `sorteador_som_v1`, `sorteador_convite_off_v1`,
     `sorteador_nome_v1`.
 - O Mustimer divide o mesmo localStorage e o mesmo espaço de cache. O `sw.js` daqui só apaga caches que
   começam com `sorteador-`; o de lá, só os que começam com `mustimer-`. O Mustimer procura chaves que
   contenham `lang`, `idioma` ou `locale`: não criar chaves com esses nomes.
-- Os links de coleções já enviados (`#colecoes=...`) precisam continuar abrindo: não mudar o formato.
+- Os links já enviados de coleções (`#colecoes=...`) e progressões (`#progressoes=...`) precisam continuar abrindo: não mudar o formato.
 - Todo texto novo precisa dos 6 idiomas (objeto `TEXTOS`): pt, en, es, de, fr, it. Atenção a apóstrofos.
 - Nomes digitados pela pessoa passam por `seguro()` ou `textContent`, nunca direto no `innerHTML`.
 - No iPhone, o app instalado guarda dados separados dos do navegador.
@@ -78,6 +79,10 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
   para as vozes andarem pouco, com notas comuns paradas e sem tudo andar junto com o baixo.
   Quintas e oitavas paralelas são proibidas, também entre as vozes e o baixo; nenhuma voz anda mais de 3 semitons. A partitura mostra
   as vozes; o som acrescenta o baixo na fundamental, que não está escrito.
+- Progressões da pessoa: montadas em C ou Cm, de 2 a 16 acordes, com 12 tipos (`TIPOS_LIVRES`). Tocar numa nota
+  acrescenta o acorde mais comum daquele grau; depois dá para trocar o tipo, mover e tirar. O tipo é escolhido
+  acorde por acorde, então "Acorde de chegada" não aparece nelas. Compartilham, importam e entram na cópia de
+  segurança como as coleções. A ordem de `TIPOS_LIVRES` vai nos links: só acrescentar no fim.
 - Só os que faltam: a opção "Quais tons" aparece quando o assunto escolhido tem histórico e algum tom recebeu
   menos da metade da média, no período marcado na Evolução (mesma regra da dica de lá). Sorteia um ciclo só com
   esses tons, na ordem escolhida. Na Evolução, com um assunto filtrado, "Estudar os que faltam" começa direto.

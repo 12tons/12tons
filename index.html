@@ -94,13 +94,29 @@ header p { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
 .links button:nth-child(even) { text-align: right; }
 .links button { background: none; border: none; color: #93c5fd; font-size: 0.88rem; min-height: 44px; padding: 0 2px; }
 #semColecao { font-size: 0.9rem; line-height: 1.45; }
-#editor input, #evNome { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-light); border-radius: 10px; margin-bottom: 16px; }
-#editor input:focus-visible, #evNome:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
+#editor input, #editorProg input, #evNome { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-light); border-radius: 10px; margin-bottom: 16px; }
+#editor input:focus-visible, #editorProg input:focus-visible, #evNome:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
 #editor p:not(.rotulo), #editor #edAjuda { font-size: 0.88rem; line-height: 1.4; }
 #edNotas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 #edNotas button { margin: 0; width: auto; min-height: 50px; padding: 4px 0; }
 #edNotas small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
 #edNotas button:disabled { cursor: default; }
+#epAcordes, #epTipos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#epAcordes { margin-top: 14px; }
+#epAcordes:empty, #epAcordes:empty + #epMover { display: none; }
+#epAcordes button { min-height: 50px; padding: 4px 0; }
+#epAcordes small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+#epAcordes button[aria-pressed="true"] { border-color: var(--laranja); }
+#epMover { display: grid; grid-template-columns: 52px 52px 1fr; gap: 6px; margin-top: 6px; }
+#epMover button { margin: 0; min-height: 44px; padding: 6px; font-size: 0.88rem; }
+#epMover button:disabled, #epNotas button:disabled { opacity: 0.4; cursor: default; }
+#editorProg .rotulo { font-size: 0.88rem; line-height: 1.4; }
+#editorProg p.rotulo { margin: 14px 0 6px; }
+#epNotas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+#epNotas button, #epTipos button { min-height: 44px; padding: 4px 0; }
+#epErro { color: #fca5a5; min-height: 1.4em; margin: 8px 0; font-size: 0.88rem; }
+#editorProg .principal, #editorProg .principal + button { margin-top: 6px; }
+#editorProg #epApagar { background: none; color: #fca5a5; margin-top: 4px; }
 #edErro { color: #fca5a5; min-height: 1.4em; margin-top: 10px; }
 #editor #edSalvar { background: var(--primary); color: #fff; margin-top: 6px; }
 #editor #edCancelar { margin-top: 8px; }
@@ -456,6 +472,7 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
       <div class="grupo" id="grupo-prog">
         <label class="rotulo" for="prog" data-t="prog"></label>
         <select id="prog"></select>
+        <div class="links"><button type="button" id="novaProg" data-t="novaProg"></button><button type="button" id="editarProg" data-t="editarColecao"></button><button type="button" id="importarProg" data-t="importar"></button><button type="button" id="compartilharProg" data-t="compartilhar"></button></div>
       </div>
       <div class="grupo" id="grupo-alvo">
         <span class="rotulo" id="rot-alvo" data-t="alvo"></span>
@@ -539,10 +556,30 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
   </form>
 </dialog>
 
+<dialog id="editorProg" aria-labelledby="epTitulo">
+  <form id="epForm" novalidate>
+    <h2 id="epTitulo"></h2>
+    <label class="rotulo" for="epNome" data-t="edNome"></label>
+    <input type="text" id="epNome" maxlength="40" autocomplete="off">
+    <span class="rotulo" id="epRotTom" data-t="progTom"></span>
+    <div class="seg seg-2" id="epTom" role="group" aria-labelledby="epRotTom"><button type="button" data-menor="" data-t="progMaior"></button><button type="button" data-menor="1" data-t="progMenor"></button></div>
+    <div class="seg" id="epAcordes" role="group"></div>
+    <div id="epMover"><button type="button" data-mover="-1">←</button><button type="button" data-mover="1">→</button><button type="button" data-mover="0" data-t="progTirar"></button></div>
+    <p class="rotulo" id="epAjuda"></p>
+    <div class="seg" id="epNotas" role="group" aria-labelledby="epAjuda"></div>
+    <p class="rotulo" id="epRotTipo" data-t="progAjudaTipo"></p>
+    <div class="seg" id="epTipos" role="group" aria-labelledby="epRotTipo"></div>
+    <p id="epErro" role="alert"></p>
+    <button type="submit" class="principal" data-t="edSalvar"></button>
+    <button type="button" id="epCancelar" data-t="edCancelar"></button>
+    <button type="button" id="epApagar"></button>
+  </form>
+</dialog>
+
 <dialog id="envio" aria-labelledby="envioTitulo">
   <h2 id="envioTitulo" data-t="compartilhar"></h2>
   <div id="envioLista" role="group" aria-labelledby="envioTitulo"></div>
-  <p class="rotulo" data-t="compAjuda"></p>
+  <p class="rotulo" id="envioAjuda"></p>
   <button type="button" id="envioEnviar" class="principal" data-t="enviar"></button>
   <button type="button" id="envioCopiar"></button>
   <form method="dialog"><button data-t="fechar"></button></form>
@@ -606,11 +643,12 @@ const el = id => document.getElementById(id);
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
+  minhasProgs:"Minhas progressões", suaProg:"Sua progressão", novaProg:"+ Nova progressão", edNovaProg:"Nova progressão", edEditarProg:"Editar progressão", edProgRepetida:"Já existe uma progressão com esse nome.", edProgPadrao:"Progressão {n}", edApagarProg:"Apagar progressão", progMaior:"Maior", progMenor:"Menor", progTom:"Tonalidade", progAjudaNotas:"Toque nas notas para acrescentar acordes. Monte em {n}; o app transpõe para os 12 tons.", progAjudaTipo:"Tipo do acorde marcado", progPoucos:"Acrescente pelo menos dois acordes.", progAntes:"Mover para antes", progDepois:"Mover para depois", progTirar:"Tirar acorde", progCompAjuda:"Quem abrir o link pode adicionar a progressão ao próprio app. Guarde o link também como cópia de segurança.", progImpTitulo:"Importar progressões", progImpErro:"Não achei nenhuma progressão nesse texto. Confira se o link está inteiro.", progImpRecebidas:"Progressões recebidas",
   progressoes:"Progressões", prog:"Progressão", alvo:"Acorde de chegada", bluesMenor:"Blues menor", compassos:"12 compassos", progAjuda:"Escutar inclui o baixo na fundamental.",
   quais:"Quais tons", todos:"Todos os 12", soFaltam:"Só os que faltam ({n})", faltamCurto:"Só os que faltam", faltamDica:"Menos estudados neste assunto ({p}): {l}", evEstudar:"Estudar os que faltam",
   fbBotao:"Enviar feedback", fbTipo:"O que você quer enviar?", fbTipos:"Problema|Sugestão|Dúvida|Elogio|Outro", fbAparelho:"Em qual aparelho?", fbOutro:"Outro", fbDetalhes:"Conte os detalhes", fbContato:"Seu e-mail, se quiser resposta (opcional)", fbNota:"Vai para um formulário do Google da 12tons, junto com o idioma, o aparelho e o navegador.", fbEnviar:"Enviar", fbEnviando:"Enviando…", fbEnviado:"Enviado. Obrigado por ajudar a melhorar o SorTom!", fbFalta:"Escreva os detalhes antes de enviar.", fbErro:"Não foi possível enviar. Confira a internet e tente de novo, ou abra o formulário: seu texto vai junto.", fbAbrir:"Abrir o formulário",
   evDia:"dia",
-  evGraus:"Por grau", evDica:"Escolha um assunto na lista para ver também por grau.", evCompartilhar:"Compartilhar evolução", evNome:"Seu nome (opcional)", evBaixar:"Baixar imagem", evSalvar:"Salvar cópia", evRestaurar:"Restaurar cópia", evRestaurada:"Cópia restaurada.", evInvalida:"Esse arquivo não é uma cópia do SorTom.", evCopiaNota:"Vai trocar de aparelho? A cópia leva o histórico e as suas coleções.", evImagem:"Evolução no estudo",
+  evGraus:"Por grau", evDica:"Escolha um assunto na lista para ver também por grau.", evCompartilhar:"Compartilhar evolução", evNome:"Seu nome (opcional)", evBaixar:"Baixar imagem", evSalvar:"Salvar cópia", evRestaurar:"Restaurar cópia", evRestaurada:"Cópia restaurada.", evInvalida:"Esse arquivo não é uma cópia do SorTom.", evCopiaNota:"Vai trocar de aparelho? A cópia leva o histórico, as suas coleções e progressões.", evImagem:"Evolução no estudo",
   abaEstudar:"Estudar", abaEvolucao:"Evolução", evPeriodo:"Período", ev7:"7 dias", ev30:"30 dias", evTudo:"Tudo", evTempo:"de estudo", evDias:"dias", evTons:"tons", evPorTom:"Por tom", evFiltro:"Tudo o que estudei", evAssuntos:"O que você estudou", evMenos:"Menos estudados", evMais:"Mais estudados", evFalta:"Ainda não estudados", evVazio:"Nada registrado neste período. Comece um ciclo e o app anota sozinho os tons que você estudar.", evNota:"Conta o tom em que você fica pelo menos 10 segundos, até 10 minutos por vez. O histórico fica só neste aparelho.", evApagar:"Apagar histórico", menNat:"menor natural",
   retomarTitulo:"Sessão interrompida", retomar:"Retomar",
   conviteTitulo:"Instale o SorTom", conviteTexto:"Abre pelo ícone e funciona sem internet.", conviteBotao:"Instalar",
@@ -642,17 +680,18 @@ pt: {
   aviso:'Combinado! Se quiser rever o guia mais tarde, é só tocar neste botão.', entendi:'Entendi',
   guia:[
     ['Um tom de cada vez','<p>Pratique acordes, escalas ou uma música nos <strong>12 tons</strong>.</p><p>O app mostra só a tonalidade atual, com a armadura e o campo harmônico. As próximas ficam escondidas, para você pensar em cada uma quando ela chegar.</p>'],
-    ['Escolha o que estudar','<ul><li><strong>Acordes, arpejos ou escalas</strong>, com tríades, tétrades, modos, pentatônicas, Barry Harris, Messiaen ou suas próprias coleções de notas.</li><li><strong>Progressões:</strong> ii–V–I, blues e outras, com condução de vozes.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li><li><strong>Instrumento:</strong> a partitura já sai transposta para ele.</li></ul>'],
+    ['Escolha o que estudar','<ul><li><strong>Acordes, arpejos ou escalas</strong>, com tríades, tétrades, modos, pentatônicas, Barry Harris, Messiaen ou suas próprias coleções de notas.</li><li><strong>Progressões:</strong> ii–V–I, blues ou as suas, com condução de vozes.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li><li><strong>Instrumento:</strong> a partitura já sai transposta para ele.</li></ul>'],
     ['Com ou sem sorteio','<ul><li><strong>Sorteado:</strong> o app sorteia o tom em que o ciclo começa.</li><li><strong>Eu escolho:</strong> você marca o tom inicial e segue a ordem a partir dele, sem sorteio.</li><li><strong>Só os que faltam:</strong> aparece quando você já tem histórico no assunto e sorteia apenas os tons menos estudados.</li></ul>'],
     ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As 12 barras mostram quanto falta.</p><p>Em arpejos e escalas, toque em um grau (I, II, III…) para ver e ouvir.</p><p>Se fechar o app no meio, é só tocar em <strong>Retomar</strong> quando voltar.</p>']
   ]
 },
 en: {
+  minhasProgs:"My progressions", suaProg:"Your progression", novaProg:"+ New progression", edNovaProg:"New progression", edEditarProg:"Edit progression", edProgRepetida:"A progression with this name already exists.", edProgPadrao:"Progression {n}", edApagarProg:"Delete progression", progMaior:"Major", progMenor:"Minor", progTom:"Key", progAjudaNotas:"Tap the notes to add chords. Build it in {n}; the app transposes it to all 12 keys.", progAjudaTipo:"Type of the selected chord", progPoucos:"Add at least two chords.", progAntes:"Move earlier", progDepois:"Move later", progTirar:"Remove chord", progCompAjuda:"Anyone who opens the link can add the progression to their own app. You can also keep the link as a backup.", progImpTitulo:"Import progressions", progImpErro:"No progression found in this text. Check that the link is complete.", progImpRecebidas:"Progressions received",
   progressoes:"Progressions", prog:"Progression", alvo:"Target chord", bluesMenor:"Minor blues", compassos:"12 bars", progAjuda:"Playback adds the root in the bass.",
   quais:"Which keys", todos:"All 12", soFaltam:"Only missing ones ({n})", faltamCurto:"Only missing ones", faltamDica:"Least practiced in this subject ({p}): {l}", evEstudar:"Practice the missing ones",
   fbBotao:"Send feedback", fbTipo:"What would you like to send?", fbTipos:"Problem|Suggestion|Question|Praise|Other", fbAparelho:"On which device?", fbOutro:"Other", fbDetalhes:"Tell us the details", fbContato:"Your email, if you would like a reply (optional)", fbNota:"It goes to a 12tons Google Form, along with your language, device and browser.", fbEnviar:"Send", fbEnviando:"Sending…", fbEnviado:"Sent. Thank you for helping improve SorTom!", fbFalta:"Please write the details before sending.", fbErro:"It could not be sent. Check your connection and try again, or open the form: your text goes with it.", fbAbrir:"Open the form",
   evDia:"day",
-  evGraus:"By degree", evDica:"Pick a subject in the list to see it by degree too.", evCompartilhar:"Share progress", evNome:"Your name (optional)", evBaixar:"Download image", evSalvar:"Save backup", evRestaurar:"Restore backup", evRestaurada:"Backup restored.", evInvalida:"This file is not a SorTom backup.", evCopiaNota:"Changing devices? The backup includes your history and your collections.", evImagem:"Practice progress",
+  evGraus:"By degree", evDica:"Pick a subject in the list to see it by degree too.", evCompartilhar:"Share progress", evNome:"Your name (optional)", evBaixar:"Download image", evSalvar:"Save backup", evRestaurar:"Restore backup", evRestaurada:"Backup restored.", evInvalida:"This file is not a SorTom backup.", evCopiaNota:"Changing devices? The backup includes your history, collections and progressions.", evImagem:"Practice progress",
   abaEstudar:"Practice", abaEvolucao:"Progress", evPeriodo:"Period", ev7:"7 days", ev30:"30 days", evTudo:"All time", evTempo:"practiced", evDias:"days", evTons:"keys", evPorTom:"By key", evFiltro:"Everything I practiced", evAssuntos:"What you practiced", evMenos:"Least practiced", evMais:"Most practiced", evFalta:"Not practiced yet", evVazio:"Nothing recorded in this period. Start a cycle and the app will log the keys you practice.", evNota:"A key counts once you stay on it for at least 10 seconds, up to 10 minutes each time. Your history stays on this device only.", evApagar:"Delete history", menNat:"natural minor",
   retomarTitulo:"Interrupted session", retomar:"Resume",
   conviteTitulo:"Install SorTom", conviteTexto:"Opens from its icon and works offline.", conviteBotao:"Install",
@@ -684,17 +723,18 @@ en: {
   aviso:'Got it! To see the guide again later, just tap this button.', entendi:'OK',
   guia:[
     ['One key at a time','<p>Practice chords, scales or a tune in <strong>all 12 keys</strong>.</p><p>The app shows only the current key, with its key signature and diatonic chords. The next ones stay hidden, so you think about each key when it comes up.</p>'],
-    ['Choose what to practice','<ul><li><strong>Chords, arpeggios or scales</strong>, with triads, seventh chords, modes, pentatonics, Barry Harris, Messiaen or your own note collections.</li><li><strong>Progressions:</strong> ii–V–I, blues and more, with smooth voice leading.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li><li><strong>Instrument:</strong> the sheet music is transposed for it.</li></ul>'],
+    ['Choose what to practice','<ul><li><strong>Chords, arpeggios or scales</strong>, with triads, seventh chords, modes, pentatonics, Barry Harris, Messiaen or your own note collections.</li><li><strong>Progressions:</strong> ii–V–I, blues or your own, with smooth voice leading.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li><li><strong>Instrument:</strong> the sheet music is transposed for it.</li></ul>'],
     ['Random or not','<ul><li><strong>Random:</strong> the app picks the key the cycle starts on.</li><li><strong>I choose:</strong> you set the starting key and follow the order from there, with nothing left to chance.</li><li><strong>Only missing ones:</strong> shows up once you have history in a subject and picks just the keys you practiced least.</li></ul>'],
     ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The 12 bars show how far you have come.</p><p>In arpeggios and scales, tap a degree (I, II, III…) to see and hear it.</p><p>If you close the app midway, just tap <strong>Resume</strong> when you come back.</p>']
   ]
 },
 es: {
+  minhasProgs:"Mis progresiones", suaProg:"Tu progresión", novaProg:"+ Nueva progresión", edNovaProg:"Nueva progresión", edEditarProg:"Editar progresión", edProgRepetida:"Ya existe una progresión con ese nombre.", edProgPadrao:"Progresión {n}", edApagarProg:"Borrar progresión", progMaior:"Mayor", progMenor:"Menor", progTom:"Tonalidad", progAjudaNotas:"Toca las notas para añadir acordes. Ármala en {n}; la app la transporta a los 12 tonos.", progAjudaTipo:"Tipo del acorde marcado", progPoucos:"Añade al menos dos acordes.", progAntes:"Mover antes", progDepois:"Mover después", progTirar:"Quitar acorde", progCompAjuda:"Quien abra el enlace puede añadir la progresión a su propia app. Guarda el enlace también como copia de seguridad.", progImpTitulo:"Importar progresiones", progImpErro:"No encontré ninguna progresión en ese texto. Revisa que el enlace esté completo.", progImpRecebidas:"Progresiones recibidas",
   progressoes:"Progresiones", prog:"Progresión", alvo:"Acorde de llegada", bluesMenor:"Blues menor", compassos:"12 compases", progAjuda:"Al escuchar, suena también el bajo en la fundamental.",
   quais:"Qué tonos", todos:"Los 12", soFaltam:"Solo los que faltan ({n})", faltamCurto:"Solo los que faltan", faltamDica:"Menos estudiados en este tema ({p}): {l}", evEstudar:"Estudiar los que faltan",
   fbBotao:"Enviar comentarios", fbTipo:"¿Qué quieres enviar?", fbTipos:"Problema|Sugerencia|Duda|Elogio|Otro", fbAparelho:"¿En qué dispositivo?", fbOutro:"Otro", fbDetalhes:"Cuéntanos los detalles", fbContato:"Tu correo, si quieres respuesta (opcional)", fbNota:"Va a un formulario de Google de 12tons, junto con el idioma, el dispositivo y el navegador.", fbEnviar:"Enviar", fbEnviando:"Enviando…", fbEnviado:"Enviado. ¡Gracias por ayudar a mejorar SorTom!", fbFalta:"Escribe los detalles antes de enviar.", fbErro:"No se pudo enviar. Revisa la conexión e inténtalo de nuevo, o abre el formulario: tu texto va incluido.", fbAbrir:"Abrir el formulario",
   evDia:"día",
-  evGraus:"Por grado", evDica:"Elige un tema de la lista para verlo también por grado.", evCompartilhar:"Compartir evolución", evNome:"Tu nombre (opcional)", evBaixar:"Descargar imagen", evSalvar:"Guardar copia", evRestaurar:"Restaurar copia", evRestaurada:"Copia restaurada.", evInvalida:"Este archivo no es una copia de SorTom.", evCopiaNota:"¿Vas a cambiar de dispositivo? La copia incluye el historial y tus colecciones.", evImagem:"Evolución en el estudio",
+  evGraus:"Por grado", evDica:"Elige un tema de la lista para verlo también por grado.", evCompartilhar:"Compartir evolución", evNome:"Tu nombre (opcional)", evBaixar:"Descargar imagen", evSalvar:"Guardar copia", evRestaurar:"Restaurar copia", evRestaurada:"Copia restaurada.", evInvalida:"Este archivo no es una copia de SorTom.", evCopiaNota:"¿Vas a cambiar de dispositivo? La copia incluye el historial, tus colecciones y progresiones.", evImagem:"Evolución en el estudio",
   abaEstudar:"Estudiar", abaEvolucao:"Evolución", evPeriodo:"Período", ev7:"7 días", ev30:"30 días", evTudo:"Todo", evTempo:"de estudio", evDias:"días", evTons:"tonos", evPorTom:"Por tono", evFiltro:"Todo lo que estudié", evAssuntos:"Lo que has estudiado", evMenos:"Menos estudiados", evMais:"Más estudiados", evFalta:"Aún sin estudiar", evVazio:"Nada registrado en este período. Empieza un ciclo y la app anotará los tonos que estudies.", evNota:"Cuenta el tono en el que te quedas al menos 10 segundos, hasta 10 minutos cada vez. El historial queda solo en este dispositivo.", evApagar:"Borrar historial", menNat:"menor natural",
   retomarTitulo:"Sesión interrumpida", retomar:"Retomar",
   conviteTitulo:"Instala SorTom", conviteTexto:"Se abre desde su icono y funciona sin internet.", conviteBotao:"Instalar",
@@ -726,17 +766,18 @@ es: {
   aviso:'¡Listo! Si quieres volver a ver la guía más tarde, solo toca este botón.', entendi:'Entendido',
   guia:[
     ['Un tono a la vez','<p>Practica acordes, escalas o una canción en los <strong>12 tonos</strong>.</p><p>La app muestra solo la tonalidad actual, con su armadura y su campo armónico. Las siguientes quedan ocultas, para que pienses en cada una cuando llegue.</p>'],
-    ['Elige qué estudiar','<ul><li><strong>Acordes, arpegios o escalas</strong>, con tríadas, tétradas, modos, pentatónicas, Barry Harris, Messiaen o tus propias colecciones de notas.</li><li><strong>Progresiones:</strong> ii–V–I, blues y otras, con conducción de voces.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li><li><strong>Instrumento:</strong> la partitura ya sale transportada para él.</li></ul>'],
+    ['Elige qué estudiar','<ul><li><strong>Acordes, arpegios o escalas</strong>, con tríadas, tétradas, modos, pentatónicas, Barry Harris, Messiaen o tus propias colecciones de notas.</li><li><strong>Progresiones:</strong> ii–V–I, blues o las tuyas, con conducción de voces.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li><li><strong>Instrumento:</strong> la partitura ya sale transportada para él.</li></ul>'],
     ['Con o sin sorteo','<ul><li><strong>Al azar:</strong> la app sortea el tono en el que empieza el ciclo.</li><li><strong>Yo elijo:</strong> marcas el tono inicial y sigues el orden desde ahí, sin sorteo.</li><li><strong>Solo los que faltan:</strong> aparece cuando ya tienes historial en el tema y sortea solo los tonos menos estudiados.</li></ul>'],
     ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las 12 barras muestran cuánto falta.</p><p>En arpegios y escalas, toca un grado (I, II, III…) para verlo y escucharlo.</p><p>Si cierras la app a mitad del ciclo, toca <strong>Retomar</strong> al volver.</p>']
   ]
 },
 de: {
+  minhasProgs:"Meine Kadenzen", suaProg:"Deine Kadenz", novaProg:"+ Neue Kadenz", edNovaProg:"Neue Kadenz", edEditarProg:"Kadenz bearbeiten", edProgRepetida:"Eine Kadenz mit diesem Namen gibt es schon.", edProgPadrao:"Kadenz {n}", edApagarProg:"Kadenz löschen", progMaior:"Dur", progMenor:"Moll", progTom:"Tonart", progAjudaNotas:"Tippe Töne an, um Akkorde hinzuzufügen. Baue sie in {n}; die App transponiert in alle 12 Tonarten.", progAjudaTipo:"Typ des gewählten Akkords", progPoucos:"Füge mindestens zwei Akkorde hinzu.", progAntes:"Nach vorne", progDepois:"Nach hinten", progTirar:"Akkord entfernen", progCompAjuda:"Wer den Link öffnet, kann die Kadenz in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", progImpTitulo:"Kadenzen importieren", progImpErro:"In diesem Text ist keine Kadenz. Prüfe, ob der Link vollständig ist.", progImpRecebidas:"Empfangene Kadenzen",
   progressoes:"Kadenzen", prog:"Akkordfolge", alvo:"Zielakkord", bluesMenor:"Moll-Blues", compassos:"12 Takte", progAjuda:"Beim Anhören spielt der Bass den Grundton dazu.",
   quais:"Welche Tonarten", todos:"Alle 12", soFaltam:"Nur fehlende ({n})", faltamCurto:"Nur fehlende", faltamDica:"Am wenigsten geübt bei diesem Thema ({p}): {l}", evEstudar:"Fehlende üben",
   fbBotao:"Feedback senden", fbTipo:"Was möchtest du senden?", fbTipos:"Problem|Vorschlag|Frage|Lob|Anderes", fbAparelho:"Auf welchem Gerät?", fbOutro:"Anderes", fbDetalhes:"Beschreibe die Details", fbContato:"Deine E-Mail, falls du eine Antwort möchtest (optional)", fbNota:"Geht an ein Google-Formular von 12tons, zusammen mit Sprache, Gerät und Browser.", fbEnviar:"Senden", fbEnviando:"Wird gesendet…", fbEnviado:"Gesendet. Danke, dass du hilfst, SorTom zu verbessern!", fbFalta:"Bitte beschreibe zuerst die Details.", fbErro:"Senden nicht möglich. Prüfe die Verbindung und versuche es erneut, oder öffne das Formular: Dein Text wird übernommen.", fbAbrir:"Formular öffnen",
   evDia:"Tag",
-  evGraus:"Nach Stufe", evDica:"Wähle ein Thema aus der Liste, um es auch nach Stufen zu sehen.", evCompartilhar:"Verlauf teilen", evNome:"Dein Name (optional)", evBaixar:"Bild herunterladen", evSalvar:"Backup speichern", evRestaurar:"Backup laden", evRestaurada:"Backup geladen.", evInvalida:"Diese Datei ist kein SorTom-Backup.", evCopiaNota:"Neues Gerät? Das Backup enthält den Verlauf und deine Sammlungen.", evImagem:"Übefortschritt",
+  evGraus:"Nach Stufe", evDica:"Wähle ein Thema aus der Liste, um es auch nach Stufen zu sehen.", evCompartilhar:"Verlauf teilen", evNome:"Dein Name (optional)", evBaixar:"Bild herunterladen", evSalvar:"Backup speichern", evRestaurar:"Backup laden", evRestaurada:"Backup geladen.", evInvalida:"Diese Datei ist kein SorTom-Backup.", evCopiaNota:"Neues Gerät? Das Backup enthält den Verlauf, deine Sammlungen und Kadenzen.", evImagem:"Übefortschritt",
   abaEstudar:"Üben", abaEvolucao:"Verlauf", evPeriodo:"Zeitraum", ev7:"7 Tage", ev30:"30 Tage", evTudo:"Gesamt", evTempo:"geübt", evDias:"Tage", evTons:"Tonarten", evPorTom:"Nach Tonart", evFiltro:"Alles, was ich geübt habe", evAssuntos:"Was du geübt hast", evMenos:"Am wenigsten geübt", evMais:"Am meisten geübt", evFalta:"Noch nicht geübt", evVazio:"In diesem Zeitraum ist nichts erfasst. Starte einen Zyklus, dann notiert die App deine Tonarten.", evNota:"Eine Tonart zählt, wenn du mindestens 10 Sekunden bei ihr bleibst, höchstens 10 Minuten pro Mal. Der Verlauf bleibt nur auf diesem Gerät.", evApagar:"Verlauf löschen", menNat:"natürlich Moll",
   retomarTitulo:"Unterbrochene Sitzung", retomar:"Fortsetzen",
   conviteTitulo:"SorTom installieren", conviteTexto:"Startet per Symbol und läuft offline.", conviteBotao:"Installieren",
@@ -768,17 +809,18 @@ de: {
   aviso:'Alles klar! Wenn du die Anleitung später noch einmal sehen möchtest, tippe einfach auf diesen Button.', entendi:'Verstanden',
   guia:[
     ['Eine Tonart nach der anderen','<p>Übe Akkorde, Tonleitern oder ein Stück in <strong>allen 12 Tonarten</strong>.</p><p>Die App zeigt nur die aktuelle Tonart mit Vorzeichen und leitereigenen Akkorden. Die nächsten bleiben verborgen, damit du an jede erst denkst, wenn sie dran ist.</p><p>Notennamen international: <strong>B</strong> = H, <strong>Bb</strong> = B.</p>'],
-    ['Wähle, was du übst','<ul><li><strong>Akkorde, Arpeggien oder Tonleitern</strong> mit Dreiklängen, Vierklängen, Modi, Pentatonik, Barry Harris, Messiaen oder eigenen Tonsammlungen.</li><li><strong>Kadenzen:</strong> ii–V–I, Blues und mehr, mit guter Stimmführung.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li><li><strong>Instrument:</strong> Die Noten werden passend transponiert.</li></ul>'],
+    ['Wähle, was du übst','<ul><li><strong>Akkorde, Arpeggien oder Tonleitern</strong> mit Dreiklängen, Vierklängen, Modi, Pentatonik, Barry Harris, Messiaen oder eigenen Tonsammlungen.</li><li><strong>Kadenzen:</strong> ii–V–I, Blues oder eigene, mit guter Stimmführung.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li><li><strong>Instrument:</strong> Die Noten werden passend transponiert.</li></ul>'],
     ['Mit oder ohne Zufall','<ul><li><strong>Zufällig:</strong> Die App lost aus, mit welcher Tonart der Zyklus beginnt.</li><li><strong>Selbst wählen:</strong> Du legst die Starttonart fest und folgst von dort der Reihenfolge, ohne Auslosung.</li><li><strong>Nur fehlende:</strong> erscheint, sobald es zu einem Thema einen Verlauf gibt, und lost nur die am wenigsten geübten Tonarten aus.</li></ul>'],
     ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die 12 Balken zeigen, wie weit du bist.</p><p>Bei Arpeggien und Tonleitern tippst du auf eine Stufe (I, II, III…), um sie zu sehen und zu hören.</p><p>Wenn du die App zwischendurch schließt, tippe später auf <strong>Fortsetzen</strong>.</p>']
   ]
 },
 fr: {
+  minhasProgs:"Mes progressions", suaProg:"Votre progression", novaProg:"+ Nouvelle progression", edNovaProg:"Nouvelle progression", edEditarProg:"Modifier la progression", edProgRepetida:"Une progression porte déjà ce nom.", edProgPadrao:"Progression {n}", edApagarProg:"Supprimer la progression", progMaior:"Majeur", progMenor:"Mineur", progTom:"Tonalité", progAjudaNotas:"Touchez les notes pour ajouter des accords. Composez en {n} ; l'app transpose dans les 12 tonalités.", progAjudaTipo:"Type de l'accord sélectionné", progPoucos:"Ajoutez au moins deux accords.", progAntes:"Déplacer avant", progDepois:"Déplacer après", progTirar:"Retirer l'accord", progCompAjuda:"Toute personne qui ouvre le lien peut ajouter la progression à son app. Gardez aussi le lien comme sauvegarde.", progImpTitulo:"Importer des progressions", progImpErro:"Aucune progression trouvée dans ce texte. Vérifiez que le lien est complet.", progImpRecebidas:"Progressions reçues",
   progressoes:"Progressions", prog:"Progression", alvo:"Accord d'arrivée", bluesMenor:"Blues mineur", compassos:"12 mesures", progAjuda:"À l'écoute, la basse joue aussi la fondamentale.",
   quais:"Quelles tonalités", todos:"Les 12", soFaltam:"Seulement les manquantes ({n})", faltamCurto:"Seulement les manquantes", faltamDica:"Les moins travaillées sur ce sujet ({p}) : {l}", evEstudar:"Travailler les manquantes",
   fbBotao:"Envoyer un retour", fbTipo:"Que voulez-vous envoyer ?", fbTipos:"Problème|Suggestion|Question|Compliment|Autre", fbAparelho:"Sur quel appareil ?", fbOutro:"Autre", fbDetalhes:"Donnez les détails", fbContato:"Votre e-mail, si vous souhaitez une réponse (facultatif)", fbNota:"Envoyé à un formulaire Google de 12tons, avec la langue, l'appareil et le navigateur.", fbEnviar:"Envoyer", fbEnviando:"Envoi…", fbEnviado:"Envoyé. Merci d'aider à améliorer SorTom !", fbFalta:"Écrivez les détails avant d'envoyer.", fbErro:"L'envoi a échoué. Vérifiez la connexion et réessayez, ou ouvrez le formulaire : votre texte y sera repris.", fbAbrir:"Ouvrir le formulaire",
   evDia:"jour",
-  evGraus:"Par degré", evDica:"Choisissez un sujet dans la liste pour le voir aussi par degré.", evCompartilhar:"Partager mes progrès", evNome:"Votre nom (facultatif)", evBaixar:"Télécharger l'image", evSalvar:"Sauvegarder", evRestaurar:"Restaurer", evRestaurada:"Sauvegarde restaurée.", evInvalida:"Ce fichier n'est pas une sauvegarde SorTom.", evCopiaNota:"Vous changez d'appareil ? La sauvegarde contient l'historique et vos collections.", evImagem:"Progrès de travail",
+  evGraus:"Par degré", evDica:"Choisissez un sujet dans la liste pour le voir aussi par degré.", evCompartilhar:"Partager mes progrès", evNome:"Votre nom (facultatif)", evBaixar:"Télécharger l'image", evSalvar:"Sauvegarder", evRestaurar:"Restaurer", evRestaurada:"Sauvegarde restaurée.", evInvalida:"Ce fichier n'est pas une sauvegarde SorTom.", evCopiaNota:"Vous changez d'appareil ? La sauvegarde contient l'historique, vos collections et vos progressions.", evImagem:"Progrès de travail",
   abaEstudar:"Travailler", abaEvolucao:"Progrès", evPeriodo:"Période", ev7:"7 jours", ev30:"30 jours", evTudo:"Tout", evTempo:"de travail", evDias:"jours", evTons:"tonalités", evPorTom:"Par tonalité", evFiltro:"Tout ce que j'ai travaillé", evAssuntos:"Ce que vous avez travaillé", evMenos:"Les moins travaillées", evMais:"Les plus travaillées", evFalta:"Pas encore travaillés", evVazio:"Rien d'enregistré sur cette période. Lancez un cycle et l'app notera les tonalités travaillées.", evNota:"Une tonalité compte si vous y restez au moins 10 secondes, jusqu'à 10 minutes à chaque fois. L'historique reste sur cet appareil.", evApagar:"Effacer l'historique", menNat:"mineur naturel",
   retomarTitulo:"Session interrompue", retomar:"Reprendre",
   conviteTitulo:"Installez SorTom", conviteTexto:"S'ouvre depuis son icône et marche hors ligne.", conviteBotao:"Installer",
@@ -810,17 +852,18 @@ fr: {
   aviso:"C'est noté ! Pour revoir le guide plus tard, il suffit de toucher ce bouton.", entendi:'Compris',
   guia:[
     ['Une tonalité à la fois',"<p>Travaillez des accords, des gammes ou un morceau dans les <strong>12 tonalités</strong>.</p><p>L'app n'affiche que la tonalité en cours, avec son armure et les accords de sa gamme. Les suivantes restent cachées, pour que vous pensiez à chacune au moment où elle arrive.</p>"],
-    ['Choisissez quoi travailler','<ul><li><strong>Accords, arpèges ou gammes</strong>, avec triades, tétrades, modes, pentatoniques, Barry Harris, Messiaen ou vos propres collections de notes.</li><li><strong>Progressions :</strong> ii–V–I, blues et autres, avec conduite des voix.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li><li><strong>Instrument :</strong> la partition est transposée pour lui.</li></ul>'],
+    ['Choisissez quoi travailler','<ul><li><strong>Accords, arpèges ou gammes</strong>, avec triades, tétrades, modes, pentatoniques, Barry Harris, Messiaen ou vos propres collections de notes.</li><li><strong>Progressions :</strong> ii–V–I, blues ou les vôtres, avec conduite des voix.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li><li><strong>Instrument :</strong> la partition est transposée pour lui.</li></ul>'],
     ['Avec ou sans tirage',"<ul><li><strong>Au hasard :</strong> l'app tire au sort la tonalité de départ.</li><li><strong>Je choisis :</strong> vous fixez la tonalité de départ et suivez l'ordre à partir de là, sans tirage.</li><li><strong>Seulement les manquantes :</strong> apparaît dès qu'un sujet a un historique et ne tire que les tonalités les moins travaillées.</li></ul>"],
     ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les 12 barres montrent où vous en êtes.</p><p>Pour les arpèges et les gammes, touchez un degré (I, II, III…) pour le voir et l'écouter.</p><p>Si vous fermez l'app en cours de cycle, touchez <strong>Reprendre</strong> au retour.</p>"]
   ]
 },
 it: {
+  minhasProgs:"Le mie progressioni", suaProg:"La tua progressione", novaProg:"+ Nuova progressione", edNovaProg:"Nuova progressione", edEditarProg:"Modifica progressione", edProgRepetida:"Esiste già una progressione con questo nome.", edProgPadrao:"Progressione {n}", edApagarProg:"Elimina progressione", progMaior:"Maggiore", progMenor:"Minore", progTom:"Tonalità", progAjudaNotas:"Tocca le note per aggiungere accordi. Componila in {n}; l'app la traspone nelle 12 tonalità.", progAjudaTipo:"Tipo dell'accordo selezionato", progPoucos:"Aggiungi almeno due accordi.", progAntes:"Sposta prima", progDepois:"Sposta dopo", progTirar:"Togli accordo", progCompAjuda:"Chi apre il link può aggiungere la progressione alla propria app. Conserva il link anche come copia di sicurezza.", progImpTitulo:"Importa progressioni", progImpErro:"Nessuna progressione trovata in questo testo. Controlla che il link sia completo.", progImpRecebidas:"Progressioni ricevute",
   progressoes:"Progressioni", prog:"Progressione", alvo:"Accordo di arrivo", bluesMenor:"Blues minore", compassos:"12 battute", progAjuda:"All'ascolto si aggiunge il basso con la fondamentale.",
   quais:"Quali tonalità", todos:"Tutte e 12", soFaltam:"Solo quelle che mancano ({n})", faltamCurto:"Solo quelle che mancano", faltamDica:"Meno studiate in questo argomento ({p}): {l}", evEstudar:"Studia quelle che mancano",
   fbBotao:"Invia un feedback", fbTipo:"Cosa vuoi inviare?", fbTipos:"Problema|Suggerimento|Domanda|Complimento|Altro", fbAparelho:"Su quale dispositivo?", fbOutro:"Altro", fbDetalhes:"Racconta i dettagli", fbContato:"La tua e-mail, se vuoi una risposta (facoltativa)", fbNota:"Va a un modulo Google di 12tons, insieme a lingua, dispositivo e browser.", fbEnviar:"Invia", fbEnviando:"Invio…", fbEnviado:"Inviato. Grazie per aiutarci a migliorare SorTom!", fbFalta:"Scrivi i dettagli prima di inviare.", fbErro:"Invio non riuscito. Controlla la connessione e riprova, oppure apri il modulo: il tuo testo sarà già inserito.", fbAbrir:"Apri il modulo",
   evDia:"giorno",
-  evGraus:"Per grado", evDica:"Scegli un argomento dalla lista per vederlo anche per grado.", evCompartilhar:"Condividi i progressi", evNome:"Il tuo nome (facoltativo)", evBaixar:"Scarica l'immagine", evSalvar:"Salva copia", evRestaurar:"Ripristina copia", evRestaurada:"Copia ripristinata.", evInvalida:"Questo file non è una copia di SorTom.", evCopiaNota:"Cambi dispositivo? La copia include la cronologia e le tue raccolte.", evImagem:"Progressi nello studio",
+  evGraus:"Per grado", evDica:"Scegli un argomento dalla lista per vederlo anche per grado.", evCompartilhar:"Condividi i progressi", evNome:"Il tuo nome (facoltativo)", evBaixar:"Scarica l'immagine", evSalvar:"Salva copia", evRestaurar:"Ripristina copia", evRestaurada:"Copia ripristinata.", evInvalida:"Questo file non è una copia di SorTom.", evCopiaNota:"Cambi dispositivo? La copia include la cronologia, le tue raccolte e progressioni.", evImagem:"Progressi nello studio",
   abaEstudar:"Studia", abaEvolucao:"Progressi", evPeriodo:"Periodo", ev7:"7 giorni", ev30:"30 giorni", evTudo:"Tutto", evTempo:"di studio", evDias:"giorni", evTons:"tonalità", evPorTom:"Per tonalità", evFiltro:"Tutto ciò che ho studiato", evAssuntos:"Cosa hai studiato", evMenos:"Meno studiate", evMais:"Più studiate", evFalta:"Non ancora studiati", evVazio:"Niente registrato in questo periodo. Inizia un ciclo e l'app annoterà le tonalità studiate.", evNota:"Una tonalità conta se ci resti almeno 10 secondi, fino a 10 minuti ogni volta. La cronologia resta solo su questo dispositivo.", evApagar:"Elimina cronologia", menNat:"minore naturale",
   retomarTitulo:"Sessione interrotta", retomar:"Riprendi",
   conviteTitulo:"Installa SorTom", conviteTexto:"Si apre dall'icona e funziona senza internet.", conviteBotao:"Installa",
@@ -852,7 +895,7 @@ it: {
   aviso:'Va bene! Se vuoi rivedere la guida più tardi, tocca questo pulsante.', entendi:'Ho capito',
   guia:[
     ['Una tonalità alla volta',"<p>Studia accordi, scale o un brano in tutte le <strong>12 tonalità</strong>.</p><p>L'app mostra solo la tonalità attuale, con l'armatura di chiave e gli accordi della scala. Le successive restano nascoste, così pensi a ognuna quando arriva.</p>"],
-    ['Scegli cosa studiare','<ul><li><strong>Accordi, arpeggi o scale</strong>, con triadi, quadriadi, modi, pentatoniche, Barry Harris, Messiaen o le tue raccolte di note.</li><li><strong>Progressioni:</strong> ii–V–I, blues e altre, con condotta delle voci.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li><li><strong>Strumento:</strong> la partitura è già trasposta.</li></ul>'],
+    ['Scegli cosa studiare','<ul><li><strong>Accordi, arpeggi o scale</strong>, con triadi, quadriadi, modi, pentatoniche, Barry Harris, Messiaen o le tue raccolte di note.</li><li><strong>Progressioni:</strong> ii–V–I, blues o le tue, con condotta delle voci.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li><li><strong>Strumento:</strong> la partitura è già trasposta.</li></ul>'],
     ['Con o senza sorteggio',"<ul><li><strong>A caso:</strong> l'app sorteggia la tonalità da cui parte il ciclo.</li><li><strong>Scelgo io:</strong> imposti la tonalità iniziale e segui l'ordine da lì, senza sorteggio.</li><li><strong>Solo quelle che mancano:</strong> compare quando hai già una cronologia nell'argomento e sorteggia solo le tonalità meno studiate.</li></ul>"],
     ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le 12 barre mostrano a che punto sei.</p><p>In arpeggi e scale, tocca un grado (I, II, III…) per vederlo e ascoltarlo.</p><p>Se chiudi l'app a metà ciclo, tocca <strong>Riprendi</strong> quando torni.</p>"]
   ]
@@ -910,7 +953,42 @@ const ACORDES_PROG={
 };
 const TIPOS_ACORDE={"7M":[0,4,7,11],m7:[0,3,7,10],"7":[0,4,7,10],"7(b13)":[0,4,7,10],"ø":[0,3,6,10],m6:[0,3,7,9],"m(7M)":[0,3,7,11]};
 const tipoAlvo=()=>escolha.alvo==="m7M"?"m(7M)":escolha.alvo;
-const nomeDaProg=k=>PROGRESSOES[k].nome||(PROGRESSOES[k].menor?T("bluesMenor"):"Blues");
+
+// Progressões da pessoa: { id, nome, menor, acordes: [[semitons desde a tônica, número do tipo], ...] }.
+// O número do tipo é a posição nesta lista e vai nos links e no aparelho: só acrescentar no fim, até 16
+const TIPOS_LIVRES=["7M","7","m7","ø","6","m6","m(7M)","°","7(b13)","7sus4","","m"];
+Object.assign(TIPOS_ACORDE,{"6":[0,4,7,9],"°":[0,3,6,9],"7sus4":[0,5,7,10],"":[0,4,7],m:[0,3,7]});
+const CHAVE_PROGS="sorteador_progressoes_v1", MAX_ACORDES=16;
+const progValida=a=>Array.isArray(a)&&a.length>1&&a.length<=MAX_ACORDES&&a.every(x=>Array.isArray(x)&&x.length===2&&
+  Number.isInteger(x[0])&&x[0]>=0&&x[0]<12&&Number.isInteger(x[1])&&x[1]>=0&&x[1]<TIPOS_LIVRES.length);
+let progs=[];
+try{
+  let lidas=JSON.parse(localStorage.getItem(CHAVE_PROGS));
+  if(Array.isArray(lidas)) progs=lidas.filter(c=>c&&/^p[a-z0-9]{6,}$/.test(c.id)&&typeof c.nome==="string"&&progValida(c.acordes));
+}catch(e){}
+const minhaProg=k=>progs.find(x=>x.id===k);
+const progDe=k=>PROGRESSOES.hasOwnProperty(k)?PROGRESSOES[k]:minhaProg(k);
+const progAtual=()=>progDe(escolha.prog)||PROGRESSOES["251"];
+const nomeDaProg=(k,nomes={})=>{ let p=progDe(k); return !p ? nomes[k]||T("suaProg") : p.nome||(p.menor?T("bluesMenor"):"Blues"); };
+
+// Grau e notas de um acorde livre. A letra segue a função: Db7 (♭II) e C#° (♯I) são a mesma tecla, com nomes diferentes
+function acordeLivre(raiz,semi,tipo,menor){
+  let dim=tipo==="ø"||tipo==="°", baixa=dim||tipo[0]==="m";
+  let sobe=dim&&(semi===1||!menor&&(semi===3||semi===8))||semi===6&&baixa;
+  let letra=[0,1,1,2,2,3,4,4,5,5,6,6][semi]-(sobe?1:0);
+  let natural=(menor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11])[letra], dif=semi-natural;
+  let romano=GRAUS[letra]; if(baixa) romano=romano.toLowerCase();
+  let s=(semitomDe(raiz)+semi)%12, l=LETRA(raiz)+letra;
+  let passos=tipo==="6"||tipo==="m6"?[0,2,4,5]:tipo==="7sus4"?[0,3,4,6]:[0,2,4,6];
+  let monta=l=>TIPOS_ACORDE[tipo].map((n,i)=>{
+    let x=nota(letras[(l+passos[i])%7],(s+n)%12);
+    return tipo==="°"&&i===3&&x.length>2 ? nota(letras[(l+5)%7],(s+n)%12) : x;   // A em vez de Bbb
+  });
+  let notas=monta(l), dobrados=n=>n.filter(x=>x.length>2).length+(n[0].length>2?9:0);
+  // Fora da escala, usa o nome mais simples (E7 em vez de Fb7 com Ebb)
+  if(dif&&dobrados(notas)) [1,6].map(k=>monta((l+k)%7)).forEach(o=>{ if(dobrados(o)<dobrados(notas)) notas=o; });
+  return {grau:(dif>0?"♯":dif<0?"♭":"")+romano,cifra:notas[0]+tipo,notas};
+}
 
 // Pentatônicas e Messiaen só existem como escala; Barry Harris vale também para acordes e arpejos
 const soEscala=f=>["pentas","messiaen","minhas"].includes(f);
@@ -950,7 +1028,7 @@ const seguro=x=>x.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const familiaAtual=()=>escolha.forma==="progressoes"?"prog":escolha.forma!=="escalas"&&soEscala(escolha.familia)?"tonal":escolha.familia;
 function tipoAtual(){
   let f=familiaAtual();
-  if(f==="prog") return PROGRESSOES[escolha.prog].menor?"menor":"maior";
+  if(f==="prog") return progAtual().menor?"menor":"maior";
   return !soEscala(f) ? escolha.tipo : f==="pentas"&&PENTAS[escolha.penta][2] ? "menor" : "maior";
 }
 const semM=t=>soEscala(familiaAtual())?t.replace("m",""):t;
@@ -992,7 +1070,7 @@ function aplicar(){
   el("grupo-minhas").hidden = f!=="minhas";
   el("grupo-familia").hidden = f==="prog";
   el("grupo-prog").hidden = f!=="prog";
-  el("grupo-alvo").hidden = f!=="prog"||tipoAtual()==="maior";
+  el("grupo-alvo").hidden = f!=="prog"||tipoAtual()==="maior"||!!minhaProg(escolha.prog);
   el("grupo-tipo").hidden = soEscala(f)||f==="prog";
   el("grupo-menor").hidden = f!=="tonal"||escolha.tipo==="maior";
   el("grupo-acorde").hidden = escolha.forma==="escalas"||f==="barry"||f==="prog";
@@ -1028,8 +1106,16 @@ function aplicar(){
     g.append(...Object.keys(PROGRESSOES).filter(p=>!!PROGRESSOES[p].menor===menor).map(p=>new Option(nomeDaProg(p)+(PROGRESSOES[p].blues?" ("+T("compassos")+")":""),p)));
     return g;
   }));
+  if(progs.length){
+    let g=document.createElement("optgroup"); g.label=T("minhasProgs");
+    g.append(...progs.map(p=>new Option(p.nome,p.id)));
+    el("prog").append(g);
+  }
+  if(!progDe(escolha.prog)) escolha.prog="251";
   el("prog").value=escolha.prog;
-  if(f==="prog") nomes.splice(1,0,nomeDaProg(escolha.prog),...(tipoAtual()==="menor"?[tipoAlvo()]:[]));
+  el("editarProg").hidden=!minhaProg(escolha.prog);
+  el("compartilharProg").hidden=!progs.length;
+  if(f==="prog") nomes.splice(1,0,nomeDaProg(escolha.prog),...(tipoAtual()==="menor"&&!minhaProg(escolha.prog)?[tipoAlvo()]:[]));
   let minha=colecaoAtual();
   el("colecao").replaceChildren(...colecoes.map(c=>new Option(c.nome,c.id)));
   el("colecao").hidden=el("editarColecao").hidden=el("compartilhar").hidden=!minha;
@@ -1270,7 +1356,8 @@ function anotar(){
   Object.entries(registro.partes).forEach(([k,x])=>{ if(k&&x>=.5){ a[2]=a[2]||{}; a[2][k]=(a[2][k]||0)+Math.round(x); } });
   registro.partes={};
   let [,familia,id]=registro.chave.split("|")[0].split(":");
-  if(familia==="minhas"){ let c=colecoes.find(x=>x.id===id); if(c) h.nomes[id]=c.nome; }
+  let minha=familia==="minhas"?colecoes.find(x=>x.id===id):familia==="prog"?minhaProg(id):null;
+  if(minha) h.nomes[id]=minha.nome;
   try{ localStorage.setItem(CHAVE_HIST,JSON.stringify(h)); }catch(e){}
   if(registro.soma>=MAXIMO) manterAcesa();
 }
@@ -1322,7 +1409,7 @@ function nomeDoAssunto(a,nomes){
     f==="barry" ? T("barryNomes").split("|")[x==="maior"?0:1] :
     f==="pentas" ? T("pentaNomes").split("|")[x] :
     f==="messiaen" ? T("messNome",{n:x}) : c?c.nome:nomes[x]||T("suaColecao");
-  if(f==="prog") return T(forma)+" • "+nomeDaProg(x);
+  if(f==="prog") return T(forma)+" • "+nomeDaProg(x,nomes);
   return T(forma)+" • "+nome[0].toUpperCase()+nome.slice(1);
 }
 function duracao(s){
@@ -1358,7 +1445,7 @@ function desenharEvolucao(){
 
   // Tons na leitura do instrumento atual, em ordem cromática
   let [,f,x]=evFiltro.split(":"), queda=INSTRUMENTOS[escolha.instrumento][1];
-  let menor=f==="tonal"&&x!=="maior"||f==="barry"&&x==="menor"||f==="prog"&&PROGRESSOES[x].menor;
+  let menor=f==="tonal"&&x!=="maior"||f==="barry"&&x==="menor"||f==="prog"&&!!progDe(x)&&!!progDe(x).menor;
   let linhas=(menor?cicloMenor:ciclo).map(nome=>{
     let n=(semitomDe(nome)-queda+12)%12, v=[0,0];
     (evFiltro?[evFiltro]:ordem).forEach(a=>{ let y=tons[a][n]; if(y){ v[0]+=y[0]; v[1]+=y[1]; } });
@@ -1379,7 +1466,7 @@ function desenharEvolucao(){
   el("evFalta").hidden=!falta.length;
   el("evFalta").innerHTML=T("evFalta")+":"+falta.map(([k,l])=>"<br><b>"+T(k)+":</b> "+l.map(m=>nomeDoAssunto(k+":tonal:"+m,{}).split(" • ")[1].toLowerCase()).join(", ")).join("");
 
-  el("evEstudar").hidden=!evFiltro||!pouco.length||f==="minhas"&&!colecoes.some(c=>c.id===x);
+  el("evEstudar").hidden=!evFiltro||!pouco.length||f==="minhas"&&!colecoes.some(c=>c.id===x)||f==="prog"&&!progDe(x);
 
   // Graus e tipo de acorde, só com um assunto escolhido
   let det=detalhes[evFiltro]||{}, porGrau={}, tipos={t:0,q:0};
@@ -1493,7 +1580,7 @@ el("evBaixar").addEventListener("click",()=>{ if(imagemPronta) baixar(imagemPron
 // Cópia de segurança: histórico e coleções. Restaurar só acrescenta, nunca apaga nem soma duas vezes
 el("evSalvar").addEventListener("click",()=>{
   anotar();
-  baixar(new File([JSON.stringify({app:"sortom",versao:1,historico:lerHistorico(),colecoes})],"sortom-copia-"+diaLocal(new Date())+".json",{type:"application/json"}));
+  baixar(new File([JSON.stringify({app:"sortom",versao:1,historico:lerHistorico(),colecoes,progressoes:progs})],"sortom-copia-"+diaLocal(new Date())+".json",{type:"application/json"}));
 });
 el("evRestaurar").addEventListener("click",()=>el("evArquivo").click());
 el("evArquivo").addEventListener("change",async()=>{
@@ -1509,23 +1596,29 @@ el("evArquivo").addEventListener("change",async()=>{
     if(igual) trocas[c.id]=igual.id;
     else colecoes.push({id:c.id,nome:c.nome.slice(0,40),ints:c.ints,serie:!!c.serie});
   });
+  (Array.isArray(d.progressoes)?d.progressoes:[]).forEach(c=>{
+    if(!c||!/^p[a-z0-9]{6,}$/.test(c.id)||typeof c.nome!=="string"||!progValida(c.acordes)) return;
+    let igual=progs.find(k=>k.id===c.id||mesmaProg(k,c));
+    if(igual) trocas[c.id]=igual.id;
+    else progs.push({id:c.id,nome:c.nome.slice(0,40),menor:!!c.menor,acordes:c.acordes});
+  });
   Object.entries(d.historico.dias||{}).forEach(([dia,itens])=>{
     if(!/^\d{4}-\d\d-\d\d$/.test(dia)||!itens||typeof itens!=="object") return;
     Object.entries(itens).forEach(([k,v])=>{
       let p=/^(acordes|arpejos|escalas|progressoes):(tonal|barry|pentas|messiaen|minhas|prog):([a-z0-9]+)\|(\d+)$/.exec(k);
       if(!p||!Array.isArray(v)||Number(p[4])>11||(p[1]==="progressoes")!==(p[2]==="prog")||!assuntoValido(p[2],p[3])) return;
-      let chave=p[2]==="minhas"&&trocas[p[3]]?k.replace(p[3],trocas[p[3]]):k, a=h.dias[dia]=h.dias[dia]||{}, atual=a[chave];
+      let chave=(p[2]==="minhas"||p[2]==="prog")&&trocas[p[3]]?k.replace(p[3],trocas[p[3]]):k, a=h.dias[dia]=h.dias[dia]||{}, atual=a[chave];
       if(atual&&atual[1]>=num(v[1])) return;
       let det={}; Object.entries(v[2]||{}).forEach(([g,x])=>{ if(/^(\d{1,2})?[tq]?$/.test(g)&&g) det[g]=num(x); });
       a[chave]=[num(v[0]),num(v[1]),det];
     });
   });
   Object.entries(d.historico.nomes||{}).forEach(([id,n])=>{ if(typeof n==="string"&&!h.nomes[id]) h.nomes[id]=n.slice(0,40); });
-  try{ localStorage.setItem(CHAVE_HIST,JSON.stringify(h)); localStorage.setItem(CHAVE_COLECOES,JSON.stringify(colecoes)); }catch(e){}
+  try{ localStorage.setItem(CHAVE_HIST,JSON.stringify(h)); localStorage.setItem(CHAVE_COLECOES,JSON.stringify(colecoes)); localStorage.setItem(CHAVE_PROGS,JSON.stringify(progs)); }catch(e){}
   aplicar(); desenhar();
   el("evAviso").textContent=T("evRestaurada");
 });
-const assuntoValido=(f,x)=>f==="tonal"?["maior","natural","harmonica","melodica"].includes(x):f==="barry"?["maior","menor"].includes(x):f==="pentas"?PENTAS.hasOwnProperty(x):f==="messiaen"?MESSIAEN.hasOwnProperty(x):f==="prog"?PROGRESSOES.hasOwnProperty(x):true;
+const assuntoValido=(f,x)=>f==="tonal"?["maior","natural","harmonica","melodica"].includes(x):f==="barry"?["maior","menor"].includes(x):f==="pentas"?PENTAS.hasOwnProperty(x):f==="messiaen"?MESSIAEN.hasOwnProperty(x):f==="prog"?PROGRESSOES.hasOwnProperty(x)||/^p[a-z0-9]{6,}$/.test(x):true;
 el("abas").addEventListener("click",e=>{
   let b=e.target.closest("button");
   if(!b||b.dataset.aba===tela) return;
@@ -1592,6 +1685,7 @@ function mudarTela(){
 const LETRA=n=>letras.indexOf(n[0]);
 const ACIDENTE=n=>n.slice(1).split("").reduce((x,c)=>x+(c==="#"?1:-1),0);
 const SIMBOLO={"-2":"bb","-1":"b",0:"n",1:"s",2:"x"};
+const ALTURA={bb:[17.5,7],b:[17.6,7],n:[13.6,13.4],s:[14,13.9],x:[5.1,5]};   // acima e abaixo da nota
 const LARGURA={bb:16.4,b:9,n:6.7,s:10,x:9.9};
 // Primeira linha da pauta em graus diatônicos (C0 = 0), linha de referência da clave e deslocamento da armadura
 const CLAVES={ sol:[30,30,0], sol8:[30,30,0], fa:[18,10,-14], do:[24,20,-7] };
@@ -1718,6 +1812,8 @@ function desenharPauta(t,colunas,rotulos,cabeca,porLinha=colunas.length,compasso
   parar();
   somAtual=alturas;
 
+  // Compassos com muitos acidentes não cabem de quatro em quatro
+  if(compassos) while(porLinha>1&&colunas.some((_,i)=>i%porLinha===0&&!linhaDePauta(t,colunas.slice(i,i+porLinha),rotulos.slice(i,i+porLinha),cabeca,true).cabe)) porLinha--;
   let partes=[], topo, altura;
   for(let i=0;i<colunas.length;i+=porLinha){
     let s=linhaDePauta(t,colunas.slice(i,i+porLinha),rotulos.slice(i,i+porLinha),cabeca,compassos);
@@ -1759,13 +1855,36 @@ function linhaDePauta(t,colunas,rotulos,cabeca,compassos){
   if(!melodia){ fundo=Math.max(58,fundo); topo=Math.min(-15,topo); }
   if(compassos) topo=Math.min(-32,topo);   // a condução de vozes pode subir mais que os acordes soltos
 
-  if(compassos) for(let i=1;i<colunas.length;i++) linhas+="M"+(x+(L-6-x)*i/colunas.length).toFixed(1)+" 0V40";
+  // Nas progressões, cada compasso recebe a largura de que precisa e os acidentes vizinhos ficam lado a lado
+  let plano=compassos?colunas.map((notas,i)=>{
+    let ac=notas.map(n=>ACIDENTE(n.nome)===(naArmadura[n.grau%7]||0)?null:{s:SIMBOLO[ACIDENTE(n.nome)],y:y(n.grau)});
+    let faixas=[], ordem=ac.map((_,k)=>k).filter(k=>ac[k]).reverse();
+    ordem.forEach((k,j)=>{ if(j%2) ordem.splice(j,0,ordem.pop()); });   // de fora para dentro
+    ordem.forEach(k=>{
+      let [cima,baixo]=ALTURA[ac[k].s], f=faixas.findIndex(l=>l.every(o=>ac[k].y+baixo-3<o.y-ALTURA[o.s][0]||ac[k].y-cima+3>o.y+ALTURA[o.s][1]));
+      if(f<0) f=faixas.push([])-1;
+      faixas[f].push(ac[k]); ac[k].f=f;
+    });
+    let larguras=faixas.map(l=>Math.max(...l.map(o=>LARGURA[o.s]))+1.2), dentro=larguras.reduce((a,b)=>a+b,0);
+    let segunda=notas.some((n,k)=>k&&n.grau-notas[k-1].grau===1), miolo=dentro+2*meia+(segunda?2*meia:0);
+    return {ac,larguras,dentro,miolo,precisa:Math.max(miolo+7,rotulos[i].length*6.6+5)};
+  }):null;
+  let sobra=plano?(L-1-x-plano.reduce((a,b)=>a+b.precisa,0))/plano.length:0;
+  if(plano){
+    let em=x;
+    plano.forEach((q,i)=>{
+      if(i) linhas+="M"+em.toFixed(1)+" 0V40";
+      let w=q.precisa+sobra;
+      q.meio=em+w/2; q.coluna=q.meio-q.miolo/2+q.dentro+meia;
+      em+=w;
+    });
+  }
   colunas.forEach((notas,i)=>{
     // Notas vizinhas (segundas) num acorde: a de cima vai para a direita
     let lado=[];
     notas.forEach((n,k)=>lado.push(k>0&&n.grau-notas[k-1].grau===1&&!lado[k-1]));
     svg+="<g class='coluna'>";
-    let coluna=centro(i)-(lado.includes(true)?meia*.6:0);
+    let coluna=plano?plano[i].coluna:centro(i)-(lado.includes(true)?meia*.6:0);
     notas.forEach((n,k)=>{
       let yy=y(n.grau), ac=ACIDENTE(n.nome), cx=coluna+(lado[k]?2*meia-.4:0);
       for(let l=50;l<=yy;l+=10) linhas+="M"+(cx-meia-4).toFixed(1)+" "+l+"h"+(2*meia+8);
@@ -1774,12 +1893,16 @@ function linhaDePauta(t,colunas,rotulos,cabeca,compassos){
       // Numa escala, o acidente vale até o fim do compasso (ex.: Eb seguido de E pede bequadro)
       let vigente=n.grau in noCompasso ? noCompasso[n.grau] : naArmadura[n.grau%7]||0;
       if(melodia) noCompasso[n.grau]=ac;
-      if(ac!==vigente) svg+=use(SIMBOLO[ac],coluna-meia-LARGURA[SIMBOLO[ac]]-(melodia?1.8:1.2),yy);
+      if(plano){
+        let q=plano[i], a=q.ac[k];
+        if(a) svg+=use(a.s,coluna-meia-q.larguras.slice(0,a.f+1).reduce((s,w)=>s+w,0),yy);
+      }
+      else if(ac!==vigente) svg+=use(SIMBOLO[ac],coluna-meia-LARGURA[SIMBOLO[ac]]-(melodia?1.8:1.2),yy);
     });
-    svg+="<text x='"+centro(i).toFixed(1)+"' y='"+(fundo+13)+"'>"+rotulos[i]+"</text></g>";
+    svg+="<text x='"+(plano?plano[i].meio:centro(i)).toFixed(1)+"' y='"+(fundo+13)+"'>"+rotulos[i]+"</text></g>";
   });
 
-  return { topo, altura:fundo+18-topo, svg:"<path class='linhas' fill='none' d='"+linhas+"'/><g fill='currentColor'>"+svg+"</g>" };
+  return { cabe:sobra>=0, topo, altura:fundo+18-topo, svg:"<path class='linhas' fill='none' d='"+linhas+"'/><g fill='currentColor'>"+svg+"</g>" };
 }
 
 function nomeDoModo(i){
@@ -1819,8 +1942,9 @@ const midiDe=n=>12*(Math.floor(n.grau/7)+1)+semitons[n.nome[0]]+ACIDENTE(n.nome)
 
 // Um acorde por compasso, com condução de vozes. No som entra também o baixo na fundamental
 function desenharProgressao(t){
-  let p=PROGRESSOES[escolha.prog], raiz=t.replace("m",""), tabela=ACORDES_PROG[p.menor?"menor":"maior"];
+  let p=progAtual(), raiz=t.replace("m",""), tabela=ACORDES_PROG[p.menor?"menor":"maior"];
   let acordes=p.acordes.map(g=>{
+    if(Array.isArray(g)) return acordeLivre(raiz,g[0],TIPOS_LIVRES[g[1]],p.menor);
     let [letra,semi,tipo]=tabela[g], l=LETRA(raiz)+letra, s=semitomDe(raiz)+semi;
     if(tipo==="alvo") tipo=tipoAlvo();
     let notas=TIPOS_ACORDE[tipo].map((n,i)=>nota(letras[(l+(tipo==="m6"&&i===3?5:2*i))%7],(s+n)%12));
@@ -1828,7 +1952,7 @@ function desenharProgressao(t){
     return {grau:g.replace("7",""),cifra:notas[0]+tipo,notas};
   });
   el("campo").innerHTML=acordes.map((a,i)=>"<li class='grau acorde'><button type='button' data-acorde='"+i+"'><small>"+a.grau+"</small><span>"+a.cifra.replace("(","<wbr>(")+"</span></button></li>").join("");
-  el("tituloPauta").innerHTML=nomeDaProg(escolha.prog)+" <small>• "+T("progAjuda")+"</small>";
+  el("tituloPauta").innerHTML=seguro(nomeDaProg(escolha.prog))+" <small>• "+T("progAjuda")+"</small>";
 
   // Baixo no som real; se encostar nas vozes, a linha inteira usa uma região mais grave
   let queda=INSTRUMENTOS[escolha.instrumento][1], fundamentais=acordes.map(a=>(semitomDe(a.notas[0])-queda+12)%12);
@@ -1854,6 +1978,17 @@ function linhaDoBaixo(fundamentais,piso){
   return saida;
 }
 
+// De tríade para tétrade (ou o contrário) uma voz entra ou sai: a que deixa as outras andarem menos
+function emparelhar(a,b){
+  if(a.length===b.length) return [a,b];
+  let [curta,longa]=a.length<b.length?[a,b]:[b,a], melhor=null, menos=1e9;
+  longa.forEach((_,k)=>{
+    let l=longa.filter((_,j)=>j!==k), c=l.reduce((s,x,j)=>s+Math.abs(x-curta[j]),0);
+    if(c<menos){ menos=c; melhor=l; }
+  });
+  return a.length<b.length?[a,melhor]:[melhor,b];
+}
+
 // Escolhe a posição de cada acorde para a passagem inteira soar bem: vozes andam pouco, notas comuns ficam
 // paradas, tudo não anda junto com o baixo, e quintas e oitavas paralelas são proibidas
 function conduzir(acordes,baixos){
@@ -1863,11 +1998,11 @@ function conduzir(acordes,baixos){
     return [v,acima].map(x=>({v:x,m:x.map(midiDe),inv:k})).filter(x=>x.m[0]<minimo+15);
   }));
   let passagem=(a,b,i)=>{
-    let d=b.m.map((x,k)=>x-a.m[k]), db=baixos[i]-baixos[i-1];
+    let [de,para]=emparelhar(a.m,b.m), d=para.map((x,k)=>x-de[k]), db=baixos[i]-baixos[i-1];
     let custo=d.reduce((s,x)=>s+Math.abs(x),0);
     if(!custo) return 0;
     if(d.every(x=>x>0)||d.every(x=>x<0)) custo+=Math.sign(d[0])===Math.sign(db)?14:2;
-    let A=[baixos[i-1]+queda,...a.m], B=[baixos[i]+queda,...b.m];
+    let A=[baixos[i-1]+queda,...de], B=[baixos[i]+queda,...para];
     for(let x=0;x<A.length;x++) for(let y=x+1;y<A.length;y++){
       let q=(A[y]-A[x])%12, z=(B[y]-B[x])%12;
       if(q===z&&(q===7||q===0)&&A[x]!==B[x]) custo+=40;   // na prática, proibido
@@ -2071,7 +2206,26 @@ function copiar(texto,dentro,pronto){
 }
 
 let marcadasEnvio=new Set();
-const paraEnviar=()=>colecoes.filter(c=>marcadasEnvio.has(c.id));
+// #progressoes=M227100.Nome~m...  (M = maior, m = menor; cada acorde: semitons e tipo, em hexadecimal)
+const criarLinkProg=lista=>ENDERECO+"#progressoes="+lista.map(c=>(c.menor?"m":"M")+c.acordes.map(([s,t])=>s.toString(16)+t.toString(16)).join("")+"."+emLink(c.nome)).join("~");
+function lerLinkProg(texto){
+  let achado=/#progressoes=(\S+)/.exec(texto);
+  if(!achado) return [];
+  return achado[1].split("~").slice(0,200).map(x=>{
+    let m=/^([Mm])((?:[0-9a-b][0-9a-f]){2,16})\.([^.]*)/.exec(x), nome="";
+    if(!m) return null;
+    try{ nome=decodeURIComponent(m[3]).replace(/\s+/g," ").trim().slice(0,40); }catch(e){}
+    let acordes=m[2].match(/../g).map(k=>[parseInt(k[0],16),parseInt(k[1],16)]);
+    return nome&&progValida(acordes) ? {nome,menor:m[1]==="m",acordes} : null;
+  }).filter(Boolean);
+}
+const mesmaProg=(a,b)=>!!a.menor===!!b.menor&&a.acordes.join()===b.acordes.join()&&a.nome.toLowerCase()===b.nome.toLowerCase();
+
+// A mesma janela envia coleções ou progressões
+let enviaProgs=false;
+const acervo=()=>enviaProgs?progs:colecoes;
+const linkDoEnvio=()=>(enviaProgs?criarLinkProg:criarLink)(paraEnviar());
+const paraEnviar=()=>acervo().filter(c=>marcadasEnvio.has(c.id));
 function desenharEnvio(){
   let linha=(texto,valor,marcada)=>{
     let l=document.createElement("label"), c=document.createElement("input"), t=document.createElement("span");
@@ -2079,9 +2233,9 @@ function desenharEnvio(){
     l.append(c,t);
     return l;
   };
-  let linhas=colecoes.map(c=>linha(c.nome,c.id,marcadasEnvio.has(c.id)));
-  if(colecoes.length>1){
-    let todas=linha(T("compTodas",{n:colecoes.length}),"",false);
+  let linhas=acervo().map(c=>linha(c.nome,c.id,marcadasEnvio.has(c.id)));
+  if(acervo().length>1){
+    let todas=linha(T("compTodas",{n:acervo().length}),"",false);
     todas.className="todas";
     linhas.unshift(todas);
   }
@@ -2090,73 +2244,101 @@ function desenharEnvio(){
 }
 function atualizarEnvio(){
   let n=paraEnviar().length, todas=el("envioLista").querySelector(".todas input");
-  if(todas){ todas.checked=n===colecoes.length; todas.indeterminate=n>0&&n<colecoes.length; }
+  if(todas){ todas.checked=n===acervo().length; todas.indeterminate=n>0&&n<acervo().length; }
   el("envioEnviar").hidden=!navigator.share;
   el("envioEnviar").disabled=el("envioCopiar").disabled=n===0;
   el("envioCopiar").className=navigator.share?"":"principal";
   el("envioCopiar").textContent=T("copiar");
 }
-el("compartilhar").addEventListener("click",()=>{ marcadasEnvio=new Set([colecaoAtual().id]); desenharEnvio(); el("envio").showModal(); });
+function abrirEnvio(comProgs,id){
+  enviaProgs=comProgs;
+  marcadasEnvio=new Set([id]);
+  el("envioAjuda").textContent=T(comProgs?"progCompAjuda":"compAjuda");
+  desenharEnvio();
+  el("envio").showModal();
+}
+el("compartilhar").addEventListener("click",()=>abrirEnvio(false,colecaoAtual().id));
+el("compartilharProg").addEventListener("click",()=>abrirEnvio(true,(minhaProg(escolha.prog)||progs[0]).id));
 el("envioLista").addEventListener("change",e=>{
   let c=e.target;
   if(!c.value){
-    marcadasEnvio=new Set(c.checked?colecoes.map(x=>x.id):[]);
+    marcadasEnvio=new Set(c.checked?acervo().map(x=>x.id):[]);
     el("envioLista").querySelectorAll("input").forEach(x=>{ x.checked=c.checked; });
   }
   else if(c.checked) marcadasEnvio.add(c.value); else marcadasEnvio.delete(c.value);
   atualizarEnvio();
 });
 el("envioEnviar").addEventListener("click",()=>{
-  navigator.share({title:paraEnviar().map(c=>c.nome).join(", ").slice(0,80),url:criarLink(paraEnviar())}).catch(()=>{});
+  navigator.share({title:paraEnviar().map(c=>c.nome).join(", ").slice(0,80),url:linkDoEnvio()}).catch(()=>{});
 });
 el("envioCopiar").addEventListener("click",()=>
-  copiar(criarLink(paraEnviar()),el("envio"),()=>{ el("envioCopiar").textContent=T("copiado"); }));
+  copiar(linkDoEnvio(),el("envio"),()=>{ el("envioCopiar").textContent=T("copiado"); }));
 
 // Importar: pelo link aberto (lista já vem pronta) ou colando o texto
-let recebidas=null;
-function abrirEntrada(lista){
-  recebidas=lista;
-  el("entradaTitulo").textContent=T(lista?"impRecebidas":"impTitulo");
+let recebidas=null, recebeProgs=false;
+const cifrasEmC=c=>c.acordes.map(([n,k])=>acordeLivre("C",n,TIPOS_LIVRES[k],c.menor).cifra).join(" ");
+function abrirEntrada(lista,comProgs=false){
+  recebidas=lista; recebeProgs=comProgs;
+  el("entradaTitulo").textContent=T(comProgs ? (lista?"progImpRecebidas":"progImpTitulo") : (lista?"impRecebidas":"impTitulo"));
   el("entradaTexto").hidden=el("entradaRotulo").hidden=!!lista;
   el("entradaTexto").value="";
   el("entradaErro").textContent="";
   el("entradaLista").replaceChildren(...(lista||[]).map(c=>{
     let li=document.createElement("li"), nota=document.createElement("small");
-    nota.textContent=T(c.serie?"edSerie":"edEscala")+": "+(c.serie?c.ints:grausDaColecao(c.ints)).join(" ")+(colecoes.some(x=>mesma(x,c))?" • "+T("impJaTem"):"");
+    nota.textContent=(comProgs ? cifrasEmC(c) : T(c.serie?"edSerie":"edEscala")+": "+(c.serie?c.ints:grausDaColecao(c.ints)).join(" "))+
+      ((comProgs?progs.some(x=>mesmaProg(x,c)):colecoes.some(x=>mesma(x,c)))?" • "+T("impJaTem"):"");
     li.append(c.nome,nota);
     return li;
   }));
   if(!el("entrada").open) el("entrada").showModal();
 }
-el("importar").addEventListener("click",()=>abrirEntrada(null));
-el("entradaCancelar").addEventListener("click",()=>el("entrada").close());
-el("entradaForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  let lista=recebidas||lerLink(el("entradaTexto").value);
-  if(!lista.length){ el("entradaErro").textContent=T("impErro"); return; }
+// Acrescenta o que ainda não existe, com outro nome se preciso, e devolve o primeiro da lista
+function juntar(lista,onde,igual,novo){
   let primeira=null;
   lista.forEach(c=>{
-    let ja=colecoes.find(x=>mesma(x,c));
+    let ja=onde.find(x=>igual(x,c));
     if(!ja){
       let nome=c.nome, n=2;
-      while(colecoes.some(x=>x.nome.toLowerCase()===nome.toLowerCase())) nome=c.nome.slice(0,35)+" ("+(n++)+")";
-      colecoes.push(ja={id:novoId(),nome,ints:c.ints,serie:c.serie});
+      while(onde.some(x=>x.nome.toLowerCase()===nome.toLowerCase())) nome=c.nome.slice(0,35)+" ("+(n++)+")";
+      onde.push(ja=novo(c,nome));
     }
     primeira=primeira||ja;
   });
+  return primeira;
+}
+el("importar").addEventListener("click",()=>abrirEntrada(null));
+el("importarProg").addEventListener("click",()=>abrirEntrada(null,true));
+el("entradaCancelar").addEventListener("click",()=>el("entrada").close());
+el("entradaForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  // Colado na janela errada, o link funciona do mesmo jeito
+  let texto=el("entradaTexto").value, lista=recebidas, comProgs=recebeProgs;
+  if(!lista){
+    lista=(comProgs?lerLinkProg:lerLink)(texto);
+    if(!lista.length){ let outra=(comProgs?lerLink:lerLinkProg)(texto); if(outra.length){ lista=outra; comProgs=!comProgs; } }
+  }
+  if(!lista.length){ el("entradaErro").textContent=T(comProgs?"progImpErro":"impErro"); return; }
   el("entrada").close();
   tela="opcoes";
-  escolher("forma","escalas");
-  escolher("familia","minhas");
-  fecharEditor(primeira.id);
+  if(comProgs){
+    let p=juntar(lista,progs,mesmaProg,(c,nome)=>({id:novoIdProg(),nome,menor:c.menor,acordes:c.acordes}));
+    escolher("forma","progressoes");
+    fecharEditorProg(p.id);
+  } else {
+    let c=juntar(lista,colecoes,mesma,(c,nome)=>({id:novoId(),nome,ints:c.ints,serie:c.serie}));
+    escolher("forma","escalas");
+    escolher("familia","minhas");
+    fecharEditor(c.id);
+  }
   scrollTo(0,0);
 });
 function verLinkAberto(){
-  if(!location.hash.startsWith("#colecoes=")) return;
-  let lista=lerLink(location.hash);
+  let comProgs=location.hash.startsWith("#progressoes=");
+  if(!comProgs&&!location.hash.startsWith("#colecoes=")) return;
+  let lista=(comProgs?lerLinkProg:lerLink)(location.hash);
   try{ history.replaceState(history.state,"",location.pathname+location.search); }catch(e){}
-  abrirEntrada(lista.length?lista:null);
-  if(!lista.length) el("entradaErro").textContent=T("impErro");
+  abrirEntrada(lista.length?lista:null,comProgs);
+  if(!lista.length) el("entradaErro").textContent=T(comProgs?"progImpErro":"impErro");
 }
 addEventListener("hashchange",verLinkAberto);
 
@@ -2289,6 +2471,92 @@ el("edApagar").addEventListener("click",()=>{
   fecharEditor(colecoes[0]?colecoes[0].id:"");
 });
 
+// Editor de progressões, sempre em C ou Cm. Tocar numa nota acrescenta o acorde mais comum daquele grau
+const novoIdProg=()=>"p"+novoId().slice(1);
+const TIPO_COMUM={maior:["7M","7","m7","7M","m7","7M","ø","7","7M","m7","7","ø"],menor:["m6","7M","ø","7M","ø","m7","ø","7(b13)","7M","ø","7","°"]};
+let editandoProg=null, apagarProgArmado=false, edAcordes=[], edMenor=false, edSel=-1;
+function abrirEditorProg(c){
+  editandoProg=c; apagarProgArmado=false;
+  let n=1;
+  while(progs.some(x=>x.nome===T("edProgPadrao",{n}))) n++;
+  el("epTitulo").textContent=T(c?"edEditarProg":"edNovaProg");
+  el("epNome").value=c?c.nome:"";
+  el("epNome").placeholder=T("edProgPadrao",{n});
+  el("epApagar").hidden=!c;
+  el("epApagar").textContent=T("edApagarProg");
+  edAcordes=c?c.acordes.map(x=>x.slice()):[];
+  edMenor=c?!!c.menor:tipoAtual()==="menor";
+  edSel=edAcordes.length-1;
+  desenharEditorProg();
+  el("editorProg").showModal();
+}
+function desenharEditorProg(){
+  let livre=(n,k)=>acordeLivre("C",n,TIPOS_LIVRES[k],edMenor), sel=edAcordes[edSel];
+  el("epErro").textContent="";
+  el("epTom").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(!!b.dataset.menor===edMenor)));
+  el("epAcordes").innerHTML=edAcordes.map(([n,k],i)=>{ let a=livre(n,k); return "<button type='button' data-i='"+i+"' aria-pressed='"+(i===edSel)+"'><small>"+a.grau+"</small>"+a.cifra+"</button>"; }).join("");
+  el("epMover").querySelectorAll("button").forEach(b=>{
+    let m=Number(b.dataset.mover);
+    b.disabled=m!==0&&!edAcordes[edSel+m];
+    if(m) b.setAttribute("aria-label",T(m<0?"progAntes":"progDepois"));
+  });
+  el("epAjuda").textContent=T("progAjudaNotas",{n:edMenor?"Cm":"C"});
+  el("epNotas").innerHTML=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"].map((x,i)=>"<button type='button' data-n='"+i+"'"+(edAcordes.length>=MAX_ACORDES?" disabled":"")+">"+x+"</button>").join("");
+  el("epRotTipo").hidden=el("epTipos").hidden=!sel;
+  if(sel) el("epTipos").innerHTML=TIPOS_LIVRES.map((_,k)=>"<button type='button' data-k='"+k+"' aria-pressed='"+(k===sel[1])+"'>"+livre(sel[0],k).cifra+"</button>").join("");
+}
+el("epTom").addEventListener("click",e=>{ let b=e.target.closest("button"); if(b){ edMenor=!!b.dataset.menor; desenharEditorProg(); } });
+el("epAcordes").addEventListener("click",e=>{ let b=e.target.closest("button"); if(b){ edSel=Number(b.dataset.i); desenharEditorProg(); el("epAcordes").children[edSel].focus({preventScroll:true}); } });
+el("epNotas").addEventListener("click",e=>{
+  let b=e.target.closest("button");
+  if(!b||b.disabled) return;
+  let n=Number(b.dataset.n), tipo=edMenor&&n===0?tipoAlvo():TIPO_COMUM[edMenor?"menor":"maior"][n];
+  edAcordes.splice(++edSel,0,[n,TIPOS_LIVRES.indexOf(tipo)]);
+  desenharEditorProg();
+  el("epNotas").children[n].focus({preventScroll:true});
+});
+el("epTipos").addEventListener("click",e=>{ let b=e.target.closest("button"); if(b){ let k=Number(b.dataset.k); edAcordes[edSel][1]=k; desenharEditorProg(); el("epTipos").children[k].focus({preventScroll:true}); } });
+el("epMover").addEventListener("click",e=>{
+  let b=e.target.closest("button");
+  if(!b||b.disabled) return;
+  let m=Number(b.dataset.mover);
+  if(m){ [edAcordes[edSel],edAcordes[edSel+m]]=[edAcordes[edSel+m],edAcordes[edSel]]; edSel+=m; }
+  else { edAcordes.splice(edSel,1); edSel=edAcordes.length?Math.max(0,edSel-1):-1; }
+  desenharEditorProg();
+});
+function fecharEditorProg(id){
+  try{ localStorage.setItem(CHAVE_PROGS,JSON.stringify(progs)); }catch(e){}
+  escolha.prog=id;
+  aplicar();
+  // Passou de maior para menor (ou o contrário): o ciclo em andamento não serve mais
+  if(!ordemAtual.every(t=>listaAtual.includes(t))) ordemAtual=[];
+  if(!embaralhadas.every(t=>listaAtual.includes(t))) iniciar();
+  desenhar(); guardar();
+  el("editorProg").close();
+}
+el("novaProg").addEventListener("click",()=>abrirEditorProg(null));
+el("editarProg").addEventListener("click",()=>abrirEditorProg(minhaProg(escolha.prog)));
+el("epCancelar").addEventListener("click",()=>el("editorProg").close());
+el("epForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  let nome=el("epNome").value.trim()||el("epNome").placeholder, c=editandoProg;
+  if(edAcordes.length<2){ el("epErro").textContent=T("progPoucos"); return; }
+  if(progs.some(x=>x!==c&&x.nome.toLowerCase()===nome.toLowerCase())){ el("epErro").textContent=T("edProgRepetida"); return; }
+  if(c&&!!c.menor!==edMenor) esquecerPendente(c.id);
+  if(c) Object.assign(c,{nome,menor:edMenor,acordes:edAcordes});
+  else progs.push(c={id:novoIdProg(),nome,menor:edMenor,acordes:edAcordes});
+  fecharEditorProg(c.id);
+});
+el("epApagar").addEventListener("click",()=>{
+  if(!apagarProgArmado){ apagarProgArmado=true; el("epApagar").textContent=T("edConfirma"); return; }
+  progs=progs.filter(c=>c!==editandoProg);
+  esquecerPendente(editandoProg.id);
+  fecharEditorProg(progs[0]?progs[0].id:"251");
+});
+function esquecerPendente(id){
+  if(pendente&&pendente.escolha.forma==="progressoes"&&pendente.escolha.prog===id) pendente=null;
+}
+
 el("escutar").addEventListener("click",()=>tocando?parar():tocar());
 el("somAuto").addEventListener("click",()=>{
   somLigado=!somLigado;
@@ -2337,7 +2605,7 @@ function trocarIdioma(novo){
   });
   if(s&&s.escolha&&Number.isInteger(s.escolha.tom)&&s.escolha.tom>=0&&s.escolha.tom<12) escolha.tom=s.escolha.tom;
   if(s&&s.escolha&&PENTAS.hasOwnProperty(s.escolha.penta)&&Number.isInteger(s.escolha.penta)) escolha.penta=s.escolha.penta;
-  if(s&&s.escolha&&PROGRESSOES.hasOwnProperty(s.escolha.prog)) escolha.prog=s.escolha.prog;
+  if(s&&s.escolha&&progDe(s.escolha.prog)) escolha.prog=s.escolha.prog;
   if(s&&s.escolha&&MESSIAEN.hasOwnProperty(s.escolha.mess)) escolha.mess=Number(s.escolha.mess);
   if(s&&s.escolha&&colecoes.some(c=>c.id===s.escolha.colecao)) escolha.colecao=s.escolha.colecao;
   if(s&&s.escolha&&INSTRUMENTOS.hasOwnProperty(s.escolha.instrumento)) escolha.instrumento=s.escolha.instrumento;
@@ -2352,7 +2620,8 @@ function trocarIdioma(novo){
     delete inteira.instrumento;   // vale o instrumento atual
     Object.assign(escolha,inteira);
     aplicar();
-    let serve=guardado.ordem.length<13&&valida(guardado.ordem)&&(familiaAtual()!=="minhas"||colecoes.some(c=>c.id===escolha.colecao));
+    let serve=guardado.ordem.length<13&&valida(guardado.ordem)&&(familiaAtual()!=="minhas"||colecoes.some(c=>c.id===escolha.colecao))&&
+      (familiaAtual()!=="prog"||escolha.prog===(inteira.prog||agora.prog));
     Object.assign(escolha,agora);
     aplicar();
     if(serve) pendente={escolha:inteira,ordem:guardado.ordem,posicao:guardado.posicao};
