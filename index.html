@@ -89,12 +89,14 @@ header p { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 .seg button[aria-pressed="true"] { background: rgba(59, 130, 246, 0.25); border-color: var(--primary); color: var(--azul); }
 
 .seg .larga { grid-column: 1 / -1; }
-.links { display: flex; justify-content: space-between; }
+.links { display: grid; grid-template-columns: 1fr 1fr; }
+.links button { text-align: left; }
+.links button:nth-child(even) { text-align: right; }
 .links button { background: none; border: none; color: #93c5fd; font-size: 0.88rem; min-height: 44px; padding: 0 2px; }
 #semColecao { font-size: 0.9rem; line-height: 1.45; }
 #editor input { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-light); border-radius: 10px; margin-bottom: 16px; }
 #editor input:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
-#editor p { font-size: 0.88rem; line-height: 1.4; }
+#editor p:not(.rotulo), #editor #edAjuda { font-size: 0.88rem; line-height: 1.4; }
 #edNotas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 #edNotas button { margin: 0; width: auto; min-height: 50px; padding: 4px 0; }
 #edNotas small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
@@ -103,6 +105,21 @@ header p { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 #editor #edSalvar { background: var(--primary); color: #fff; margin-top: 6px; }
 #editor #edCancelar { margin-top: 8px; }
 #editor #edApagar { background: none; color: #fca5a5; margin-top: 4px; }
+
+dialog .seg button { margin: 0; width: auto; padding: 8px 4px; font-size: 0.86rem; background: var(--bg); border: 1px solid var(--card-light); }
+dialog .seg button[aria-pressed="true"] { background: rgba(59, 130, 246, 0.25); border-color: var(--primary); }
+#edTipo { margin-bottom: 14px; }
+#edQuantas { color: var(--muted); margin-top: 8px; }
+#edNotas .ordem { color: var(--laranja); font-weight: 700; }
+dialog .principal { background: var(--primary); color: #fff; }
+dialog .principal + button, #envioCopiar + form button { margin-top: 8px; }
+#envioNome { font-weight: 600; margin: 14px 0 6px; overflow-wrap: anywhere; }
+#envio .rotulo { line-height: 1.45; }
+#entrada textarea { width: 100%; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-light); border-radius: 10px; resize: vertical; }
+#entradaLista { list-style: none; max-height: 45vh; overflow-y: auto; }
+#entradaLista li { padding: 10px 0; border-bottom: 1px solid var(--linha); overflow-wrap: anywhere; }
+#entradaLista small { display: block; color: var(--muted); margin-top: 2px; }
+#entradaErro { color: #fca5a5; font-size: 0.88rem; margin-top: 8px; }
 
 #tons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
 
@@ -331,7 +348,7 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
         <label class="rotulo" for="colecao" data-t="suaColecao"></label>
         <p id="semColecao" data-t="semColecao"></p>
         <select id="colecao"></select>
-        <div class="links"><button type="button" id="novaColecao" data-t="novaColecao"></button><button type="button" id="editarColecao" data-t="editarColecao"></button></div>
+        <div class="links"><button type="button" id="novaColecao" data-t="novaColecao"></button><button type="button" id="editarColecao" data-t="editarColecao"></button><button type="button" id="importar" data-t="importar"></button><button type="button" id="compartilhar" data-t="compartilhar"></button></div>
       </div>
       <div class="grupo" id="grupo-tipo">
         <span class="rotulo" id="rot-tipo" data-t="tipo">Tonalidades</span>
@@ -371,12 +388,37 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
     <h2 id="edTitulo"></h2>
     <label class="rotulo" for="edNome" data-t="edNome"></label>
     <input type="text" id="edNome" maxlength="40" autocomplete="off">
-    <p class="rotulo" id="edAjuda" data-t="edAjuda"></p>
+    <span class="rotulo" id="rotOrdem" data-t="edOrdem"></span>
+    <div class="seg seg-2" id="edTipo" role="group" aria-labelledby="rotOrdem"><button type="button" data-tipo="escala" data-t="edEscala"></button><button type="button" data-tipo="serie" data-t="edSerie"></button></div>
+    <p class="rotulo" id="edAjuda"></p>
     <div class="seg" id="edNotas" role="group" aria-labelledby="edAjuda"></div>
+    <p id="edQuantas"></p>
     <p id="edErro" role="alert"></p>
     <button type="submit" id="edSalvar" data-t="edSalvar"></button>
     <button type="button" id="edCancelar" data-t="edCancelar"></button>
     <button type="button" id="edApagar"></button>
+  </form>
+</dialog>
+
+<dialog id="envio" aria-labelledby="envioTitulo">
+  <h2 id="envioTitulo" data-t="compartilhar"></h2>
+  <div class="seg seg-2" id="envioQuais" role="group" aria-labelledby="envioTitulo"><button type="button" data-quais="esta" data-t="compEsta"></button><button type="button" data-quais="todas"></button></div>
+  <p id="envioNome"></p>
+  <p class="rotulo" data-t="compAjuda"></p>
+  <button type="button" id="envioEnviar" class="principal" data-t="enviar"></button>
+  <button type="button" id="envioCopiar"></button>
+  <form method="dialog"><button data-t="fechar"></button></form>
+</dialog>
+
+<dialog id="entrada" aria-labelledby="entradaTitulo">
+  <form id="entradaForm" novalidate>
+    <h2 id="entradaTitulo"></h2>
+    <label class="rotulo" for="entradaTexto" id="entradaRotulo" data-t="impAjuda"></label>
+    <textarea id="entradaTexto" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <ul id="entradaLista"></ul>
+    <p id="entradaErro" role="alert"></p>
+    <button type="submit" class="principal" data-t="impAdicionar"></button>
+    <button type="button" id="entradaCancelar" data-t="edCancelar"></button>
   </form>
 </dialog>
 
@@ -393,6 +435,7 @@ const el = id => document.getElementById(id);
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
+  edOrdem:"Ordem das notas", edEscala:"Escala", edSerie:"Série", edAjudaSerie:"Toque nas notas na ordem da série. Pode começar por qualquer uma: o app transpõe para os 12 tons.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversão|retrógrado da inversão", compartilhar:"Compartilhar", importar:"Importar", compAjuda:"Quem abrir o link pode adicionar a coleção ao próprio app. Guarde o link também como cópia de segurança.", compEsta:"Só esta", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar coleções", impAjuda:"Cole aqui o link que você recebeu ou guardou.", impAdicionar:"Adicionar", impErro:"Não achei nenhuma coleção nesse texto. Confira se o link está inteiro.", impRecebidas:"Coleções recebidas", impJaTem:"você já tem",
   minhas:"Minhas coleções", suaColecao:"Sua coleção de notas", novaColecao:"+ Nova coleção", editarColecao:"Editar", semColecao:"Você ainda não criou nenhuma. Monte uma e ela aparece aqui.", edNova:"Nova coleção", edEditar:"Editar coleção", edNome:"Nome", edAjuda:"Marque as notas a partir de C. O app transpõe para os 12 tons.", edSalvar:"Salvar", edApagar:"Apagar coleção", edConfirma:"Toque de novo para apagar", edCancelar:"Cancelar", edPoucas:"Marque pelo menos mais uma nota.", edRepetido:"Já existe uma coleção com esse nome.", edPadrao:"Coleção {n}",
   voltarOpcoes:"Voltar às opções", continuar:"Continuar",
   titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Um tom de cada vez, até completar os 12',
@@ -424,6 +467,7 @@ pt: {
   ]
 },
 en: {
+  edOrdem:"Note order", edEscala:"Scale", edSerie:"Row", edAjudaSerie:"Tap the notes in the order of the row. You can start on any note: the app transposes it to all 12 keys.", edQuantas:"Selected notes: {n}", formas:"prime|retrograde|inversion|retrograde inversion", compartilhar:"Share", importar:"Import", compAjuda:"Anyone who opens the link can add the collection to their own app. You can also keep the link as a backup.", compEsta:"Only this one", compTodas:"All ({n})", enviar:"Send", impTitulo:"Import collections", impAjuda:"Paste the link you received or saved.", impAdicionar:"Add", impErro:"No collection found in this text. Check that the link is complete.", impRecebidas:"Collections received", impJaTem:"you already have it",
   minhas:"My collections", suaColecao:"Your note collection", novaColecao:"+ New collection", editarColecao:"Edit", semColecao:"You have not created any yet. Build one and it will show up here.", edNova:"New collection", edEditar:"Edit collection", edNome:"Name", edAjuda:"Select the notes starting on C. The app transposes them to all 12 keys.", edSalvar:"Save", edApagar:"Delete collection", edConfirma:"Tap again to delete", edCancelar:"Cancel", edPoucas:"Select at least one more note.", edRepetido:"A collection with this name already exists.", edPadrao:"Collection {n}",
   voltarOpcoes:"Back to options", continuar:"Continue",
   titulo:'Key Random<b>i</b>zer', sub:'One key at a time, through all 12',
@@ -455,6 +499,7 @@ en: {
   ]
 },
 es: {
+  edOrdem:"Orden de las notas", edEscala:"Escala", edSerie:"Serie", edAjudaSerie:"Toca las notas en el orden de la serie. Puedes empezar por cualquiera: la app la transporta a los 12 tonos.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversión|retrógrado de la inversión", compartilhar:"Compartir", importar:"Importar", compAjuda:"Quien abra el enlace puede añadir la colección a su propia app. Guarda el enlace también como copia de seguridad.", compEsta:"Solo esta", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar colecciones", impAjuda:"Pega aquí el enlace que recibiste o guardaste.", impAdicionar:"Añadir", impErro:"No encontré ninguna colección en ese texto. Revisa que el enlace esté completo.", impRecebidas:"Colecciones recibidas", impJaTem:"ya la tienes",
   minhas:"Mis colecciones", suaColecao:"Tu colección de notas", novaColecao:"+ Nueva colección", editarColecao:"Editar", semColecao:"Todavía no has creado ninguna. Arma una y aparecerá aquí.", edNova:"Nueva colección", edEditar:"Editar colección", edNome:"Nombre", edAjuda:"Marca las notas a partir de C. La app las transporta a los 12 tonos.", edSalvar:"Guardar", edApagar:"Borrar colección", edConfirma:"Toca otra vez para borrar", edCancelar:"Cancelar", edPoucas:"Marca al menos una nota más.", edRepetido:"Ya existe una colección con ese nombre.", edPadrao:"Colección {n}",
   voltarOpcoes:"Volver a las opciones", continuar:"Continuar",
   titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Un tono a la vez, hasta completar los 12',
@@ -486,6 +531,7 @@ es: {
   ]
 },
 de: {
+  edOrdem:"Reihenfolge der Töne", edEscala:"Skala", edSerie:"Reihe", edAjudaSerie:"Tippe die Töne in der Reihenfolge der Reihe an. Du kannst mit jedem Ton beginnen: Die App transponiert in alle 12 Tonarten.", edQuantas:"Gewählte Töne: {n}", formas:"Grundreihe|Krebs|Umkehrung|Krebsumkehrung", compartilhar:"Teilen", importar:"Importieren", compAjuda:"Wer den Link öffnet, kann die Sammlung in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", compEsta:"Nur diese", compTodas:"Alle ({n})", enviar:"Senden", impTitulo:"Sammlungen importieren", impAjuda:"Füge hier den Link ein, den du erhalten oder gespeichert hast.", impAdicionar:"Hinzufügen", impErro:"In diesem Text ist keine Sammlung. Prüfe, ob der Link vollständig ist.", impRecebidas:"Empfangene Sammlungen", impJaTem:"schon vorhanden",
   minhas:"Meine Sammlungen", suaColecao:"Deine Tonsammlung", novaColecao:"+ Neue Sammlung", editarColecao:"Bearbeiten", semColecao:"Du hast noch keine angelegt. Stelle eine zusammen, dann erscheint sie hier.", edNova:"Neue Sammlung", edEditar:"Sammlung bearbeiten", edNome:"Name", edAjuda:"Wähle die Töne ab C. Die App transponiert sie in alle 12 Tonarten.", edSalvar:"Speichern", edApagar:"Sammlung löschen", edConfirma:"Zum Löschen erneut tippen", edCancelar:"Abbrechen", edPoucas:"Wähle mindestens einen weiteren Ton.", edRepetido:"Eine Sammlung mit diesem Namen gibt es schon.", edPadrao:"Sammlung {n}",
   voltarOpcoes:"Zurück zu den Optionen", continuar:"Weiter",
   titulo:'Tonarten-Tra<b>i</b>ner', sub:'Eine Tonart nach der anderen, durch alle 12',
@@ -517,6 +563,7 @@ de: {
   ]
 },
 fr: {
+  edOrdem:"Ordre des notes", edEscala:"Gamme", edSerie:"Série", edAjudaSerie:"Touchez les notes dans l'ordre de la série. Vous pouvez commencer par n'importe laquelle : l'app la transpose dans les 12 tonalités.", edQuantas:"Notes cochées : {n}", formas:"original|rétrograde|renversement|rétrograde du renversement", compartilhar:"Partager", importar:"Importer", compAjuda:"Toute personne qui ouvre le lien peut ajouter la collection à son app. Gardez aussi le lien comme sauvegarde.", compEsta:"Seulement celle-ci", compTodas:"Toutes ({n})", enviar:"Envoyer", impTitulo:"Importer des collections", impAjuda:"Collez ici le lien reçu ou conservé.", impAdicionar:"Ajouter", impErro:"Aucune collection trouvée dans ce texte. Vérifiez que le lien est complet.", impRecebidas:"Collections reçues", impJaTem:"vous l'avez déjà",
   minhas:"Mes collections", suaColecao:"Votre collection de notes", novaColecao:"+ Nouvelle collection", editarColecao:"Modifier", semColecao:"Vous n'en avez pas encore créé. Composez-en une et elle apparaîtra ici.", edNova:"Nouvelle collection", edEditar:"Modifier la collection", edNome:"Nom", edAjuda:"Cochez les notes à partir de C. L'app les transpose dans les 12 tonalités.", edSalvar:"Enregistrer", edApagar:"Supprimer la collection", edConfirma:"Touchez encore pour supprimer", edCancelar:"Annuler", edPoucas:"Cochez au moins une note de plus.", edRepetido:"Une collection porte déjà ce nom.", edPadrao:"Collection {n}",
   voltarOpcoes:"Retour aux options", continuar:"Continuer",
   titulo:'T<b>i</b>rage de Tonalités', sub:"Une tonalité à la fois, jusqu'aux 12",
@@ -548,6 +595,7 @@ fr: {
   ]
 },
 it: {
+  edOrdem:"Ordine delle note", edEscala:"Scala", edSerie:"Serie", edAjudaSerie:"Tocca le note nell'ordine della serie. Puoi iniziare da qualsiasi nota: l'app la traspone nelle 12 tonalità.", edQuantas:"Note selezionate: {n}", formas:"originale|retrogrado|inversione|retrogrado dell'inversione", compartilhar:"Condividi", importar:"Importa", compAjuda:"Chi apre il link può aggiungere la raccolta alla propria app. Conserva il link anche come copia di sicurezza.", compEsta:"Solo questa", compTodas:"Tutte ({n})", enviar:"Invia", impTitulo:"Importa raccolte", impAjuda:"Incolla qui il link ricevuto o salvato.", impAdicionar:"Aggiungi", impErro:"Nessuna raccolta trovata in questo testo. Controlla che il link sia completo.", impRecebidas:"Raccolte ricevute", impJaTem:"ce l'hai già",
   minhas:"Le mie raccolte", suaColecao:"La tua raccolta di note", novaColecao:"+ Nuova raccolta", editarColecao:"Modifica", semColecao:"Non ne hai ancora creata nessuna. Componine una e apparirà qui.", edNova:"Nuova raccolta", edEditar:"Modifica raccolta", edNome:"Nome", edAjuda:"Seleziona le note a partire da C. L'app le traspone nelle 12 tonalità.", edSalvar:"Salva", edApagar:"Elimina raccolta", edConfirma:"Tocca di nuovo per eliminare", edCancelar:"Annulla", edPoucas:"Seleziona almeno un'altra nota.", edRepetido:"Esiste già una raccolta con questo nome.", edPadrao:"Raccolta {n}",
   voltarOpcoes:"Torna alle opzioni", continuar:"Continua",
   titulo:'Sortegg<b>i</b>o di Tonalità', sub:'Una tonalità alla volta, fino a completare le 12',
@@ -621,10 +669,15 @@ const soEscala=f=>["pentas","messiaen","minhas"].includes(f);
 const CHAVE_COLECOES="sorteador_colecoes_v1";
 const NOMES_GRAUS=["1","♭2","2","♭3","3","4","♯4","5","♭6","6","♭7","7"];
 let colecoes=[];
+// Escala: notas em ordem crescente. Série: qualquer ordem, sem repetir. As duas começam em 0
+function notasValidas(ints,serie){
+  return Array.isArray(ints)&&ints.length>1&&ints.length<13&&ints[0]===0&&new Set(ints).size===ints.length&&
+    ints.every((n,i)=>Number.isInteger(n)&&n>=0&&n<12&&(serie||i===0||n>ints[i-1]));
+}
 try{
   let lidas=JSON.parse(localStorage.getItem(CHAVE_COLECOES));
   if(Array.isArray(lidas)) colecoes=lidas.filter(c=>c&&typeof c.id==="string"&&typeof c.nome==="string"&&
-    Array.isArray(c.ints)&&c.ints.length>1&&c.ints[0]===0&&c.ints.every((n,i,a)=>Number.isInteger(n)&&n<12&&(i===0||n>a[i-1])));
+    notasValidas(c.ints,c.serie));
 }catch(e){}
 
 // Nome de cada grau conforme o resto da coleção: ♯4 ou ♭5, ♭6 ou ♯5, ♭3 ou ♯2
@@ -708,7 +761,7 @@ function aplicar(){
   if(f==="messiaen") nomes.splice(1,1,T("messNome",{n:escolha.mess}));
   let minha=colecaoAtual();
   el("colecao").replaceChildren(...colecoes.map(c=>new Option(c.nome,c.id)));
-  el("colecao").hidden=el("editarColecao").hidden=!minha;
+  el("colecao").hidden=el("editarColecao").hidden=el("compartilhar").hidden=!minha;
   el("semColecao").hidden=!!minha;
   if(minha) el("colecao").value=minha.id;
   if(f==="minhas"&&minha) nomes.splice(1,0,minha.nome);
@@ -1013,9 +1066,25 @@ function minimoDosAcordes(){
   return clave==="fa"?41:clave==="do"?48:58;
 }
 
+// Série: a grade troca entre original, retrógrado, inversão e retrógrado da inversão
+function desenharSerie(t,c){
+  let raiz=semM(t), r0=semitomDe(raiz), g=escolha.grau<4?escolha.grau:0;
+  let inversao=c.ints.map(n=>(12-n)%12);
+  let formas=[c.ints,c.ints.slice().reverse(),inversao,inversao.slice().reverse()]
+    .map(f=>f.map(n=>ciclo.find(x=>semitomDe(x)===(r0+n)%12)));
+  el("campo").innerHTML=formas.map((f,i)=>"<li class='grau'><button type='button' data-grau='"+i+"' aria-pressed='"+(i===g)+"' aria-label='"+seguro(T("formas").split("|")[i])+"'><small>"+["O","R","I","RI"][i]+"</small><span>"+f[0]+"</span></button></li>").join("");
+  el("tituloPauta").innerHTML=seguro(c.nome)+" <small>• "+seguro(T("formas").split("|")[g])+"</small>";
+  // Todas as notas na oitava que começa na primeira nota da série original
+  let base=INSTRUMENTOS[escolha.instrumento][2];
+  while(base%12!==r0) base++;
+  let linha=formas[g], porLinha=linha.length>8?Math.ceil(linha.length/2):linha.length;
+  desenharPauta(t,linha.map(n=>subir([n],base)),linha,"preta",porLinha);
+}
+
 // Pentatônicas e modos de Messiaen: a grade escolhe por qual nota da escala começar
 function desenharSimetrica(t){
   let raiz=semM(t), mess=familiaAtual()==="messiaen", notas, inicios, nome, minha=familiaAtual()==="minhas"&&colecaoAtual();
+  if(minha&&minha.serie) return desenharSerie(t,minha);
   if(mess){
     let [ints,periodo]=MESSIAEN[escolha.mess];
     notas=grafia(raiz,ints);
@@ -1096,7 +1165,7 @@ function desenhar(){
   el("tom").textContent=semM(t);
   let [,periodo]=MESSIAEN[escolha.mess];
   el("armadura").textContent=(familiaAtual()==="messiaen" ? T("transp",{n:semitomDe(t)%periodo+1,t:periodo}) :
-    familiaAtual()==="minhas" ? grausDaColecao(colecaoAtual().ints).join(" ") : textoArmadura(t))+(INSTRUMENTOS[escolha.instrumento][1]?" • "+T("somReal",{n:semM(real)}):"");
+    familiaAtual()==="minhas" ? (colecaoAtual().serie ? colecaoAtual().ints : grausDaColecao(colecaoAtual().ints)).join(" ") : textoArmadura(t))+(INSTRUMENTOS[escolha.instrumento][1]?" • "+T("somReal",{n:semM(real)}):"");
   desenharCampo(t);
   el("anterior").disabled=posicao===0;
   el("nova").hidden=ultima;
@@ -1134,8 +1203,106 @@ el("campo").addEventListener("click",e=>{
 ["penta","mess"].forEach(k=>el(k).addEventListener("change",e=>escolher(k,Number(e.target.value))));
 el("colecao").addEventListener("change",e=>escolher("colecao",e.target.value));
 
+// Compartilhar: tudo vai dentro do link, sem servidor.
+// #colecoes=e024579b.Nome~s0b37.Outra  (e = escala, s = série; notas em hexadecimal)
+const ENDERECO="https://12tons.github.io/12tons/";
+const novoId=()=>"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const emLink=x=>encodeURIComponent(x).replace(/[.!~*'()_-]/g,c=>"%"+c.charCodeAt(0).toString(16).toUpperCase());
+const criarLink=lista=>ENDERECO+"#colecoes="+lista.map(c=>(c.serie?"s":"e")+c.ints.map(n=>n.toString(16)).join("")+"."+emLink(c.nome)).join("~");
+function lerLink(texto){
+  let achado=/#colecoes=(\S+)/.exec(texto);
+  if(!achado) return [];
+  return achado[1].split("~").slice(0,200).map(x=>{
+    let m=/^([es])([0-9a-b]{2,12})\.([^.]*)/.exec(x), nome="";
+    if(!m) return null;
+    try{ nome=decodeURIComponent(m[3]).replace(/\s+/g," ").trim().slice(0,40); }catch(e){}
+    let ints=m[2].split("").map(n=>parseInt(n,16)), serie=m[1]==="s";
+    return nome&&notasValidas(ints,serie) ? {nome,ints,serie} : null;
+  }).filter(Boolean);
+}
+const mesma=(a,b)=>!!a.serie===!!b.serie&&a.ints.join()===b.ints.join()&&a.nome.toLowerCase()===b.nome.toLowerCase();
+
+function copiar(texto,dentro,pronto){
+  let manual=()=>{
+    let c=document.createElement("textarea"); c.value=texto; dentro.append(c); c.select();
+    try{ if(document.execCommand("copy")) pronto(); }catch(e){}
+    c.remove();
+  };
+  if(navigator.clipboard) navigator.clipboard.writeText(texto).then(pronto,manual); else manual();
+}
+
+let enviarTodas=false;
+const paraEnviar=()=>enviarTodas?colecoes:[colecaoAtual()];
+function desenharEnvio(){
+  el("envioQuais").hidden=colecoes.length<2;
+  el("envioQuais").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.quais==="todas")===enviarTodas)));
+  el("envioQuais").lastElementChild.textContent=T("compTodas",{n:colecoes.length});
+  el("envioNome").textContent=paraEnviar().map(c=>c.nome).join(" • ");
+  el("envioEnviar").hidden=!navigator.share;
+  el("envioCopiar").className=navigator.share?"":"principal";
+  el("envioCopiar").textContent=T("copiar");
+}
+el("compartilhar").addEventListener("click",()=>{ enviarTodas=false; desenharEnvio(); el("envio").showModal(); });
+el("envioQuais").addEventListener("click",e=>{
+  let b=e.target.closest("button");
+  if(b){ enviarTodas=b.dataset.quais==="todas"; desenharEnvio(); }
+});
+el("envioEnviar").addEventListener("click",()=>{
+  navigator.share({title:paraEnviar().map(c=>c.nome).join(", ").slice(0,80),url:criarLink(paraEnviar())}).catch(()=>{});
+});
+el("envioCopiar").addEventListener("click",()=>
+  copiar(criarLink(paraEnviar()),el("envio"),()=>{ el("envioCopiar").textContent=T("copiado"); }));
+
+// Importar: pelo link aberto (lista já vem pronta) ou colando o texto
+let recebidas=null;
+function abrirEntrada(lista){
+  recebidas=lista;
+  el("entradaTitulo").textContent=T(lista?"impRecebidas":"impTitulo");
+  el("entradaTexto").hidden=el("entradaRotulo").hidden=!!lista;
+  el("entradaTexto").value="";
+  el("entradaErro").textContent="";
+  el("entradaLista").replaceChildren(...(lista||[]).map(c=>{
+    let li=document.createElement("li"), nota=document.createElement("small");
+    nota.textContent=T(c.serie?"edSerie":"edEscala")+": "+(c.serie?c.ints:grausDaColecao(c.ints)).join(" ")+(colecoes.some(x=>mesma(x,c))?" • "+T("impJaTem"):"");
+    li.append(c.nome,nota);
+    return li;
+  }));
+  if(!el("entrada").open) el("entrada").showModal();
+}
+el("importar").addEventListener("click",()=>abrirEntrada(null));
+el("entradaCancelar").addEventListener("click",()=>el("entrada").close());
+el("entradaForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  let lista=recebidas||lerLink(el("entradaTexto").value);
+  if(!lista.length){ el("entradaErro").textContent=T("impErro"); return; }
+  let primeira=null;
+  lista.forEach(c=>{
+    let ja=colecoes.find(x=>mesma(x,c));
+    if(!ja){
+      let nome=c.nome, n=2;
+      while(colecoes.some(x=>x.nome.toLowerCase()===nome.toLowerCase())) nome=c.nome.slice(0,35)+" ("+(n++)+")";
+      colecoes.push(ja={id:novoId(),nome,ints:c.ints,serie:c.serie});
+    }
+    primeira=primeira||ja;
+  });
+  el("entrada").close();
+  tela="opcoes";
+  escolher("forma","escalas");
+  escolher("familia","minhas");
+  fecharEditor(primeira.id);
+  scrollTo(0,0);
+});
+function verLinkAberto(){
+  if(!location.hash.startsWith("#colecoes=")) return;
+  let lista=lerLink(location.hash);
+  try{ history.replaceState(history.state,"",location.pathname+location.search); }catch(e){}
+  abrirEntrada(lista.length?lista:null);
+  if(!lista.length) el("entradaErro").textContent=T("impErro");
+}
+addEventListener("hashchange",verLinkAberto);
+
 // Editor de coleções
-let editando=null, apagarArmado=false;
+let editando=null, apagarArmado=false, marcadas=[], emSerie=false;
 function abrirEditor(c){
   editando=c; apagarArmado=false;
   let n=1;
@@ -1146,18 +1313,42 @@ function abrirEditor(c){
   el("edErro").textContent="";
   el("edApagar").hidden=!c;
   el("edApagar").textContent=T("edApagar");
-  el("edNotas").innerHTML=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"].map((x,i)=>
-    "<button type='button' data-n='"+i+"' aria-pressed='"+(i===0||!!c&&c.ints.includes(i))+"'"+(i===0?" disabled":"")+"><small>"+NOMES_GRAUS[i]+"</small>"+x+"</button>").join("");
+  marcadas=c?c.ints.slice():[0];
+  emSerie=!!(c&&c.serie);
+  desenharEditor();
   el("editor").showModal();
 }
+function desenharEditor(){
+  el("edTipo").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.tipo==="serie")===emSerie)));
+  el("edAjuda").textContent=T(emSerie?"edAjudaSerie":"edAjuda");
+  el("edQuantas").textContent=T("edQuantas",{n:marcadas.length});
+  el("edNotas").innerHTML=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"].map((x,i)=>{
+    let lugar=marcadas.indexOf(i);
+    let cima=!emSerie ? NOMES_GRAUS[i] : lugar<0 ? "–" : lugar+1;
+    return "<button type='button' data-n='"+i+"' aria-pressed='"+(lugar>=0)+"'"+(!emSerie&&i===0?" disabled":"")+"><small"+(emSerie&&lugar>=0?" class='ordem'":"")+">"+cima+"</small>"+x+"</button>";
+  }).join("");
+}
+el("edTipo").addEventListener("click",e=>{
+  let b=e.target.closest("button");
+  if(!b||(b.dataset.tipo==="serie")===emSerie) return;
+  emSerie=!emSerie;
+  if(emSerie) marcadas=marcadas.length>1?marcadas:[];
+  else marcadas=[...new Set([0,...marcadas])].sort((x,y)=>x-y);
+  el("edErro").textContent="";
+  desenharEditor();
+});
 el("novaColecao").addEventListener("click",()=>abrirEditor(null));
 el("editarColecao").addEventListener("click",()=>abrirEditor(colecaoAtual()));
 el("edCancelar").addEventListener("click",()=>el("editor").close());
 el("edNotas").addEventListener("click",e=>{
   let b=e.target.closest("button");
   if(!b||b.disabled) return;
-  b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));
+  let n=Number(b.dataset.n);
+  marcadas=marcadas.includes(n)?marcadas.filter(x=>x!==n):marcadas.concat(n);
+  if(!emSerie) marcadas.sort((x,y)=>x-y);
   el("edErro").textContent="";
+  desenharEditor();
+  el("edNotas").querySelector("[data-n='"+n+"']").focus({preventScroll:true});
 });
 function fecharEditor(id){
   try{ localStorage.setItem(CHAVE_COLECOES,JSON.stringify(colecoes)); }catch(e){}
@@ -1167,13 +1358,13 @@ function fecharEditor(id){
 }
 el("edForm").addEventListener("submit",e=>{
   e.preventDefault();
-  let ints=[...el("edNotas").querySelectorAll("[aria-pressed='true']")].map(b=>Number(b.dataset.n));
+  let ints=marcadas.map(n=>(n-marcadas[0]+12)%12);
   let nome=el("edNome").value.trim()||el("edNome").placeholder;
   if(ints.length<2){ el("edErro").textContent=T("edPoucas"); return; }
   if(colecoes.some(c=>c!==editando&&c.nome.toLowerCase()===nome.toLowerCase())){ el("edErro").textContent=T("edRepetido"); return; }
   let c=editando;
-  if(c) Object.assign(c,{nome,ints});
-  else colecoes.push(c={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome,ints});
+  if(c) Object.assign(c,{nome,ints,serie:emSerie});
+  else colecoes.push(c={id:novoId(),nome,ints,serie:emSerie});
   fecharEditor(c.id);
 });
 el("edApagar").addEventListener("click",()=>{
@@ -1317,14 +1508,14 @@ function trocarIdioma(novo){
 // Abertura: some sozinha; um toque pula
 (function(){
   let a=el("abertura");
-  a.addEventListener("click",()=>a.remove());
-  a.addEventListener("animationend",e=>{ if(e.target===a) a.remove(); });
+  let fim=()=>{ if(a.isConnected){ a.remove(); verLinkAberto(); } };
+  a.addEventListener("click",fim);
+  a.addEventListener("animationend",e=>{ if(e.target===a) fim(); });
 })();
 
 // Instalar app
 (function(){
   let btn=el("instalar"), convite=null;
-  const ENDERECO="https://12tons.github.io/12tons/";
   if(matchMedia("(display-mode: standalone)").matches || navigator.standalone===true){ btn.hidden=true; return; }
   addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); convite=e; });
   addEventListener("appinstalled",()=>{ btn.hidden=true; });
@@ -1338,13 +1529,7 @@ function trocarIdioma(novo){
     return /Macintosh/.test(ua)&&/Safari/.test(ua)?"mac":"generico";
   }
   el("copiarLink").addEventListener("click",()=>{
-    let pronto=()=>{ el("copiarLink").textContent=T("copiado"); };
-    let manual=()=>{
-      let c=document.createElement("textarea"); c.value=ENDERECO; el("ajuda").append(c); c.select();
-      try{ if(document.execCommand("copy")) pronto(); }catch(e){}
-      c.remove();
-    };
-    if(navigator.clipboard) navigator.clipboard.writeText(ENDERECO).then(pronto,manual); else manual();
+    copiar(ENDERECO,el("ajuda"),()=>{ el("copiarLink").textContent=T("copiado"); });
   });
   btn.addEventListener("click",async()=>{
     if(convite){ let c=convite; convite=null; c.prompt(); return; }
