@@ -198,15 +198,17 @@ select:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
   .seg button:hover { border-color: var(--primary); }
 }
 
+#retomarTom { flex: none; min-width: 46px; text-align: center; font-size: 1.5rem; font-weight: 600; color: var(--laranja); }
+#retomarTexto { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 /* Convite para instalar: só aparece no navegador, na tela de opções */
-#convite { display: flex; align-items: center; gap: 12px; padding: 12px 8px 12px 14px; background: rgba(59, 130, 246, 0.16); border: 1px solid var(--primary); border-radius: var(--radius); }
+.faixa { display: flex; align-items: center; gap: 12px; padding: 12px 8px 12px 14px; background: rgba(59, 130, 246, 0.16); border: 1px solid var(--primary); border-radius: var(--radius); }
 #convite svg { flex: none; width: 46px; height: 46px; }
 #convite .dado polygon { stroke-width: 1; }
-#convite p { flex: 1; min-width: 0; font-size: 0.82rem; line-height: 1.35; color: var(--azul); }
-#convite b { display: block; font-size: 1rem; color: var(--text); }
-#conviteInstalar { flex: none; min-height: 44px; padding: 0 16px; font-size: 0.95rem; font-weight: 700; color: #fff; background: var(--primary); border: none; border-radius: 10px; }
-#conviteFechar { flex: none; width: 32px; height: 44px; font-size: 1.3rem; line-height: 1; color: var(--muted); background: none; border: none; }
-@media (max-width: 375px) { #convite { gap: 8px; } #convite svg { display: none; } #conviteInstalar { padding: 0 12px; } }
+.faixa p { flex: 1; min-width: 0; font-size: 0.82rem; line-height: 1.35; color: var(--azul); }
+.faixa p b { display: block; font-size: 1rem; color: var(--text); }
+.faixa .acao { flex: none; min-height: 44px; padding: 0 16px; font-size: 0.95rem; font-weight: 700; color: #fff; background: var(--primary); border: none; border-radius: 10px; }
+.faixa .fechar { flex: none; width: 32px; height: 44px; font-size: 1.3rem; line-height: 1; color: var(--muted); background: none; border: none; }
+@media (max-width: 375px) { .faixa { gap: 8px; } #convite svg { display: none; } .faixa .acao { padding: 0 12px; } }
 
 footer { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 0 8px; }
 #instalar { min-height: 48px; padding: 0 26px; font-size: 1rem; font-weight: 600; color: var(--azul); background: var(--card); border: 1px solid var(--primary); border-radius: 12px; }
@@ -322,11 +324,18 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
     <p data-t="sub">Sorteador de Tonalidades</p>
   </header>
 
-  <section id="convite" aria-labelledby="conviteTitulo" hidden>
+  <section id="retomar" class="faixa" aria-labelledby="retomarTitulo" hidden>
+    <b id="retomarTom"></b>
+    <p><b id="retomarTitulo" data-t="retomarTitulo"></b><span id="retomarTexto"></span></p>
+    <button type="button" class="acao" id="retomarBotao" data-t="retomar"></button>
+    <button type="button" class="fechar" id="retomarFechar">&times;</button>
+  </section>
+
+  <section id="convite" class="faixa" aria-labelledby="conviteTitulo" hidden>
     <svg class="dado" id="conviteDado" viewBox="42 42 428 428" aria-hidden="true"></svg>
     <p><b id="conviteTitulo" data-t="conviteTitulo"></b><span data-t="conviteTexto"></span></p>
-    <button type="button" id="conviteInstalar" data-t="conviteBotao"></button>
-    <button type="button" id="conviteFechar">&times;</button>
+    <button type="button" class="acao" id="conviteInstalar" data-t="conviteBotao"></button>
+    <button type="button" class="fechar" id="conviteFechar">&times;</button>
   </section>
 
   <button type="button" id="voltarOpcoes" hidden>
@@ -472,6 +481,7 @@ const el = id => document.getElementById(id);
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
+  retomarTitulo:"Sessão interrompida", retomar:"Retomar",
   conviteTitulo:"Instale o SorTom", conviteTexto:"Abre pelo ícone e funciona sem internet.", conviteBotao:"Instalar",
   escutar:"Escutar", parar:"Parar", somAuto:"Tocar sozinho",
   instalarAgora:"Instalar agora", aguarde:"Se você acabou de abrir o app, aguarde meio minuto: o botão de instalar pode aparecer aqui.", liberado:"O navegador já liberou a instalação.",
@@ -503,10 +513,11 @@ pt: {
     ['Um tom de cada vez','<p>Pratique acordes, escalas ou uma música nos <strong>12 tons</strong>.</p><p>O app mostra só a tonalidade atual, com a armadura e o campo harmônico. As próximas ficam escondidas, para você pensar em cada uma quando ela chegar.</p>'],
     ['Escolha o que estudar','<ul><li><strong>Acordes, arpejos ou escalas</strong>, com tríades, tétrades, modos, pentatônicas, Barry Harris, Messiaen ou suas próprias coleções de notas.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li><li><strong>Instrumento:</strong> a partitura já sai transposta para ele.</li></ul>'],
     ['Com ou sem sorteio','<ul><li><strong>Sorteado:</strong> o app sorteia o tom em que o ciclo começa.</li><li><strong>Eu escolho:</strong> você marca o tom inicial e segue a ordem a partir dele, sem sorteio.</li></ul>'],
-    ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As 12 barras mostram quanto falta.</p><p>Em arpejos e escalas, toque em um grau (I, II, III…) para ver e ouvir.</p><p>Se fechar o app no meio, ele volta de onde você parou.</p>']
+    ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As 12 barras mostram quanto falta.</p><p>Em arpejos e escalas, toque em um grau (I, II, III…) para ver e ouvir.</p><p>Se fechar o app no meio, é só tocar em <strong>Retomar</strong> quando voltar.</p>']
   ]
 },
 en: {
+  retomarTitulo:"Interrupted session", retomar:"Resume",
   conviteTitulo:"Install SorTom", conviteTexto:"Opens from its icon and works offline.", conviteBotao:"Install",
   escutar:"Listen", parar:"Stop", somAuto:"Auto-play",
   instalarAgora:"Install now", aguarde:"If you have just opened the app, wait half a minute: the install button may appear here.", liberado:"Your browser is ready to install the app.",
@@ -538,10 +549,11 @@ en: {
     ['One key at a time','<p>Practice chords, scales or a tune in <strong>all 12 keys</strong>.</p><p>The app shows only the current key, with its key signature and diatonic chords. The next ones stay hidden, so you think about each key when it comes up.</p>'],
     ['Choose what to practice','<ul><li><strong>Chords, arpeggios or scales</strong>, with triads, seventh chords, modes, pentatonics, Barry Harris, Messiaen or your own note collections.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li><li><strong>Instrument:</strong> the sheet music is transposed for it.</li></ul>'],
     ['Random or not','<ul><li><strong>Random:</strong> the app picks the key the cycle starts on.</li><li><strong>I choose:</strong> you set the starting key and follow the order from there, with nothing left to chance.</li></ul>'],
-    ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The 12 bars show how far you have come.</p><p>In arpeggios and scales, tap a degree (I, II, III…) to see and hear it.</p><p>If you close the app midway, it picks up where you left off.</p>']
+    ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The 12 bars show how far you have come.</p><p>In arpeggios and scales, tap a degree (I, II, III…) to see and hear it.</p><p>If you close the app midway, just tap <strong>Resume</strong> when you come back.</p>']
   ]
 },
 es: {
+  retomarTitulo:"Sesión interrumpida", retomar:"Retomar",
   conviteTitulo:"Instala SorTom", conviteTexto:"Se abre desde su icono y funciona sin internet.", conviteBotao:"Instalar",
   escutar:"Escuchar", parar:"Detener", somAuto:"Sonar solo",
   instalarAgora:"Instalar ahora", aguarde:"Si acabas de abrir la app, espera medio minuto: el botón de instalar puede aparecer aquí.", liberado:"El navegador ya permite la instalación.",
@@ -573,10 +585,11 @@ es: {
     ['Un tono a la vez','<p>Practica acordes, escalas o una canción en los <strong>12 tonos</strong>.</p><p>La app muestra solo la tonalidad actual, con su armadura y su campo armónico. Las siguientes quedan ocultas, para que pienses en cada una cuando llegue.</p>'],
     ['Elige qué estudiar','<ul><li><strong>Acordes, arpegios o escalas</strong>, con tríadas, tétradas, modos, pentatónicas, Barry Harris, Messiaen o tus propias colecciones de notas.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li><li><strong>Instrumento:</strong> la partitura ya sale transportada para él.</li></ul>'],
     ['Con o sin sorteo','<ul><li><strong>Al azar:</strong> la app sortea el tono en el que empieza el ciclo.</li><li><strong>Yo elijo:</strong> marcas el tono inicial y sigues el orden desde ahí, sin sorteo.</li></ul>'],
-    ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las 12 barras muestran cuánto falta.</p><p>En arpegios y escalas, toca un grado (I, II, III…) para verlo y escucharlo.</p><p>Si cierras la app a mitad del ciclo, vuelve a donde lo dejaste.</p>']
+    ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las 12 barras muestran cuánto falta.</p><p>En arpegios y escalas, toca un grado (I, II, III…) para verlo y escucharlo.</p><p>Si cierras la app a mitad del ciclo, toca <strong>Retomar</strong> al volver.</p>']
   ]
 },
 de: {
+  retomarTitulo:"Unterbrochene Sitzung", retomar:"Fortsetzen",
   conviteTitulo:"SorTom installieren", conviteTexto:"Startet per Symbol und läuft offline.", conviteBotao:"Installieren",
   escutar:"Anhören", parar:"Stopp", somAuto:"Automatisch",
   instalarAgora:"Jetzt installieren", aguarde:"Wenn du die App gerade erst geöffnet hast, warte eine halbe Minute: Der Installationsbutton kann hier erscheinen.", liberado:"Der Browser ist bereit für die Installation.",
@@ -608,10 +621,11 @@ de: {
     ['Eine Tonart nach der anderen','<p>Übe Akkorde, Tonleitern oder ein Stück in <strong>allen 12 Tonarten</strong>.</p><p>Die App zeigt nur die aktuelle Tonart mit Vorzeichen und leitereigenen Akkorden. Die nächsten bleiben verborgen, damit du an jede erst denkst, wenn sie dran ist.</p><p>Notennamen international: <strong>B</strong> = H, <strong>Bb</strong> = B.</p>'],
     ['Wähle, was du übst','<ul><li><strong>Akkorde, Arpeggien oder Tonleitern</strong> mit Dreiklängen, Vierklängen, Modi, Pentatonik, Barry Harris, Messiaen oder eigenen Tonsammlungen.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li><li><strong>Instrument:</strong> Die Noten werden passend transponiert.</li></ul>'],
     ['Mit oder ohne Zufall','<ul><li><strong>Zufällig:</strong> Die App lost aus, mit welcher Tonart der Zyklus beginnt.</li><li><strong>Selbst wählen:</strong> Du legst die Starttonart fest und folgst von dort der Reihenfolge, ohne Auslosung.</li></ul>'],
-    ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die 12 Balken zeigen, wie weit du bist.</p><p>Bei Arpeggien und Tonleitern tippst du auf eine Stufe (I, II, III…), um sie zu sehen und zu hören.</p><p>Wenn du die App zwischendurch schließt, geht es später an derselben Stelle weiter.</p>']
+    ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die 12 Balken zeigen, wie weit du bist.</p><p>Bei Arpeggien und Tonleitern tippst du auf eine Stufe (I, II, III…), um sie zu sehen und zu hören.</p><p>Wenn du die App zwischendurch schließt, tippe später auf <strong>Fortsetzen</strong>.</p>']
   ]
 },
 fr: {
+  retomarTitulo:"Session interrompue", retomar:"Reprendre",
   conviteTitulo:"Installez SorTom", conviteTexto:"S'ouvre depuis son icône et marche hors ligne.", conviteBotao:"Installer",
   escutar:"Écouter", parar:"Arrêter", somAuto:"Lecture auto",
   instalarAgora:"Installer maintenant", aguarde:"Si vous venez d'ouvrir l'app, patientez une demi-minute : le bouton d'installation peut apparaître ici.", liberado:"Le navigateur est prêt pour l'installation.",
@@ -643,10 +657,11 @@ fr: {
     ['Une tonalité à la fois',"<p>Travaillez des accords, des gammes ou un morceau dans les <strong>12 tonalités</strong>.</p><p>L'app n'affiche que la tonalité en cours, avec son armure et les accords de sa gamme. Les suivantes restent cachées, pour que vous pensiez à chacune au moment où elle arrive.</p>"],
     ['Choisissez quoi travailler','<ul><li><strong>Accords, arpèges ou gammes</strong>, avec triades, tétrades, modes, pentatoniques, Barry Harris, Messiaen ou vos propres collections de notes.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li><li><strong>Instrument :</strong> la partition est transposée pour lui.</li></ul>'],
     ['Avec ou sans tirage',"<ul><li><strong>Au hasard :</strong> l'app tire au sort la tonalité de départ.</li><li><strong>Je choisis :</strong> vous fixez la tonalité de départ et suivez l'ordre à partir de là, sans tirage.</li></ul>"],
-    ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les 12 barres montrent où vous en êtes.</p><p>Pour les arpèges et les gammes, touchez un degré (I, II, III…) pour le voir et l'écouter.</p><p>Si vous fermez l'app en cours de cycle, elle reprend là où vous en étiez.</p>"]
+    ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les 12 barres montrent où vous en êtes.</p><p>Pour les arpèges et les gammes, touchez un degré (I, II, III…) pour le voir et l'écouter.</p><p>Si vous fermez l'app en cours de cycle, touchez <strong>Reprendre</strong> au retour.</p>"]
   ]
 },
 it: {
+  retomarTitulo:"Sessione interrotta", retomar:"Riprendi",
   conviteTitulo:"Installa SorTom", conviteTexto:"Si apre dall'icona e funziona senza internet.", conviteBotao:"Installa",
   escutar:"Ascolta", parar:"Ferma", somAuto:"Suona da solo",
   instalarAgora:"Installa ora", aguarde:"Se hai appena aperto l'app, attendi mezzo minuto: il pulsante per installarla può comparire qui.", liberado:"Il browser è pronto per l'installazione.",
@@ -678,7 +693,7 @@ it: {
     ['Una tonalità alla volta',"<p>Studia accordi, scale o un brano in tutte le <strong>12 tonalità</strong>.</p><p>L'app mostra solo la tonalità attuale, con l'armatura di chiave e gli accordi della scala. Le successive restano nascoste, così pensi a ognuna quando arriva.</p>"],
     ['Scegli cosa studiare','<ul><li><strong>Accordi, arpeggi o scale</strong>, con triadi, quadriadi, modi, pentatoniche, Barry Harris, Messiaen o le tue raccolte di note.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li><li><strong>Strumento:</strong> la partitura è già trasposta.</li></ul>'],
     ['Con o senza sorteggio',"<ul><li><strong>A caso:</strong> l'app sorteggia la tonalità da cui parte il ciclo.</li><li><strong>Scelgo io:</strong> imposti la tonalità iniziale e segui l'ordine da lì, senza sorteggio.</li></ul>"],
-    ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le 12 barre mostrano a che punto sei.</p><p>In arpeggi e scale, tocca un grado (I, II, III…) per vederlo e ascoltarlo.</p><p>Se chiudi l'app a metà ciclo, riprende da dove eri rimasto.</p>"]
+    ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le 12 barre mostrano a che punto sei.</p><p>In arpeggi e scale, tocca un grado (I, II, III…) per vederlo e ascoltarlo.</p><p>Se chiudi l'app a metà ciclo, tocca <strong>Riprendi</strong> quando torni.</p>"]
   ]
 }
 };
@@ -770,6 +785,7 @@ let listaAtual=[];
 let ordemAtual=[];
 let posicao=0;
 let mostrarConvite=false;
+let pendente=null;    // ciclo que ficou pela metade na última vez
 let tela="opcoes";   // "opcoes" ou "estudo"
 let embaralhadas=[];
 
@@ -779,7 +795,7 @@ const semitons={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const CHAVE="sorteador_estado_v1";
 
 function guardar(){
-  try{ localStorage.setItem(CHAVE,JSON.stringify({escolha,ordem:ordemAtual,posicao,restantes:embaralhadas})); }catch(e){}
+  try{ localStorage.setItem(CHAVE,JSON.stringify({escolha,ordem:ordemAtual,posicao,restantes:embaralhadas,pendente})); }catch(e){}
 }
 
 // Só mostra a escolha na tela; quem muda o estudo é "escolher"
@@ -953,6 +969,7 @@ function comecar(){
     ordemAtual=gerarCiclo(embaralhadas.pop());
   }
   posicao=0;
+  pendente=null;
   irParaEstudo();
 }
 
@@ -974,6 +991,27 @@ function andar(passo){
   posicao=Math.max(0,Math.min(ordemAtual.length-1,posicao+passo));
   mudarTela();
 }
+
+// O cartão descreve o ciclo guardado com as opções dele, sem mexer nas que estão na tela
+function desenharPendente(mostrar){
+  el("retomar").hidden=!pendente||!mostrar;
+  if(el("retomar").hidden) return;
+  let agora={...escolha};
+  Object.assign(escolha,pendente.escolha);
+  aplicar();
+  el("retomarTom").textContent=semM(escrito(pendente.ordem[pendente.posicao]));
+  el("retomarTexto").textContent=T("posicao",{c:pendente.posicao+1,t:12})+" • "+el("resumo").textContent;
+  Object.assign(escolha,agora);
+  aplicar();
+}
+el("retomarBotao").addEventListener("click",()=>{
+  Object.assign(escolha,pendente.escolha);
+  aplicar();
+  ordemAtual=pendente.ordem; posicao=pendente.posicao; pendente=null;
+  if(!embaralhadas.every(t=>listaAtual.includes(t))) iniciar();   // o saco era de outro grupo de tons
+  irParaEstudo();
+});
+el("retomarFechar").addEventListener("click",()=>{ pendente=null; desenhar(); guardar(); });
 
 function mudarTela(){
   desenhar();
@@ -1297,6 +1335,7 @@ function desenhar(){
   el("opcoes").hidden=el("cabecalho").hidden=estudando;
   el("novaOrdem").hidden=!tem||estudando;
   el("convite").hidden=estudando||!mostrarConvite;
+  desenharPendente(!estudando&&!tem);
   el("novaOrdem").textContent=T(escolha.inicio==="escolhido"?"recomecar":"outraOrdem");
   el("principal").textContent = T(
     semColecao ? "novaColecao" :
@@ -1567,6 +1606,7 @@ function trocarIdioma(novo){
   el("abrirGuia").setAttribute("aria-label",T("guiaAbrir"));
   el("guiaX").setAttribute("aria-label",T("guiaFechar"));
   el("campo").setAttribute("aria-label",T("campo"));
+  el("retomarFechar").setAttribute("aria-label",T("fechar"));
   el("conviteFechar").setAttribute("aria-label",T("fechar"));
   desenharSom();
 }
@@ -1579,7 +1619,7 @@ function trocarIdioma(novo){
   trocarIdioma(sigla||"en");
 })();
 
-// Volta de onde parou, se o app tiver sido fechado no meio do ciclo
+// Recupera as opções da última vez
 (function(){
   let s=null;
   try{ s=JSON.parse(localStorage.getItem(CHAVE)); }catch(e){}
@@ -1595,14 +1635,19 @@ function trocarIdioma(novo){
   aplicar();
   let valida=a=>Array.isArray(a)&&a.every(t=>listaAtual.includes(t))&&new Set(a).size===a.length;
   if(s&&valida(s.restantes)) embaralhadas=s.restantes; else iniciar();
-  if(s&&valida(s.ordem)&&s.ordem.length===12&&s.posicao>=0&&s.posicao<12&&s.posicao%1===0){
-    ordemAtual=s.ordem; posicao=s.posicao;
-    if(familiaAtual()!=="minhas"||colecaoAtual()) tela="estudo";
+  // Abre sempre nas opções; um ciclo pela metade fica guardado no cartão "Retomar"
+  let guardado=s&&s.ordem&&s.ordem.length ? {escolha:{...escolha},ordem:s.ordem,posicao:s.posicao} : s&&s.pendente;
+  if(guardado&&guardado.escolha&&Array.isArray(guardado.ordem)&&guardado.posicao%1===0&&guardado.posicao>=0&&guardado.posicao<11){
+    let agora={...escolha}, inteira={...guardado.escolha};
+    delete inteira.instrumento;   // vale o instrumento atual
+    Object.assign(escolha,inteira);
+    aplicar();
+    let serve=guardado.ordem.length===12&&valida(guardado.ordem)&&(familiaAtual()!=="minhas"||colecoes.some(c=>c.id===escolha.colecao));
+    Object.assign(escolha,agora);
+    aplicar();
+    if(serve) pendente={escolha:inteira,ordem:guardado.ordem,posicao:guardado.posicao};
   }
-  try{
-    history.replaceState(null,"");
-    if(tela==="estudo") history.pushState({estudo:true},"");
-  }catch(e){}
+  try{ history.replaceState(null,""); }catch(e){}
   desenhar();
 })();
 
