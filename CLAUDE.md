@@ -70,6 +70,8 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
 - A abertura precisa funcionar em celular lento: o dado parado já vem desenhado no HTML, o giro conta só o tempo em que
   o celular desenhou de fato, e a tela sai quando o giro termina, não por relógio.
 - Opções: tom inicial, ordem do ciclo e instrumento ficam na gaveta "Ordem e instrumento", fechada, com resumo.
+- Tablet e computador (a partir de 700 x 600 px): só a tela de estudo cresce, para ler da estante. Deitado, tom e
+  cifras à esquerda e partitura à direita, inteira acima do botão. No celular, nada muda.
 - O logo 12tons (12 barras, a sétima laranja) fica no rodapé; as barras também mostram o progresso do ciclo.
 - Instalar: convite visível no topo das opções, só no navegador, que a pessoa pode dispensar; botão no rodapé.
   Instruções próprias por navegador; no Firefox do Mac e do Linux, que não instala, oferece copiar o link.
