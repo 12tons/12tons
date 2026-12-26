@@ -251,6 +251,7 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 18px; 
 #fbTipos { grid-template-columns: repeat(6, 1fr); gap: 6px; }
 #fbTipos button { grid-column: span 2; padding: 8px 1px; font-size: 0.82rem; }
 #fbTipos button:nth-child(-n+2) { grid-column: span 3; }
+@media (max-width: 375px) { #fbTipos button { grid-column: span 3; } #fbTipos button:last-child { grid-column: 1 / -1; } }
 #fbDetalhes, #fbContato { width: 100%; min-height: 44px; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-light); border-radius: 10px; resize: vertical; }
 #fbDetalhes:focus-visible, #fbContato:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
 #fbAviso { margin-top: 12px; }
