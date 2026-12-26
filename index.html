@@ -90,15 +90,14 @@ header p { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 
 #tons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
 
-/* Opções: abertas antes do sorteio, recolhidas durante o estudo (igual às gavetas do Mustimer) */
+/* Duas telas: opções e estudo. No estudo, esta barra ocupa o lugar do título */
+#voltarOpcoes { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 9px 14px; text-align: left; background: var(--card); border: 1px solid var(--card-light); border-radius: var(--radius); }
+#voltarOpcoes svg { flex: none; color: var(--azul); }
+#voltarOpcoes b { display: block; font-size: 0.95rem; font-weight: 600; color: var(--azul); }
+#resumo { display: block; font-size: 0.82rem; line-height: 1.3; color: var(--muted); margin-top: 2px; }
 #opcoes { padding: 0 18px; }
-#opcoes summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
-#opcoes summary::-webkit-details-marker { display: none; }
-#opcoes summary b { display: block; font-size: 0.95rem; font-weight: 600; }
-#resumo { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
-#opcoes[open] #resumo { display: none; }
-#opcoes svg { flex: none; color: var(--muted); transition: transform 0.15s; }
-#opcoes[open] svg { transform: rotate(180deg); }
+#opcoes h2 { font-size: 0.95rem; font-weight: 600; padding: 15px 0 13px; }
+#novaOrdem { background: none; border: none; color: #93c5fd; font-size: 0.95rem; min-height: 44px; }
 .corpo-opcoes { padding: 2px 0 18px; }
 
 /* Estudo: as 12 barras do logo viram o progresso, com a atual em laranja */
@@ -255,10 +254,15 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
       <div role="status"><span data-t="aviso"></span><button type="button" id="avisoOk" data-t="entendi"></button></div>
     </div>
   </div>
-  <header>
+  <header id="cabecalho">
     <h1 data-t="titulo">Sorteador de Tonal<b>i</b>dades</h1>
     <p data-t="sub">Um tom de cada vez, até completar os 12</p>
   </header>
+
+  <button type="button" id="voltarOpcoes" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    <span><b data-t="voltarOpcoes"></b><span id="resumo"></span></span>
+  </button>
 
   <section class="card" id="estudo" aria-label="Tonalidade atual" hidden>
     <div id="progresso" aria-hidden="true"></div>
@@ -279,9 +283,8 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
     </div>
   </section>
 
-  <details class="card" id="opcoes" open>
-    <summary><span><b data-t="opcoes">Opções de estudo</b><span id="resumo"></span></span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <section class="card" id="opcoes" aria-labelledby="opcoesTitulo">
+    <h2 id="opcoesTitulo" data-t="opcoes" tabindex="-1" style="outline:none"></h2>
     <div class="corpo-opcoes">
       <div class="grupo" id="grupo-forma">
         <span class="rotulo" id="rot-forma" data-t="forma"></span>
@@ -325,9 +328,10 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
         <select id="instrumento"></select>
       </div>
     </div>
-  </details>
+  </section>
 
   <button type="button" class="sortear" id="principal">Sortear</button>
+  <button type="button" id="novaOrdem" hidden></button>
 
   <footer>
     <button type="button" id="instalar" data-t="instalar">Instalar app</button>
@@ -347,6 +351,7 @@ const el = id => document.getElementById(id);
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
+  voltarOpcoes:"Voltar às opções", continuar:"Continuar",
   titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Um tom de cada vez, até completar os 12',
   opcoes:'Opções de estudo', acorde:"Tipo de acorde", triade:'Tríades', tetrade:'Tétrades',
   forma:"O que estudar", acordes:"Acordes", arpejos:"Arpejos", escalas:"Escalas", instrumento:"Instrumento da partitura", somReal:"som real: {n}",
@@ -374,6 +379,7 @@ pt: {
   ]
 },
 en: {
+  voltarOpcoes:"Back to options", continuar:"Continue",
   titulo:'Key Random<b>i</b>zer', sub:'One key at a time, through all 12',
   opcoes:'Practice options', acorde:"Chord type", triade:'Triads', tetrade:'Seventh chords',
   forma:"What to practice", acordes:"Chords", arpejos:"Arpeggios", escalas:"Scales", instrumento:"Instrument for the sheet music", somReal:"concert pitch: {n}",
@@ -401,6 +407,7 @@ en: {
   ]
 },
 es: {
+  voltarOpcoes:"Volver a las opciones", continuar:"Continuar",
   titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Un tono a la vez, hasta completar los 12',
   opcoes:'Opciones de estudio', acorde:"Tipo de acorde", triade:'Tríadas', tetrade:'Tétradas',
   forma:"Qué estudiar", acordes:"Acordes", arpejos:"Arpegios", escalas:"Escalas", instrumento:"Instrumento de la partitura", somReal:"sonido real: {n}",
@@ -428,6 +435,7 @@ es: {
   ]
 },
 de: {
+  voltarOpcoes:"Zurück zu den Optionen", continuar:"Weiter",
   titulo:'Tonarten-Tra<b>i</b>ner', sub:'Eine Tonart nach der anderen, durch alle 12',
   opcoes:'Übe-Optionen', acorde:"Akkordtyp", triade:'Dreiklänge', tetrade:'Vierklänge',
   forma:"Was üben?", acordes:"Akkorde", arpejos:"Arpeggien", escalas:"Tonleitern", instrumento:"Instrument für die Noten", somReal:"klingend: {n}",
@@ -455,6 +463,7 @@ de: {
   ]
 },
 fr: {
+  voltarOpcoes:"Retour aux options", continuar:"Continuer",
   titulo:'T<b>i</b>rage de Tonalités', sub:"Une tonalité à la fois, jusqu'aux 12",
   opcoes:'Options de travail', acorde:"Type d'accord", triade:'Triades', tetrade:'Tétrades',
   forma:"Que travailler ?", acordes:"Accords", arpejos:"Arpèges", escalas:"Gammes", instrumento:"Instrument de la partition", somReal:"son réel : {n}",
@@ -482,6 +491,7 @@ fr: {
   ]
 },
 it: {
+  voltarOpcoes:"Torna alle opzioni", continuar:"Continua",
   titulo:'Sortegg<b>i</b>o di Tonalità', sub:'Una tonalità alla volta, fino a completare le 12',
   opcoes:'Opzioni di studio', acorde:"Tipo di accordo", triade:'Triadi', tetrade:'Quadriadi',
   forma:"Cosa studiare", acordes:"Accordi", arpejos:"Arpeggi", escalas:"Scale", instrumento:"Strumento della partitura", somReal:"suono reale: {n}",
@@ -563,6 +573,7 @@ let tipoAcorde, menorModo, modo;
 let listaAtual=[];
 let ordemAtual=[];
 let posicao=0;
+let tela="opcoes";   // "opcoes" ou "estudo"
 let embaralhadas=[];
 
 const letras=["C","D","E","F","G","A","B"];
@@ -738,8 +749,20 @@ function comecar(){
     ordemAtual=gerarCiclo(embaralhadas.pop());
   }
   posicao=0;
-  el("opcoes").open=false;
+  irParaEstudo();
+}
+
+// O botão ou gesto de voltar do celular também leva do estudo para as opções
+function irParaEstudo(){
+  tela="estudo";
+  try{ if(!(history.state&&history.state.estudo)) history.pushState({estudo:true},""); }catch(e){}
   mudarTela();
+}
+
+function irParaOpcoes(){
+  tela="opcoes";
+  desenhar();
+  scrollTo(0,0);
 }
 
 function andar(passo){
@@ -952,11 +975,16 @@ const GRAUS=["I","II","III","IV","V","VI","VII"];
 // Mostra só a tonalidade atual: as próximas ficam escondidas de propósito
 function desenhar(){
   let tem=ordemAtual.length>0, ultima=posicao===ordemAtual.length-1;
-  el("estudo").hidden=!tem;
+  let estudando=tem&&tela==="estudo";
+  el("estudo").hidden=el("voltarOpcoes").hidden=!estudando;
+  el("opcoes").hidden=el("cabecalho").hidden=estudando;
+  el("novaOrdem").hidden=!tem||estudando;
+  el("novaOrdem").textContent=T(escolha.inicio==="escolhido"?"recomecar":"outraOrdem");
   el("principal").textContent = T(
+    tem&&!estudando ? "continuar" :
     tem&&!ultima ? "proxima" :
     escolha.inicio==="escolhido" ? (tem?"recomecar":"comecar") : (tem?"novaOrdem":"sortear"));
-  if(!tem){ el("opcoes").open=true; return; }
+  if(!estudando) return;
 
   let real=ordemAtual[posicao], t=escrito(real);
   el("progresso").innerHTML=ordemAtual.map((_,i)=>"<i class='"+(i<posicao?"feita":i===posicao?"atual":"")+"'></i>").join("");
@@ -975,7 +1003,18 @@ document.querySelectorAll("[data-grupo]").forEach(g=>g.addEventListener("click",
   if(b) escolher(g.dataset.grupo,b.dataset.valor);
 }));
 el("principal").addEventListener("click",()=>
+  ordemAtual.length&&tela==="opcoes" ? irParaEstudo() :
   ordemAtual.length===0||posicao===ordemAtual.length-1 ? comecar() : andar(1));
+el("novaOrdem").addEventListener("click",comecar);
+el("voltarOpcoes").addEventListener("click",()=>{
+  irParaOpcoes();
+  el("opcoesTitulo").focus({preventScroll:true});
+  try{ if(history.state&&history.state.estudo) history.back(); }catch(e){}
+});
+addEventListener("popstate",e=>{
+  if(e.state&&e.state.estudo&&ordemAtual.length){ tela="estudo"; mudarTela(); }
+  else if(tela==="estudo") irParaOpcoes();
+});
 el("anterior").addEventListener("click",()=>andar(-1));
 el("nova").addEventListener("click",comecar);
 
@@ -1032,8 +1071,12 @@ function trocarIdioma(novo){
   let valida=a=>Array.isArray(a)&&a.every(t=>listaAtual.includes(t))&&new Set(a).size===a.length;
   if(s&&valida(s.restantes)) embaralhadas=s.restantes; else iniciar();
   if(s&&valida(s.ordem)&&s.ordem.length===12&&s.posicao>=0&&s.posicao<12&&s.posicao%1===0){
-    ordemAtual=s.ordem; posicao=s.posicao; el("opcoes").open=false;
+    ordemAtual=s.ordem; posicao=s.posicao; tela="estudo";
   }
+  try{
+    history.replaceState(null,"");
+    if(tela==="estudo") history.pushState({estudo:true},"");
+  }catch(e){}
   desenhar();
 })();
 
