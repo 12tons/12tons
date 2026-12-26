@@ -108,12 +108,22 @@ header p { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 #progresso i.feita { background: var(--azul); }
 #progresso i.atual { background: var(--laranja); height: 30px; }
 #posicao { font-size: 0.85rem; color: var(--muted); margin-top: 10px; font-variant-numeric: tabular-nums; }
-#tom { font-size: 5.5rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; color: var(--azul); margin-top: 14px; }
+#tom { font-size: 4.6rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; color: var(--azul); margin-top: 8px; }
 #armadura { color: var(--muted); font-size: 1.15rem; min-height: 1.5em; }
-#campo { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 18px; }
+#campo { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
 #campo li { width: calc(25% - 5px); min-height: 66px; padding: 8px 2px; display: flex; flex-direction: column; align-items: center; background: var(--bg); border-radius: 10px; }
 #campo small { font-size: 0.72rem; color: var(--muted); }
 #campo span { flex: 1; display: flex; flex-direction: column; justify-content: center; font-weight: 600; font-size: clamp(0.76rem, 3.85vw, 1.05rem); line-height: 1.15; }
+#campo li.grau { min-height: 52px; padding: 0; }
+#campo button { flex: 1; width: 100%; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; background: none; border: 1px solid transparent; border-radius: 10px; }
+#campo button[aria-pressed="true"] { background: rgba(59, 130, 246, 0.25); border-color: var(--primary); color: var(--azul); }
+#tituloPauta { margin-top: 16px; font-weight: 600; font-size: 1.05rem; }
+#tituloPauta small { font-weight: 400; font-size: 0.92rem; color: var(--muted); }
+#pauta { display: block; width: 100%; max-width: 400px; margin: 8px auto 0; color: var(--text); }
+#pauta .linhas { stroke: #94a3b8; stroke-width: 1; }
+#pauta text { fill: var(--muted); font-size: 12px; font-weight: 600; text-anchor: middle; }
+select { width: 100%; min-height: 44px; padding: 8px 36px 8px 12px; font: inherit; font-size: 1rem; color: var(--text); border: 1px solid var(--card-light); border-radius: 10px; -webkit-appearance: none; appearance: none; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; }
+select:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 .trocou { animation: surgir 0.25s ease; }
 .acoes { display: flex; justify-content: space-between; margin-top: 8px; }
 .acoes button { background: none; border: none; color: #93c5fd; font-size: 0.88rem; min-height: 44px; padding: 0 6px; }
@@ -215,6 +225,9 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
 
 <div id="abertura" aria-hidden="true"><svg viewBox="0 0 58 20" aria-hidden="true"><rect class="" style="--n:0" x="0" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:1" x="5" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:2" x="10" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:3" x="15" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:4" x="20" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:5" x="25" y="4" width="3" height="16" rx="1.5"/><rect class="b7" style="--n:6" x="30" y="0" width="3" height="20" rx="1.5"/><rect class="" style="--n:7" x="35" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:8" x="40" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:9" x="45" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:10" x="50" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:11" x="55" y="4" width="3" height="16" rx="1.5"/></svg><span>12tons</span></div>
 
+<!-- Símbolos musicais: contornos da fonte Bravura (Steinberg, licença SIL OFL 1.1) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="g-sol" d="M15.04 -16.6C14.96 -17.08 15.04 -17.12 15.28 -17.36C15.92 -17.96 16.76 -18.8 17.52 -19.64C20.88 -23.32 22.88 -28.08 22.88 -32.6C22.88 -36.08 21.92 -39.52 20.28 -41.92C19.68 -42.8 18.64 -43.92 18.2 -43.92C17.64 -43.92 16.4 -42.88 15.6 -42C12.64 -38.72 11.68 -33.72 11.68 -29.56C11.68 -27.24 11.96 -24.64 12.24 -23C12.32 -22.52 12.36 -22.44 11.88 -22.04C9.32 -19.92 6.56 -17.48 4.48 -14.92C1.72 -11.48 0 -7.76 0 -3.48C0 3.48 4.76 10.08 14.56 10.08C15.48 10.08 16.52 10 17.32 9.84C17.76 9.76 17.84 9.72 17.92 10.2C18.4 12.88 19 16.36 19 18.24C19 24.16 15 24.88 12.64 24.88C10.48 24.88 9.44 24.24 9.44 23.72C9.44 23.44 9.8 23.32 10.72 23.04C11.96 22.68 13.4 21.6 13.4 19.28C13.4 17.08 12 15.2 9.56 15.2C6.88 15.2 5.28 17.32 5.28 19.8C5.28 22.4 6.84 26.32 12.88 26.32C15.56 26.32 20.76 25.12 20.76 18.32C20.76 16.04 20.04 12.24 19.6 9.76C19.52 9.28 19.56 9.32 20.12 9.08C24.16 7.48 26.84 4.08 26.84 -0.44C26.84 -5.56 23.08 -10.08 17.2 -10.08C16.16 -10.08 16.16 -10.08 16.04 -10.8ZM18.8 -37.72C20.12 -37.72 21.2 -36.64 21.2 -34.44C21.2 -31.68 19.88 -29.12 16.76 -26C16.12 -25.36 15.16 -24.44 14.24 -23.64C13.96 -23.4 13.8 -23.44 13.72 -23.96C13.56 -25 13.48 -26.36 13.48 -27.64C13.48 -33.88 16.36 -37.72 18.8 -37.72ZM14.44 -10.48C14.56 -9.72 14.56 -9.76 13.84 -9.52C10.32 -8.32 8.04 -5.16 8.04 -1.76C8.04 1.84 9.92 4.4 12.64 5.32C12.96 5.44 13.44 5.56 13.72 5.56C14.04 5.56 14.2 5.36 14.2 5.12C14.2 4.84 13.88 4.72 13.6 4.6C11.92 3.88 10.72 2.16 10.72 0.32C10.72 -1.96 12.28 -3.68 14.72 -4.36C15.36 -4.52 15.44 -4.48 15.52 -4.04L17.52 7.88C17.6 8.32 17.56 8.32 16.96 8.44C16.32 8.56 15.52 8.64 14.72 8.64C7.72 8.64 3.2 4.76 3.2 -0.8C3.2 -3.16 3.6 -6.32 6.92 -10.08C9.32 -12.76 11.16 -14.24 13.04 -15.76C13.44 -16.08 13.52 -16.04 13.6 -15.6ZM17.2 -4.12C17.12 -4.6 17.16 -4.72 17.64 -4.68C20.88 -4.4 23.56 -1.68 23.56 1.84C23.56 4.36 22.04 6.4 19.8 7.52C19.32 7.76 19.24 7.76 19.16 7.28Z"/><path id="g-sol8" d="M15.04 -16.6C14.96 -17.08 15.04 -17.12 15.28 -17.36C15.92 -17.96 16.76 -18.8 17.52 -19.64C20.88 -23.32 22.88 -28.08 22.88 -32.6C22.88 -36.08 21.92 -39.52 20.28 -41.92C19.68 -42.8 18.64 -43.92 18.2 -43.92C17.64 -43.92 16.4 -42.88 15.6 -42C12.64 -38.72 11.68 -33.72 11.68 -29.56C11.68 -27.24 11.96 -24.64 12.24 -23C12.32 -22.52 12.36 -22.44 11.88 -22.04C9.32 -19.92 6.56 -17.48 4.48 -14.92C1.72 -11.48 0 -7.76 0 -3.48C0 3.48 4.76 10.08 14.56 10.08C15.48 10.08 16.52 10 17.32 9.84C17.76 9.76 17.84 9.72 17.92 10.2C18.4 12.88 19 16.36 19 18.24C19 24.16 15 24.88 12.64 24.88C10.48 24.88 9.44 24.24 9.44 23.72C9.44 23.44 9.8 23.32 10.72 23.04C11.96 22.68 13.4 21.6 13.4 19.28C13.4 17.08 12 15.2 9.56 15.2C6.88 15.2 5.28 17.32 5.28 19.8C5.28 22.24 6.64 25.8 11.76 26.28C11.04 26.72 10.64 27.44 10.64 28.36C10.64 28.96 10.8 29.44 11.12 29.84C11.32 30.12 11.4 30.2 10.92 30.4C9.64 30.92 9.12 31.8 9.12 32.76C9.12 34.08 10.08 35.12 12.24 35.12C14.2 35.12 15.88 34.12 15.88 32.28C15.88 31.56 15.72 31.04 15.24 30.52C14.96 30.2 14.88 30.12 15.36 29.88C16.44 29.32 16.84 28.48 16.84 27.76C16.84 26.96 16.44 26.28 15.6 25.92C18.08 25.16 20.76 23.16 20.76 18.32C20.76 16.04 20.04 12.24 19.6 9.76C19.52 9.28 19.56 9.32 20.12 9.08C24.16 7.48 26.84 4.08 26.84 -0.44C26.84 -5.56 23.08 -10.08 17.2 -10.08C16.16 -10.08 16.16 -10.08 16.04 -10.8ZM18.8 -37.72C20.12 -37.72 21.2 -36.64 21.2 -34.44C21.2 -31.68 19.88 -29.12 16.76 -26C16.12 -25.36 15.16 -24.44 14.24 -23.64C13.96 -23.4 13.8 -23.44 13.72 -23.96C13.56 -25 13.48 -26.36 13.48 -27.64C13.48 -33.88 16.36 -37.72 18.8 -37.72ZM14.44 -10.48C14.56 -9.72 14.56 -9.76 13.84 -9.52C10.32 -8.32 8.04 -5.16 8.04 -1.76C8.04 1.84 9.92 4.4 12.64 5.32C12.96 5.44 13.44 5.56 13.72 5.56C14.04 5.56 14.2 5.36 14.2 5.12C14.2 4.84 13.88 4.72 13.6 4.6C11.92 3.88 10.72 2.16 10.72 0.32C10.72 -1.96 12.28 -3.68 14.72 -4.36C15.36 -4.52 15.44 -4.48 15.52 -4.04L17.52 7.88C17.6 8.32 17.56 8.32 16.96 8.44C16.32 8.56 15.52 8.64 14.72 8.64C7.72 8.64 3.2 4.76 3.2 -0.8C3.2 -3.16 3.6 -6.32 6.92 -10.08C9.32 -12.76 11.16 -14.24 13.04 -15.76C13.44 -16.08 13.52 -16.04 13.6 -15.6ZM17.2 -4.12C17.12 -4.6 17.16 -4.72 17.64 -4.68C20.88 -4.4 23.56 -1.68 23.56 1.84C23.56 4.36 22.04 6.4 19.8 7.52C19.32 7.76 19.24 7.76 19.16 7.28ZM14.04 26.28C15 26.28 15.32 26.92 15.32 27.56C15.32 28.24 15.04 28.92 14.36 29.4C14.2 29.52 14.08 29.52 13.76 29.32C12.84 28.6 12.52 28.24 12.52 27.68C12.52 26.8 13.16 26.28 14.04 26.28ZM11.8 30.92C12 30.8 12.12 30.84 12.4 31.04C13.68 32.04 14 32.32 14 32.92C14 33.96 13.24 34.52 12.28 34.52C11.08 34.52 10.68 33.72 10.68 33C10.68 32.36 10.96 31.44 11.8 30.92Z"/><path id="g-fa" d="M10.08 -10.48C3.12 -10.48 0 -5.4 0 -1.56C0 1.64 1.68 4.4 4.92 4.4C7.44 4.4 9.16 2.64 9.16 0.16C9.16 -2.4 7.28 -4 5.32 -4C4.24 -4 3.84 -3.72 3.32 -3.72C2.8 -3.72 2.68 -4.04 2.68 -4.44C2.68 -6.04 5.08 -8.96 9.16 -8.96C13.4 -8.96 15.24 -4.8 15.24 1.48C15.24 5.6 14.36 10.4 11.88 14.24C9.48 17.96 5.36 21.36 0.4 24.2C0.04 24.4 -0.2 24.6 -0.2 24.92C-0.2 25.16 -0.04 25.4 0.32 25.4C0.52 25.4 0.76 25.32 1 25.2C6.32 22.6 11.44 19.56 15.68 15C19.16 11.24 21.24 6.36 21.24 1.12C21.24 -5.84 17 -10.48 10.08 -10.48ZM25.16 -7.2C23.92 -7.2 22.96 -6.24 22.96 -5C22.96 -3.76 23.92 -2.8 25.16 -2.8C26.4 -2.8 27.36 -3.76 27.36 -5C27.36 -6.24 26.4 -7.2 25.16 -7.2ZM25.2 2.84C23.96 2.84 23.04 3.76 23.04 5C23.04 6.24 23.96 7.16 25.2 7.16C26.44 7.16 27.36 6.24 27.36 5C27.36 3.76 26.44 2.84 25.2 2.84Z"/><path id="g-do" d="M9.2 -19.28C9.2 -19.84 8.92 -20.12 8.36 -20.12H8.32C7.76 -20.12 7.48 -19.84 7.48 -19.28V19.28C7.48 19.84 7.76 20.12 8.32 20.12H8.36C8.92 20.12 9.2 19.84 9.2 19.28V1.76C9.2 1.44 9.4 1.48 9.56 1.52C10.6 1.8 12.28 2.84 13.12 7.36C13.24 8 13.48 8.36 13.88 8.36C14.32 8.36 14.52 7.96 14.72 7.28C15.24 5.52 16.16 3.56 19 3.56C21.6 3.56 22.32 6.12 22.32 11.36C22.32 16.6 21.4 18.96 18.08 18.96C17.2 18.96 16.4 18.84 15.76 18.64C15.08 18.44 14.68 18.16 14.68 17.88C14.68 17.68 15.32 17.44 15.76 17.28C16.56 17 17.36 16.2 17.36 14.68C17.36 12.92 16.2 11.92 14.64 11.92C12.92 11.92 11.56 13.08 11.56 15.2C11.56 17.72 13.76 20.24 18.52 20.24C25.08 20.24 27.96 15.64 27.96 11.48C27.96 5.96 24.92 2.12 19.6 2.12C18.44 2.12 17.68 2.32 17.16 2.48C16.96 2.56 16.72 2.6 16.52 2.6C16.36 2.6 16.16 2.56 16 2.44C15.44 2.08 14.56 0.8 14.56 0C14.56 -0.8 15.44 -2.08 16 -2.44C16.16 -2.56 16.36 -2.6 16.52 -2.6C16.72 -2.6 16.96 -2.56 17.16 -2.48C17.68 -2.32 18.44 -2.12 19.6 -2.12C24.92 -2.12 27.96 -5.96 27.96 -11.48C27.96 -15.64 25.08 -20.24 18.52 -20.24C13.76 -20.24 11.56 -17.72 11.56 -15.2C11.56 -13.08 12.92 -11.92 14.64 -11.92C16.2 -11.92 17.36 -12.92 17.36 -14.68C17.36 -16.2 16.56 -17 15.76 -17.28C15.32 -17.44 14.68 -17.68 14.68 -17.88C14.68 -18.16 15.08 -18.44 15.76 -18.64C16.4 -18.84 17.2 -18.96 18.08 -18.96C21.4 -18.96 22.32 -16.6 22.32 -11.36C22.32 -6.12 21.6 -3.56 19 -3.56C16.16 -3.56 15.24 -5.52 14.72 -7.28C14.52 -7.96 14.32 -8.36 13.88 -8.36C13.48 -8.36 13.24 -8 13.12 -7.36C12.28 -2.84 10.6 -1.8 9.56 -1.52C9.4 -1.48 9.2 -1.44 9.2 -1.76ZM0.84 -20.12C0.28 -20.12 0 -19.84 0 -19.28V19.28C0 19.84 0.28 20.12 0.84 20.12H4.28C4.84 20.12 5.12 19.84 5.12 19.28V-19.28C5.12 -19.84 4.84 -20.12 4.28 -20.12Z"/><path id="g-semibreve" d="M8.64 -5C3.32 -5 0 -2.8 0 -0.08C0 2.6 2.28 5 8.24 5C14.8 5 16.88 2.72 16.88 -0.08C16.88 -2.92 12.36 -5 8.64 -5ZM4.44 -2.52C4.88 -3.92 6.36 -4.12 7.6 -4.12C10.36 -4.12 12.56 -1.16 12.56 1.24C12.56 1.52 12.52 1.76 12.48 2C12.28 3 11.72 3.68 10.72 3.92C10.32 4.04 9.88 4.08 9.48 4.08C9.12 4.08 8.8 4.04 8.44 3.92C7.76 3.72 7.12 3.36 6.56 2.88C6.24 2.6 5.96 2.32 5.72 2C4.92 1.08 4.32 -0.28 4.32 -1.56C4.32 -1.88 4.36 -2.2 4.44 -2.52Z"/><path id="g-preta" d="M3.88 5C7.44 5 11.8 1.72 11.8 -1.68C11.8 -3.72 10.2 -5 7.92 -5C3.52 -5 0 -1.76 0 1.68C0 3.76 1.72 5 3.88 5Z"/><path id="g-b" d="M0.48 6.8C0.6 6.96 0.72 7 0.84 7C0.96 7 1.08 6.92 1.08 6.92C2.28 6.24 3.24 5.16 4.24 4.48C7.8 2 9.04 -0.44 9.04 -2.28C9.04 -4.56 7.28 -6 5.44 -6.12C5.16 -6.12 4.88 -6.08 4.6 -6C4.16 -5.88 3.68 -5.72 3.24 -5.44C3 -5.24 2.56 -4.88 2.36 -4.88C2.28 -4.88 2.24 -4.88 2.16 -4.92C1.88 -5.04 1.72 -5.32 1.72 -5.6C1.76 -6.48 2 -16.08 2 -16.88C2 -17.32 1.64 -17.56 1.24 -17.56C0.68 -17.56 0.04 -17.16 0 -16.44C0 -16.44 0.16 6.4 0.48 6.8ZM1.88 3.24C1.88 3.24 1.76 0.84 1.76 -0.76C1.76 -1.4 1.8 -1.88 1.84 -2.04C2 -2.52 3.04 -3.4 3.6 -3.72C3.96 -3.92 4.32 -4 4.64 -4C5.04 -4 5.4 -3.84 5.64 -3.56C6.04 -3.12 6.28 -2.44 6.28 -1.68C6.28 -0.96 6.08 -0.12 5.6 0.72C5.08 1.68 3.92 2.96 2.72 3.72C2.56 3.8 2.44 3.84 2.32 3.84C1.96 3.84 1.88 3.44 1.88 3.24Z"/><path id="g-n" d="M5.64 -7.24C5.56 -7.24 5.52 -7.2 5.48 -7.2C5.48 -7.2 2.92 -6.28 1.88 -6.28C1.64 -6.28 1.48 -6.32 1.48 -6.48V-13.16C1.48 -13.44 1.24 -13.64 1 -13.64H0.48C0.2 -13.64 0 -13.44 0 -13.16V7.44C0 7.68 0.12 7.8 0.32 7.8C0.36 7.8 0.44 7.76 0.48 7.76C0.48 7.76 0.56 7.76 0.6 7.72C1.16 7.48 3.4 6.52 4.56 6.52C4.96 6.52 5.24 6.64 5.24 6.96V12.92C5.24 13.2 5.44 13.4 5.72 13.4H6.24C6.48 13.4 6.72 13.2 6.72 12.92V-7.16C6.72 -7.36 6.56 -7.48 6.4 -7.48C6.36 -7.48 6.28 -7.48 6.24 -7.44ZM1.48 -1.56C1.48 -2.12 3.92 -3.16 4.88 -3.16C5.12 -3.16 5.24 -3.12 5.24 -2.96V1.16C5.24 1.88 2.96 2.8 1.96 2.8C1.68 2.8 1.48 2.72 1.48 2.56Z"/><path id="g-s" d="M9.48 -4.72C9.76 -4.84 9.96 -5.16 9.96 -5.4V-8.24C9.96 -8.44 9.84 -8.56 9.68 -8.56C9.6 -8.56 9.56 -8.56 9.48 -8.52C9.48 -8.52 8.68 -8.2 8.48 -8.16C8.2 -8.16 7.92 -8.36 7.92 -8.68V-13.56C7.92 -13.8 7.68 -14 7.36 -14C6.96 -14 6.72 -13.8 6.72 -13.56V-8.36C6.68 -7.96 6.56 -7.44 6.2 -7.2C5.72 -6.92 4.36 -6.36 3.68 -6.2C3.32 -6.2 3.2 -6.68 3.2 -7V-11.8C3.2 -12.04 2.92 -12.24 2.64 -12.24C2.24 -12.24 2 -12.04 2 -11.8V-6.4C2 -5.84 1.76 -5.44 1.52 -5.32C1.28 -5.2 0.48 -4.88 0.48 -4.88C0.2 -4.8 0 -4.48 0 -4.24V-1.4C0 -1.16 0.12 -1.04 0.32 -1.04C0.36 -1.04 0.44 -1.08 0.48 -1.08C0.48 -1.08 1.08 -1.32 1.36 -1.48C1.4 -1.48 1.44 -1.52 1.48 -1.52C1.76 -1.52 2 -1.12 2 -0.8V3.16C2 3.6 1.8 3.96 1.56 4.08C1.32 4.16 0.48 4.52 0.48 4.52C0.2 4.6 0 4.92 0 5.16V8C0 8.24 0.12 8.36 0.32 8.36C0.36 8.36 0.44 8.32 0.48 8.32C0.48 8.32 1.04 8.08 1.4 7.96C1.44 7.92 1.48 7.92 1.52 7.92C1.8 7.92 2 8.36 2 8.56V13.48C2 13.72 2.24 13.92 2.52 13.92C2.92 13.92 3.2 13.72 3.2 13.48V7.92C3.2 7.4 3.4 7.12 3.6 7.04L6.04 6.04C6.08 6.04 6.16 6 6.2 6C6.52 6 6.72 6.48 6.72 6.72V11.72C6.72 11.96 6.96 12.16 7.24 12.16C7.68 12.16 7.92 11.96 7.92 11.72V6.04C7.92 5.72 8.08 5.24 8.36 5.12C8.64 5 9.48 4.68 9.48 4.68C9.76 4.56 9.96 4.24 9.96 4V1.16C9.96 0.96 9.84 0.84 9.68 0.84C9.6 0.84 9.56 0.84 9.48 0.88L8.44 1.28C8.2 1.28 7.92 1.04 7.92 0.56V-3.16C7.92 -3.44 8.12 -4.2 8.44 -4.32ZM6.72 1.8C6.48 2.6 4.6 3.4 3.68 3.4C3.44 3.4 3.24 3.32 3.2 3.2C3.12 3.04 3.08 2.16 3.08 1.2C3.08 -0.04 3.12 -1.44 3.2 -1.76C3.28 -2.44 5.12 -3.28 6.12 -3.28C6.4 -3.28 6.64 -3.2 6.72 -3.04C6.8 -2.84 6.88 -1.84 6.88 -0.76C6.88 0.32 6.8 1.44 6.72 1.8Z"/><path id="g-x" d="M7.6 1.28C7.16 1.04 5.72 0.24 5.72 -0.04C5.72 -0.6 7.04 -1.2 7.6 -1.4C7.76 -1.4 7.92 -1.36 8.08 -1.36C8.72 -1.36 9.32 -1.52 9.6 -1.76C9.8 -1.96 9.88 -2.56 9.88 -3.2C9.88 -3.88 9.76 -4.6 9.6 -4.8C9.44 -5 8.8 -5.08 8.12 -5.08C7.4 -5.08 6.68 -5 6.48 -4.8C6.32 -4.68 6.28 -3.96 6.28 -3.24C6.08 -2.8 5.44 -1.36 4.96 -1.36C4.4 -1.36 3.76 -2.68 3.6 -3.24C3.6 -3.92 3.48 -4.64 3.28 -4.8C3.12 -5 2.48 -5.08 1.84 -5.08C1.16 -5.08 0.44 -5 0.2 -4.8C0.08 -4.72 0 -4.04 0 -3.32C0 -2.6 0.08 -1.88 0.2 -1.76C0.48 -1.52 1.2 -1.36 1.88 -1.36C2.04 -1.36 2.16 -1.4 2.28 -1.4C2.72 -1.16 4.16 -0.36 4.16 -0.08C4.16 0.44 2.88 1.08 2.32 1.28H1.92C1.2 1.28 0.44 1.36 0.2 1.56C0.08 1.68 0 2.36 0 3.08C0 3.8 0.08 4.52 0.2 4.6C0.48 4.84 1.12 5 1.8 5C2.4 5 3.04 4.88 3.28 4.6C3.52 4.4 3.6 3.72 3.6 3.08C3.6 3.04 3.64 2.96 3.68 2.92C3.92 2.36 4.4 1.24 4.92 1.24C5.44 1.24 6.12 2.52 6.28 3.08C6.28 3.8 6.32 4.48 6.48 4.6C6.76 4.84 7.4 5 8.08 5C8.72 5 9.32 4.88 9.6 4.6C9.8 4.4 9.88 3.8 9.88 3.16C9.88 2.48 9.76 1.76 9.6 1.56C9.4 1.36 8.68 1.28 8 1.28Z"/><path id="g-bb" d="M12.56 -6.04C12.36 -6.04 12.2 -6.04 12 -6C11.52 -5.88 11.08 -5.64 10.68 -5.4C10.4 -5.24 10.08 -4.88 9.72 -4.88C9.64 -4.88 9.56 -4.88 9.52 -4.92C9.24 -5 9.12 -5.28 9.12 -5.6C9.12 -6.44 9.36 -16.08 9.36 -16.84C9.36 -17.28 9 -17.48 8.6 -17.48C8.08 -17.48 7.44 -17.12 7.36 -16.44C7.36 -16.44 7.4 -10.96 7.48 -5.4C6.88 -5.8 6.2 -6.04 5.44 -6.04H5.2C5 -6.04 4.8 -6.04 4.64 -6C4.16 -5.88 3.72 -5.64 3.32 -5.4C3 -5.24 2.72 -4.88 2.36 -4.88C2.28 -4.88 2.24 -4.88 2.16 -4.92C1.88 -5 1.72 -5.28 1.72 -5.6C1.72 -6.44 2 -16.08 2 -16.84C2 -17.28 1.64 -17.48 1.24 -17.48C0.68 -17.48 0.04 -17.12 0 -16.44C0 -16.44 0.2 6.44 0.48 6.8C0.6 6.96 0.72 7 0.84 7C0.96 7 1.08 6.92 1.08 6.92C2.32 6.28 3.32 5.16 4.24 4.48C5.72 3.44 6.84 2.36 7.6 1.4C7.68 4.4 7.76 6.68 7.88 6.8C8 6.96 8.12 7 8.2 7C8.32 7 8.44 6.92 8.44 6.92C9.68 6.28 10.64 5.16 11.56 4.52C15.16 2 16.44 -0.44 16.44 -2.28C16.44 -4.52 14.68 -6 12.8 -6.04ZM5.64 0.72C5.12 1.68 3.96 2.92 2.68 3.72C2.56 3.8 2.4 3.84 2.32 3.84C2 3.84 1.88 3.44 1.88 3.2C1.88 3.2 1.76 0.84 1.76 -0.72C1.76 -1.36 1.8 -1.84 1.84 -2C2 -2.52 3.08 -3.4 3.64 -3.72C4 -3.92 4.36 -4 4.68 -4C5.08 -4 5.4 -3.88 5.64 -3.6C6.04 -3.12 6.28 -2.44 6.28 -1.64C6.28 -0.92 6.08 -0.08 5.64 0.72ZM12.96 0.72C12.48 1.68 11.32 2.92 10.04 3.72C9.88 3.8 9.76 3.84 9.68 3.84C9.36 3.84 9.24 3.44 9.24 3.2C9.24 3.2 9.12 0.44 9.12 -1.08C9.12 -1.52 9.12 -1.88 9.16 -2C9.32 -2.52 10.4 -3.4 11 -3.72C11.36 -3.92 11.72 -4 12.04 -4C12.44 -4 12.76 -3.88 13 -3.6C13.36 -3.12 13.6 -2.44 13.6 -1.64C13.6 -0.92 13.4 -0.12 12.96 0.72Z"/></defs></svg>
+
 <div id="guia" role="dialog" aria-modal="true" aria-labelledby="guiaTitulo" hidden>
   <div class="guia-caixa">
     <div class="guia-topo"><div class="idiomas" role="group" aria-label="Language"><button type="button" data-idioma="pt" aria-label="Português" title="Português" aria-pressed="false">🇧🇷</button><button type="button" data-idioma="en" aria-label="English" title="English" aria-pressed="false">🇺🇸</button><button type="button" data-idioma="es" aria-label="Español" title="Español" aria-pressed="false">🇪🇸</button><button type="button" data-idioma="de" aria-label="Deutsch" title="Deutsch" aria-pressed="false">🇩🇪</button><button type="button" data-idioma="fr" aria-label="Français" title="Français" aria-pressed="false">🇫🇷</button><button type="button" data-idioma="it" aria-label="Italiano" title="Italiano" aria-pressed="false">🇮🇹</button></div><button type="button" id="guiaX">&times;</button></div>
@@ -254,7 +267,9 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
         <div id="tom"></div>
         <div id="armadura"></div>
       </div>
-      <ol id="campo" aria-label="Campo harmônico"></ol>
+      <ol id="campo"></ol>
+      <p id="tituloPauta" aria-live="polite"></p>
+      <svg id="pauta" role="img"></svg>
     </div>
     <div class="acoes">
       <button type="button" id="anterior" data-t="anterior">Anterior</button>
@@ -266,6 +281,10 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
     <summary><span><b data-t="opcoes">Opções de estudo</b><span id="resumo"></span></span>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="corpo-opcoes">
+      <div class="grupo" id="grupo-forma">
+        <span class="rotulo" id="rot-forma" data-t="forma"></span>
+        <div class="seg seg-3" data-grupo="forma" role="group" aria-labelledby="rot-forma"><button type="button" data-valor="acordes" data-t="acordes" aria-pressed="false"></button><button type="button" data-valor="arpejos" data-t="arpejos" aria-pressed="false"></button><button type="button" data-valor="escalas" data-t="escalas" aria-pressed="false"></button></div>
+      </div>
       <div class="grupo" id="grupo-acorde">
         <span class="rotulo" id="rot-acorde" data-t="acorde">Acordes</span>
         <div class="seg seg-2" data-grupo="acorde" role="group" aria-labelledby="rot-acorde"><button type="button" data-valor="triade" data-t="triade" aria-pressed="false">Tríades</button><button type="button" data-valor="tetrade" data-t="tetrade" aria-pressed="false">Tétrades</button></div>
@@ -286,6 +305,10 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
       <div class="grupo" id="grupo-modo">
         <span class="rotulo" id="rot-modo" data-t="modo">Ordem do ciclo</span>
         <div class="seg seg-5" data-grupo="modo" role="group" aria-labelledby="rot-modo"><button type="button" data-valor="quintas" data-t="quintas" aria-pressed="false">Quintas</button><button type="button" data-valor="quartas" data-t="quartas" aria-pressed="false">Quartas</button><button type="button" data-valor="cromaticoAsc" data-t="cromaticoAsc" aria-pressed="false">Crom. ↑</button><button type="button" data-valor="cromaticoDesc" data-t="cromaticoDesc" aria-pressed="false">Crom. ↓</button><button type="button" data-valor="random" data-t="random" aria-pressed="false">Aleatória</button></div>
+      </div>
+      <div class="grupo" id="grupo-instrumento">
+        <label class="rotulo" for="instrumento" data-t="instrumento"></label>
+        <select id="instrumento"></select>
       </div>
     </div>
   </details>
@@ -311,7 +334,10 @@ const el = id => document.getElementById(id);
 const TEXTOS = {
 pt: {
   titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Um tom de cada vez, até completar os 12',
-  opcoes:'Opções de estudo', acorde:'Acordes', triade:'Tríades', tetrade:'Tétrades',
+  opcoes:'Opções de estudo', acorde:"Tipo de acorde", triade:'Tríades', tetrade:'Tétrades',
+  forma:"O que estudar", acordes:"Acordes", arpejos:"Arpejos", escalas:"Escalas", instrumento:"Instrumento da partitura", somReal:"som real: {n}",
+  modos:"Jônio|Dórico|Frígio|Lídio|Mixolídio|Eólio|Lócrio", alterado:"Alterado", dominante:"dominante", menMel:"menor melódica", menHar:"menor harmônica",
+  instrumentos:"Piano / teclado|Flauta|Oboé|Violino|Viola|Violoncelo|Contrabaixo / baixo|Violão / guitarra|Clarinete (Si♭)|Trompete (Si♭)|Sax soprano ou tenor (Si♭)|Sax alto ou barítono (Mi♭)|Trompa (Fá)|Corne inglês (Fá)|Trombone / eufônio|Fagote|Tuba (Dó)",
   tipo:'Tonalidades', maior:'Maiores', menorTom:'Menores',
   menor:'Escala menor', natural:'Natural', harmonica:'Harmônica', melodica:'Melódica',
   inicio:'Tom inicial', sorteado:'Sorteado', escolhido:'Eu escolho', aPartir:'A partir de {n}',
@@ -326,14 +352,17 @@ pt: {
   aviso:'Combinado! Se quiser rever o guia mais tarde, é só tocar neste botão.', entendi:'Entendi',
   guia:[
     ['Um tom de cada vez','<p>Pratique acordes, escalas ou uma música nos <strong>12 tons</strong>.</p><p>O app mostra só a tonalidade atual, com a armadura e o campo harmônico. As próximas ficam escondidas, para você pensar em cada uma quando ela chegar.</p>'],
-    ['Escolha o que estudar','<ul><li><strong>Acordes:</strong> tríades ou tétrades.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li></ul>'],
+    ['Escolha o que estudar','<ul><li><strong>Acordes, arpejos ou escalas</strong>, em tríades, tétrades e modos.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li><li><strong>Instrumento:</strong> a partitura já sai transposta para ele.</li></ul>'],
     ['Com ou sem sorteio','<ul><li><strong>Sorteado:</strong> o app sorteia o tom em que o ciclo começa.</li><li><strong>Eu escolho:</strong> você marca o tom inicial e segue a ordem a partir dele, sem sorteio.</li></ul>'],
-    ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As 12 barras mostram quanto falta.</p><p>Se fechar o app no meio, ele volta de onde você parou.</p>']
+    ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As 12 barras mostram quanto falta.</p><p>Em arpejos e escalas, toque em um grau (I, II, III…) para ver a partitura dele.</p><p>Se fechar o app no meio, ele volta de onde você parou.</p>']
   ]
 },
 en: {
   titulo:'Key Random<b>i</b>zer', sub:'One key at a time, through all 12',
-  opcoes:'Practice options', acorde:'Chords', triade:'Triads', tetrade:'Seventh chords',
+  opcoes:'Practice options', acorde:"Chord type", triade:'Triads', tetrade:'Seventh chords',
+  forma:"What to practice", acordes:"Chords", arpejos:"Arpeggios", escalas:"Scales", instrumento:"Instrument for the sheet music", somReal:"concert pitch: {n}",
+  modos:"Ionian|Dorian|Phrygian|Lydian|Mixolydian|Aeolian|Locrian", alterado:"Altered", dominante:"dominant", menMel:"melodic minor", menHar:"harmonic minor",
+  instrumentos:"Piano / keyboard|Flute|Oboe|Violin|Viola|Cello|Double bass / bass guitar|Guitar|Clarinet (B♭)|Trumpet (B♭)|Soprano or tenor sax (B♭)|Alto or baritone sax (E♭)|French horn (F)|English horn (F)|Trombone / euphonium|Bassoon|Tuba (C)",
   tipo:'Keys', maior:'Major', menorTom:'Minor',
   menor:'Minor scale', natural:'Natural', harmonica:'Harmonic', melodica:'Melodic',
   inicio:'Starting key', sorteado:'Random', escolhido:'I choose', aPartir:'Starting on {n}',
@@ -348,14 +377,17 @@ en: {
   aviso:'Got it! To see the guide again later, just tap this button.', entendi:'OK',
   guia:[
     ['One key at a time','<p>Practice chords, scales or a tune in <strong>all 12 keys</strong>.</p><p>The app shows only the current key, with its key signature and diatonic chords. The next ones stay hidden, so you think about each key when it comes up.</p>'],
-    ['Choose what to practice','<ul><li><strong>Chords:</strong> triads or seventh chords.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li></ul>'],
+    ['Choose what to practice','<ul><li><strong>Chords, arpeggios or scales</strong>, with triads, seventh chords and modes.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li><li><strong>Instrument:</strong> the sheet music is transposed for it.</li></ul>'],
     ['Random or not','<ul><li><strong>Random:</strong> the app picks the key the cycle starts on.</li><li><strong>I choose:</strong> you set the starting key and follow the order from there, with nothing left to chance.</li></ul>'],
-    ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The 12 bars show how far you have come.</p><p>If you close the app midway, it picks up where you left off.</p>']
+    ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The 12 bars show how far you have come.</p><p>In arpeggios and scales, tap a degree (I, II, III…) to see its sheet music.</p><p>If you close the app midway, it picks up where you left off.</p>']
   ]
 },
 es: {
   titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Un tono a la vez, hasta completar los 12',
-  opcoes:'Opciones de estudio', acorde:'Acordes', triade:'Tríadas', tetrade:'Tétradas',
+  opcoes:'Opciones de estudio', acorde:"Tipo de acorde", triade:'Tríadas', tetrade:'Tétradas',
+  forma:"Qué estudiar", acordes:"Acordes", arpejos:"Arpegios", escalas:"Escalas", instrumento:"Instrumento de la partitura", somReal:"sonido real: {n}",
+  modos:"Jónico|Dórico|Frigio|Lidio|Mixolidio|Eólico|Locrio", alterado:"Alterado", dominante:"dominante", menMel:"menor melódica", menHar:"menor armónica",
+  instrumentos:"Piano / teclado|Flauta|Oboe|Violín|Viola|Violonchelo|Contrabajo / bajo|Guitarra|Clarinete (Si♭)|Trompeta (Si♭)|Saxo soprano o tenor (Si♭)|Saxo alto o barítono (Mi♭)|Trompa (Fa)|Corno inglés (Fa)|Trombón / bombardino|Fagot|Tuba (Do)",
   tipo:'Tonalidades', maior:'Mayores', menorTom:'Menores',
   menor:'Escala menor', natural:'Natural', harmonica:'Armónica', melodica:'Melódica',
   inicio:'Tono inicial', sorteado:'Al azar', escolhido:'Yo elijo', aPartir:'Desde {n}',
@@ -370,14 +402,17 @@ es: {
   aviso:'¡Listo! Si quieres volver a ver la guía más tarde, solo toca este botón.', entendi:'Entendido',
   guia:[
     ['Un tono a la vez','<p>Practica acordes, escalas o una canción en los <strong>12 tonos</strong>.</p><p>La app muestra solo la tonalidad actual, con su armadura y su campo armónico. Las siguientes quedan ocultas, para que pienses en cada una cuando llegue.</p>'],
-    ['Elige qué estudiar','<ul><li><strong>Acordes:</strong> tríadas o tétradas.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li></ul>'],
+    ['Elige qué estudiar','<ul><li><strong>Acordes, arpegios o escalas</strong>, con tríadas, tétradas y modos.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li><li><strong>Instrumento:</strong> la partitura ya sale transportada para él.</li></ul>'],
     ['Con o sin sorteo','<ul><li><strong>Al azar:</strong> la app sortea el tono en el que empieza el ciclo.</li><li><strong>Yo elijo:</strong> marcas el tono inicial y sigues el orden desde ahí, sin sorteo.</li></ul>'],
-    ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las 12 barras muestran cuánto falta.</p><p>Si cierras la app a mitad del ciclo, vuelve a donde lo dejaste.</p>']
+    ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las 12 barras muestran cuánto falta.</p><p>En arpegios y escalas, toca un grado (I, II, III…) para ver su partitura.</p><p>Si cierras la app a mitad del ciclo, vuelve a donde lo dejaste.</p>']
   ]
 },
 de: {
   titulo:'Tonarten-Tra<b>i</b>ner', sub:'Eine Tonart nach der anderen, durch alle 12',
-  opcoes:'Übe-Optionen', acorde:'Akkorde', triade:'Dreiklänge', tetrade:'Vierklänge',
+  opcoes:'Übe-Optionen', acorde:"Akkordtyp", triade:'Dreiklänge', tetrade:'Vierklänge',
+  forma:"Was üben?", acordes:"Akkorde", arpejos:"Arpeggien", escalas:"Tonleitern", instrumento:"Instrument für die Noten", somReal:"klingend: {n}",
+  modos:"Ionisch|Dorisch|Phrygisch|Lydisch|Mixolydisch|Äolisch|Lokrisch", alterado:"Alteriert", dominante:"dominant", menMel:"melodisch Moll", menHar:"harmonisch Moll",
+  instrumentos:"Klavier / Keyboard|Flöte|Oboe|Violine|Bratsche|Cello|Kontrabass / E-Bass|Gitarre|Klarinette (B)|Trompete (B)|Sopran- oder Tenorsax (B)|Alt- oder Baritonsax (Es)|Horn (F)|Englischhorn (F)|Posaune / Euphonium|Fagott|Tuba (C)",
   tipo:'Tonarten', maior:'Dur', menorTom:'Moll',
   menor:'Molltonleiter', natural:'Natürlich', harmonica:'Harmonisch', melodica:'Melodisch',
   inicio:'Starttonart', sorteado:'Zufällig', escolhido:'Selbst wählen', aPartir:'Ab {n}',
@@ -392,14 +427,17 @@ de: {
   aviso:'Alles klar! Wenn du die Anleitung später noch einmal sehen möchtest, tippe einfach auf diesen Button.', entendi:'Verstanden',
   guia:[
     ['Eine Tonart nach der anderen','<p>Übe Akkorde, Tonleitern oder ein Stück in <strong>allen 12 Tonarten</strong>.</p><p>Die App zeigt nur die aktuelle Tonart mit Vorzeichen und leitereigenen Akkorden. Die nächsten bleiben verborgen, damit du an jede erst denkst, wenn sie dran ist.</p><p>Notennamen international: <strong>B</strong> = H, <strong>Bb</strong> = B.</p>'],
-    ['Wähle, was du übst','<ul><li><strong>Akkorde:</strong> Dreiklänge oder Vierklänge.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li></ul>'],
+    ['Wähle, was du übst','<ul><li><strong>Akkorde, Arpeggien oder Tonleitern</strong> mit Dreiklängen, Vierklängen und Modi.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li><li><strong>Instrument:</strong> Die Noten werden passend transponiert.</li></ul>'],
     ['Mit oder ohne Zufall','<ul><li><strong>Zufällig:</strong> Die App lost aus, mit welcher Tonart der Zyklus beginnt.</li><li><strong>Selbst wählen:</strong> Du legst die Starttonart fest und folgst von dort der Reihenfolge, ohne Auslosung.</li></ul>'],
-    ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die 12 Balken zeigen, wie weit du bist.</p><p>Wenn du die App zwischendurch schließt, geht es später an derselben Stelle weiter.</p>']
+    ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die 12 Balken zeigen, wie weit du bist.</p><p>Bei Arpeggien und Tonleitern tippst du auf eine Stufe (I, II, III…), um ihre Noten zu sehen.</p><p>Wenn du die App zwischendurch schließt, geht es später an derselben Stelle weiter.</p>']
   ]
 },
 fr: {
   titulo:'T<b>i</b>rage de Tonalités', sub:"Une tonalité à la fois, jusqu'aux 12",
-  opcoes:'Options de travail', acorde:'Accords', triade:'Triades', tetrade:'Tétrades',
+  opcoes:'Options de travail', acorde:"Type d'accord", triade:'Triades', tetrade:'Tétrades',
+  forma:"Que travailler ?", acordes:"Accords", arpejos:"Arpèges", escalas:"Gammes", instrumento:"Instrument de la partition", somReal:"son réel : {n}",
+  modos:"Ionien|Dorien|Phrygien|Lydien|Mixolydien|Éolien|Locrien", alterado:"Altéré", dominante:"dominant", menMel:"mineur mélodique", menHar:"mineur harmonique",
+  instrumentos:"Piano / clavier|Flûte|Hautbois|Violon|Alto|Violoncelle|Contrebasse / basse|Guitare|Clarinette (Si♭)|Trompette (Si♭)|Sax soprano ou ténor (Si♭)|Sax alto ou baryton (Mi♭)|Cor (Fa)|Cor anglais (Fa)|Trombone / euphonium|Basson|Tuba (Ut)",
   tipo:'Tonalités', maior:'Majeures', menorTom:'Mineures',
   menor:'Gamme mineure', natural:'Naturelle', harmonica:'Harmonique', melodica:'Mélodique',
   inicio:'Tonalité de départ', sorteado:'Au hasard', escolhido:'Je choisis', aPartir:'À partir de {n}',
@@ -414,14 +452,17 @@ fr: {
   aviso:"C'est noté ! Pour revoir le guide plus tard, il suffit de toucher ce bouton.", entendi:'Compris',
   guia:[
     ['Une tonalité à la fois',"<p>Travaillez des accords, des gammes ou un morceau dans les <strong>12 tonalités</strong>.</p><p>L'app n'affiche que la tonalité en cours, avec son armure et les accords de sa gamme. Les suivantes restent cachées, pour que vous pensiez à chacune au moment où elle arrive.</p>"],
-    ['Choisissez quoi travailler','<ul><li><strong>Accords :</strong> triades ou tétrades.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li></ul>'],
+    ['Choisissez quoi travailler','<ul><li><strong>Accords, arpèges ou gammes</strong>, avec triades, tétrades et modes.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li><li><strong>Instrument :</strong> la partition est transposée pour lui.</li></ul>'],
     ['Avec ou sans tirage',"<ul><li><strong>Au hasard :</strong> l'app tire au sort la tonalité de départ.</li><li><strong>Je choisis :</strong> vous fixez la tonalité de départ et suivez l'ordre à partir de là, sans tirage.</li></ul>"],
-    ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les 12 barres montrent où vous en êtes.</p><p>Si vous fermez l'app en cours de cycle, elle reprend là où vous en étiez.</p>"]
+    ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les 12 barres montrent où vous en êtes.</p><p>Pour les arpèges et les gammes, touchez un degré (I, II, III…) pour voir sa partition.</p><p>Si vous fermez l'app en cours de cycle, elle reprend là où vous en étiez.</p>"]
   ]
 },
 it: {
   titulo:'Sortegg<b>i</b>o di Tonalità', sub:'Una tonalità alla volta, fino a completare le 12',
-  opcoes:'Opzioni di studio', acorde:'Accordi', triade:'Triadi', tetrade:'Quadriadi',
+  opcoes:'Opzioni di studio', acorde:"Tipo di accordo", triade:'Triadi', tetrade:'Quadriadi',
+  forma:"Cosa studiare", acordes:"Accordi", arpejos:"Arpeggi", escalas:"Scale", instrumento:"Strumento della partitura", somReal:"suono reale: {n}",
+  modos:"Ionico|Dorico|Frigio|Lidio|Misolidio|Eolio|Locrio", alterado:"Alterato", dominante:"dominante", menMel:"minore melodica", menHar:"minore armonica",
+  instrumentos:"Pianoforte / tastiera|Flauto|Oboe|Violino|Viola|Violoncello|Contrabbasso / basso|Chitarra|Clarinetto (Si♭)|Tromba (Si♭)|Sax soprano o tenore (Si♭)|Sax contralto o baritono (Mi♭)|Corno (Fa)|Corno inglese (Fa)|Trombone / eufonio|Fagotto|Tuba (Do)",
   tipo:'Tonalità', maior:'Maggiori', menorTom:'Minori',
   menor:'Scala minore', natural:'Naturale', harmonica:'Armonica', melodica:'Melodica',
   inicio:'Tonalità iniziale', sorteado:'A caso', escolhido:'Scelgo io', aPartir:'A partire da {n}',
@@ -436,9 +477,9 @@ it: {
   aviso:'Va bene! Se vuoi rivedere la guida più tardi, tocca questo pulsante.', entendi:'Ho capito',
   guia:[
     ['Una tonalità alla volta',"<p>Studia accordi, scale o un brano in tutte le <strong>12 tonalità</strong>.</p><p>L'app mostra solo la tonalità attuale, con l'armatura di chiave e gli accordi della scala. Le successive restano nascoste, così pensi a ognuna quando arriva.</p>"],
-    ['Scegli cosa studiare','<ul><li><strong>Accordi:</strong> triadi o quadriadi.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li></ul>'],
+    ['Scegli cosa studiare','<ul><li><strong>Accordi, arpeggi o scale</strong>, con triadi, quadriadi e modi.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li><li><strong>Strumento:</strong> la partitura è già trasposta.</li></ul>'],
     ['Con o senza sorteggio',"<ul><li><strong>A caso:</strong> l'app sorteggia la tonalità da cui parte il ciclo.</li><li><strong>Scelgo io:</strong> imposti la tonalità iniziale e segui l'ordine da lì, senza sorteggio.</li></ul>"],
-    ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le 12 barre mostrano a che punto sei.</p><p>Se chiudi l'app a metà ciclo, riprende da dove eri rimasto.</p>"]
+    ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le 12 barre mostrano a che punto sei.</p><p>In arpeggi e scale, tocca un grado (I, II, III…) per vederne la partitura.</p><p>Se chiudi l'app a metà ciclo, riprende da dove eri rimasto.</p>"]
   ]
 }
 };
@@ -460,7 +501,14 @@ const armaduras = {
   "Ebm":-6, "Bbm":-5, "Fm":-4, "Cm":-3, "Gm":-2, "Dm":-1
 };
 
-const escolha = { acorde:"tetrade", tipo:"maior", menor:"natural", inicio:"sorteado", tom:0, modo:"quintas" };
+const escolha = { forma:"acordes", acorde:"tetrade", tipo:"maior", menor:"natural", inicio:"sorteado", tom:0, modo:"quintas", instrumento:"piano", grau:0 };
+
+// Clave, semitons entre o som real e o escrito, e nota escrita mais grave a usar (MIDI)
+const INSTRUMENTOS = {
+  piano:["sol",0,60], flauta:["sol",0,60], oboe:["sol",0,60], violino:["sol",0,55], viola:["do",0,48], cello:["fa",0,36],
+  baixo:["fa",0,40], violao:["sol8",0,52], clarinete:["sol",2,52], trompete:["sol",2,54], saxSib:["sol",2,58], saxMib:["sol",9,58],
+  trompa:["sol",7,55], corne:["sol",7,59], trombone:["fa",0,40], fagote:["fa",0,36], tuba:["fa",0,34]
+};
 let tipoAcorde, menorModo, modo;
 let listaAtual=[];
 let ordemAtual=[];
@@ -483,23 +531,34 @@ function aplicar(){
   modo=escolha.modo;
   listaAtual=(escolha.tipo==="maior"?ciclo:cicloMenor).slice();
   el("grupo-menor").hidden = escolha.tipo==="maior";
+  el("grupo-acorde").hidden = escolha.forma==="escalas";
 
   // O tom inicial é guardado como nota (0 = C), para valer em maior e em menor
   el("tons").hidden = escolha.inicio!=="escolhido";
-  el("tons").innerHTML=cromatica().map(t=>"<button type='button' data-tom='"+semitomDe(t)+"' aria-pressed='"+(semitomDe(t)===escolha.tom)+"'>"+t+"</button>").join("");
+  el("tons").innerHTML=cromatica().sort((a,b)=>semitomDe(escrito(a))-semitomDe(escrito(b))).map(t=>"<button type='button' data-tom='"+semitomDe(t)+"' aria-pressed='"+(semitomDe(t)===escolha.tom)+"'>"+escrito(t)+"</button>").join("");
 
   let nomes=[];
   document.querySelectorAll("[data-grupo]").forEach(g=>g.querySelectorAll("button").forEach(b=>{
     let grupo=g.dataset.grupo, sim=b.dataset.valor===escolha[grupo];
     b.setAttribute("aria-pressed",String(sim));
-    if(sim && grupo!=="inicio" && !(grupo==="menor"&&escolha.tipo==="maior")) nomes.push(b.textContent);
+    if(sim && grupo!=="inicio" && !(grupo==="menor"&&escolha.tipo==="maior") && !(grupo==="acorde"&&escolha.forma==="escalas")) nomes.push(b.textContent);
   }));
-  if(escolha.inicio==="escolhido") nomes.push(T("aPartir",{n:tomEscolhido()}));
+  if(escolha.inicio==="escolhido") nomes.push(T("aPartir",{n:escrito(tomEscolhido())}));
+  let ids=Object.keys(INSTRUMENTOS), rotulos=T("instrumentos").split("|");
+  el("instrumento").innerHTML=ids.map((k,i)=>"<option value='"+k+"'>"+rotulos[i]+"</option>").join("");
+  el("instrumento").value=escolha.instrumento;
+  if(escolha.instrumento!=="piano") nomes.push(rotulos[ids.indexOf(escolha.instrumento)]);
   el("resumo").textContent=nomes.join(" • ");
 }
 
 function cromatica(){ return listaAtual.slice().sort((a,b)=>semitomDe(a)-semitomDe(b)); }
 function tomEscolhido(){ return listaAtual.find(t=>semitomDe(t)===escolha.tom); }
+
+// Por dentro tudo é som real; na tela tudo aparece como o instrumento lê
+function escrito(t){
+  let n=(semitomDe(t)+INSTRUMENTOS[escolha.instrumento][1])%12;
+  return listaAtual.find(x=>semitomDe(x)===n);
+}
 
 function escolher(grupo, valor){
   if(escolha[grupo]===valor) return;
@@ -507,7 +566,7 @@ function escolher(grupo, valor){
   aplicar();
   if(grupo==="tipo") iniciar();
   // Outros tons, outro início ou outra ordem recomeçam o ciclo; acorde e escala mudam na hora
-  if(grupo!=="acorde"&&grupo!=="menor") ordemAtual=[];
+  if(["tipo","modo","inicio","tom"].includes(grupo)) ordemAtual=[];
   desenhar();
   guardar();
 }
@@ -631,6 +690,106 @@ function mudarTela(){
   scrollTo(0,0);
 }
 
+const LETRA=n=>letras.indexOf(n[0]);
+const ACIDENTE=n=>n.slice(1).split("").reduce((x,c)=>x+(c==="#"?1:-1),0);
+const SIMBOLO={"-2":"bb","-1":"b",0:"n",1:"s",2:"x"};
+const LARGURA={bb:16.4,b:9,n:6.7,s:10,x:9.9};
+// Primeira linha da pauta em graus diatônicos (C0 = 0), linha de referência da clave e deslocamento da armadura
+const CLAVES={ sol:[30,30,0], sol8:[30,30,0], fa:[18,10,-14], do:[24,20,-7] };
+const ORDEM_SUST=[38,35,39,36,33,37,34], ORDEM_BEM=[34,37,33,36,32,35,31];
+
+function notasDaEscala(t){
+  return escala(t, escolha.tipo==="maior" ? [0,2,4,5,7,9,11] :
+    {natural:[0,2,3,5,7,8,10],harmonica:[0,2,3,5,7,8,11],melodica:[0,2,3,5,7,9,11]}[menorModo]);
+}
+
+// Empilha as notas para cima, a primeira na oitava mais grave que não passe de "minimo"
+function subir(nomes,minimo){
+  let midi=(n,o)=>12*(o+1)+semitons[n[0]]+ACIDENTE(n), o=0;
+  while(midi(nomes[0],o)<minimo) o++;
+  let antes=-1;
+  return nomes.map(n=>{
+    let g=o*7+LETRA(n);
+    if(g<=antes){ g+=7; o++; }
+    antes=g;
+    return {nome:n,grau:g};
+  });
+}
+
+// colunas: lista de acordes (cada um, uma lista de notas); rotulos: texto sob cada coluna
+function desenharPauta(t,colunas,rotulos,cabeca){
+  let [clave,,minimo]=INSTRUMENTOS[escolha.instrumento];
+  let [base,ref,desl]=CLAVES[clave], y=g=>40-(g-base)*5;
+  let use=(id,x,yy)=>"<use href='#g-"+id+"' x='"+x.toFixed(1)+"' y='"+yy+"'/>";
+  let L=340, svg="", linhas="";
+  for(let i=0;i<5;i++) linhas+="M0 "+i*10+"H"+L;
+  linhas+="M.5 0V40M"+(L-.5)+" 0V40";
+  svg+=use(clave,6,ref);
+
+  let arm=armaduras[t], x=39, naArmadura={};
+  (arm>0?ORDEM_SUST:ORDEM_BEM).slice(0,Math.abs(arm)).forEach(g=>{
+    svg+=use(arm>0?"s":"b",x,y(g+desl));
+    naArmadura[g%7]=Math.sign(arm);
+    x+=arm>0?9.6:8.6;
+  });
+  x+=6;
+
+  let passo=(L-6-x)/colunas.length, meia=cabeca==="semibreve"?8.45:5.9;
+  let fundo=clave==="sol8"?67:clave==="fa"?42:clave==="do"?42:58, topo=clave.startsWith("sol")?-15:-3;
+  // Altura fixa por instrumento, para a tela não pular de um tom para o outro
+  let alt=n=>12*Math.floor(n/7)+12+semitons[letras[n%7]], g0=0;
+  while(alt(g0)<minimo) g0++;
+  fundo=Math.max(fundo,y(g0-1)+8); topo=Math.min(topo,y(g0+14)-15);
+  if(cabeca==="semibreve"){ fundo=Math.max(58,fundo); topo=Math.min(-15,topo); }
+
+  colunas.forEach((notas,i)=>{
+    let cx=x+passo*(i+.5)+3;
+    notas.forEach(n=>{
+      let yy=y(n.grau), ac=ACIDENTE(n.nome);
+      for(let l=50;l<=yy;l+=10) linhas+="M"+(cx-meia-4).toFixed(1)+" "+l+"h"+(2*meia+8);
+      for(let l=-10;l>=yy;l-=10) linhas+="M"+(cx-meia-4).toFixed(1)+" "+l+"h"+(2*meia+8);
+      svg+=use(cabeca,cx-meia,yy);
+      if(ac!==(naArmadura[n.grau%7]||0)) svg+=use(SIMBOLO[ac],cx-meia-LARGURA[SIMBOLO[ac]]-1.8,yy);
+    });
+    svg+="<text x='"+cx.toFixed(1)+"' y='"+(fundo+13)+"'>"+rotulos[i]+"</text>";
+  });
+
+  let p=el("pauta");
+  p.setAttribute("viewBox","0 "+topo+" "+L+" "+(fundo+18-topo));
+  p.setAttribute("aria-label",rotulos.join(", "));
+  p.innerHTML="<path class='linhas' fill='none' d='"+linhas+"'/><g fill='currentColor'>"+svg+"</g>";
+}
+
+function nomeDoModo(i){
+  let m=T("modos").split("|"), desde={maior:0,natural:5}[escolha.tipo==="maior"?"maior":menorModo];
+  if(desde!==undefined) return m[(i+desde)%7];
+  return (menorModo==="melodica"
+    ? [T("menMel"),m[1]+" ♭2",m[3]+" ♯5",m[3]+" ♭7",m[4]+" ♭13",m[6]+" ♮2",T("alterado")]
+    : [T("menHar"),m[6]+" ♮6",m[0]+" ♯5",m[1]+" ♯4",m[2]+" "+T("dominante"),m[3]+" ♯2",T("alterado")+" ♭♭7"])[i];
+}
+
+// Acordes: o campo inteiro na pauta. Arpejos e escalas: o grau tocado na grade
+function desenharCampo(t){
+  let cifras=campo(t), notas=notasDaEscala(t), g=escolha.grau, minimo=INSTRUMENTOS[escolha.instrumento][2];
+  let quebra=a=>a.replace("(","<wbr>("), pula=tipoAcorde==="triade"?[0,2,4]:[0,2,4,6];
+  let empilha=i=>pula.map(k=>notas[(i+k)%7]);
+
+  if(escolha.forma==="acordes"){
+    el("campo").innerHTML=cifras.map((a,i)=>"<li><small>"+GRAUS[i]+"</small><span>"+quebra(a)+"</span></li>").join("");
+    el("tituloPauta").textContent="";
+    let clave=INSTRUMENTOS[escolha.instrumento][0], grave=clave==="fa"?41:clave==="do"?48:58;
+    desenharPauta(t,notas.map((_,i)=>subir(empilha(i),grave)),GRAUS,"semibreve");
+    return;
+  }
+
+  let escalas=escolha.forma==="escalas";
+  el("campo").innerHTML=cifras.map((a,i)=>"<li class='grau'><button type='button' data-grau='"+i+"' aria-pressed='"+(i===g)+"'><small>"+GRAUS[i]+"</small><span>"+(escalas?notas[i]:quebra(a))+"</span></button></li>").join("");
+  el("tituloPauta").innerHTML=escalas ? notas[g]+" "+nomeDoModo(g)+" <small>• "+cifras[g]+"</small>" : cifras[g];
+  let linha=escalas ? notas.map((_,k)=>notas[(g+k)%7]) : empilha(g);
+  linha=linha.concat(linha[0]);
+  desenharPauta(t,subir(linha,minimo).map(n=>[n]),linha,"preta");
+}
+
 const GRAUS=["I","II","III","IV","V","VI","VII"];
 
 // Mostra só a tonalidade atual: as próximas ficam escondidas de propósito
@@ -642,12 +801,12 @@ function desenhar(){
     escolha.inicio==="escolhido" ? (tem?"recomecar":"comecar") : (tem?"novaOrdem":"sortear"));
   if(!tem){ el("opcoes").open=true; return; }
 
-  let t=ordemAtual[posicao];
+  let real=ordemAtual[posicao], t=escrito(real);
   el("progresso").innerHTML=ordemAtual.map((_,i)=>"<i class='"+(i<posicao?"feita":i===posicao?"atual":"")+"'></i>").join("");
   el("posicao").textContent=T("posicao",{c:posicao+1,t:ordemAtual.length})+(ultima?" • "+T("ultima"):"");
   el("tom").textContent=t;
-  el("armadura").textContent=textoArmadura(t);
-  el("campo").innerHTML=campo(t).map((a,i)=>"<li><small>"+GRAUS[i]+"</small><span>"+a.replace("(","<wbr>(")+"</span></li>").join("");
+  el("armadura").textContent=textoArmadura(t)+(INSTRUMENTOS[escolha.instrumento][1]?" • "+T("somReal",{n:real}):"");
+  desenharCampo(t);
   el("anterior").disabled=posicao===0;
   el("nova").hidden=ultima;
   el("nova").textContent=T(escolha.inicio==="escolhido"?"recomecar":"outraOrdem");
@@ -661,6 +820,15 @@ el("principal").addEventListener("click",()=>
   ordemAtual.length===0||posicao===ordemAtual.length-1 ? comecar() : andar(1));
 el("anterior").addEventListener("click",()=>andar(-1));
 el("nova").addEventListener("click",comecar);
+
+el("campo").addEventListener("click",e=>{
+  let b=e.target.closest("button");
+  if(!b) return;
+  let n=Number(b.dataset.grau);
+  escolher("grau",n);
+  el("campo").querySelector("[data-grau='"+n+"']").focus({preventScroll:true});
+});
+el("instrumento").addEventListener("change",e=>escolher("instrumento",e.target.value));
 
 el("tons").addEventListener("click",e=>{
   let b=e.target.closest("button");
@@ -697,6 +865,8 @@ function trocarIdioma(novo){
     if(document.querySelector('[data-grupo="'+g+'"] [data-valor="'+String(s.escolha[g]).replace(/[^A-Za-z]/g,"")+'"]')) escolha[g]=s.escolha[g];
   });
   if(s&&s.escolha&&Number.isInteger(s.escolha.tom)&&s.escolha.tom>=0&&s.escolha.tom<12) escolha.tom=s.escolha.tom;
+  if(s&&s.escolha&&INSTRUMENTOS.hasOwnProperty(s.escolha.instrumento)) escolha.instrumento=s.escolha.instrumento;
+  if(s&&s.escolha&&[0,1,2,3,4,5,6].includes(s.escolha.grau)) escolha.grau=s.escolha.grau;
   aplicar();
   let valida=a=>Array.isArray(a)&&a.every(t=>listaAtual.includes(t))&&new Set(a).size===a.length;
   if(s&&valida(s.restantes)) embaralhadas=s.restantes; else iniciar();
