@@ -113,7 +113,12 @@ dialog .seg button[aria-pressed="true"] { background: rgba(59, 130, 246, 0.25); 
 #edNotas .ordem { color: var(--laranja); font-weight: 700; }
 dialog .principal { background: var(--primary); color: #fff; }
 dialog .principal + button, #envioCopiar + form button { margin-top: 8px; }
-#envioNome { font-weight: 600; margin: 14px 0 6px; overflow-wrap: anywhere; }
+#envioLista { max-height: 42vh; overflow-y: auto; margin-bottom: 12px; border: 1px solid var(--card-light); border-radius: 10px; background: var(--bg); }
+#envioLista label { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 8px 12px; cursor: pointer; overflow-wrap: anywhere; }
+#envioLista label + label { border-top: 1px solid var(--linha); }
+#envioLista .todas { font-weight: 600; color: var(--azul); }
+#envioLista input { flex: none; width: 20px; height: 20px; accent-color: var(--primary); }
+#envio button:disabled { opacity: 0.4; cursor: default; }
 #envio .rotulo { line-height: 1.45; }
 #entrada textarea { width: 100%; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-light); border-radius: 10px; resize: vertical; }
 #entradaLista { list-style: none; max-height: 45vh; overflow-y: auto; }
@@ -402,8 +407,7 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
 
 <dialog id="envio" aria-labelledby="envioTitulo">
   <h2 id="envioTitulo" data-t="compartilhar"></h2>
-  <div class="seg seg-2" id="envioQuais" role="group" aria-labelledby="envioTitulo"><button type="button" data-quais="esta" data-t="compEsta"></button><button type="button" data-quais="todas"></button></div>
-  <p id="envioNome"></p>
+  <div id="envioLista" role="group" aria-labelledby="envioTitulo"></div>
   <p class="rotulo" data-t="compAjuda"></p>
   <button type="button" id="envioEnviar" class="principal" data-t="enviar"></button>
   <button type="button" id="envioCopiar"></button>
@@ -435,7 +439,7 @@ const el = id => document.getElementById(id);
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
-  edOrdem:"Ordem das notas", edEscala:"Escala", edSerie:"Série", edAjudaSerie:"Toque nas notas na ordem da série. Pode começar por qualquer uma: o app transpõe para os 12 tons.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversão|retrógrado da inversão", compartilhar:"Compartilhar", importar:"Importar", compAjuda:"Quem abrir o link pode adicionar a coleção ao próprio app. Guarde o link também como cópia de segurança.", compEsta:"Só esta", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar coleções", impAjuda:"Cole aqui o link que você recebeu ou guardou.", impAdicionar:"Adicionar", impErro:"Não achei nenhuma coleção nesse texto. Confira se o link está inteiro.", impRecebidas:"Coleções recebidas", impJaTem:"você já tem",
+  edOrdem:"Ordem das notas", edEscala:"Escala", edSerie:"Série", edAjudaSerie:"Toque nas notas na ordem da série. Pode começar por qualquer uma: o app transpõe para os 12 tons.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversão|retrógrado da inversão", compartilhar:"Compartilhar", importar:"Importar", compAjuda:"Quem abrir o link pode adicionar a coleção ao próprio app. Guarde o link também como cópia de segurança.", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar coleções", impAjuda:"Cole aqui o link que você recebeu ou guardou.", impAdicionar:"Adicionar", impErro:"Não achei nenhuma coleção nesse texto. Confira se o link está inteiro.", impRecebidas:"Coleções recebidas", impJaTem:"você já tem",
   minhas:"Minhas coleções", suaColecao:"Sua coleção de notas", novaColecao:"+ Nova coleção", editarColecao:"Editar", semColecao:"Você ainda não criou nenhuma. Monte uma e ela aparece aqui.", edNova:"Nova coleção", edEditar:"Editar coleção", edNome:"Nome", edAjuda:"Marque as notas a partir de C. O app transpõe para os 12 tons.", edSalvar:"Salvar", edApagar:"Apagar coleção", edConfirma:"Toque de novo para apagar", edCancelar:"Cancelar", edPoucas:"Marque pelo menos mais uma nota.", edRepetido:"Já existe uma coleção com esse nome.", edPadrao:"Coleção {n}",
   voltarOpcoes:"Voltar às opções", continuar:"Continuar",
   titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Um tom de cada vez, até completar os 12',
@@ -467,7 +471,7 @@ pt: {
   ]
 },
 en: {
-  edOrdem:"Note order", edEscala:"Scale", edSerie:"Row", edAjudaSerie:"Tap the notes in the order of the row. You can start on any note: the app transposes it to all 12 keys.", edQuantas:"Selected notes: {n}", formas:"prime|retrograde|inversion|retrograde inversion", compartilhar:"Share", importar:"Import", compAjuda:"Anyone who opens the link can add the collection to their own app. You can also keep the link as a backup.", compEsta:"Only this one", compTodas:"All ({n})", enviar:"Send", impTitulo:"Import collections", impAjuda:"Paste the link you received or saved.", impAdicionar:"Add", impErro:"No collection found in this text. Check that the link is complete.", impRecebidas:"Collections received", impJaTem:"you already have it",
+  edOrdem:"Note order", edEscala:"Scale", edSerie:"Row", edAjudaSerie:"Tap the notes in the order of the row. You can start on any note: the app transposes it to all 12 keys.", edQuantas:"Selected notes: {n}", formas:"prime|retrograde|inversion|retrograde inversion", compartilhar:"Share", importar:"Import", compAjuda:"Anyone who opens the link can add the collection to their own app. You can also keep the link as a backup.", compTodas:"All ({n})", enviar:"Send", impTitulo:"Import collections", impAjuda:"Paste the link you received or saved.", impAdicionar:"Add", impErro:"No collection found in this text. Check that the link is complete.", impRecebidas:"Collections received", impJaTem:"you already have it",
   minhas:"My collections", suaColecao:"Your note collection", novaColecao:"+ New collection", editarColecao:"Edit", semColecao:"You have not created any yet. Build one and it will show up here.", edNova:"New collection", edEditar:"Edit collection", edNome:"Name", edAjuda:"Select the notes starting on C. The app transposes them to all 12 keys.", edSalvar:"Save", edApagar:"Delete collection", edConfirma:"Tap again to delete", edCancelar:"Cancel", edPoucas:"Select at least one more note.", edRepetido:"A collection with this name already exists.", edPadrao:"Collection {n}",
   voltarOpcoes:"Back to options", continuar:"Continue",
   titulo:'Key Random<b>i</b>zer', sub:'One key at a time, through all 12',
@@ -499,7 +503,7 @@ en: {
   ]
 },
 es: {
-  edOrdem:"Orden de las notas", edEscala:"Escala", edSerie:"Serie", edAjudaSerie:"Toca las notas en el orden de la serie. Puedes empezar por cualquiera: la app la transporta a los 12 tonos.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversión|retrógrado de la inversión", compartilhar:"Compartir", importar:"Importar", compAjuda:"Quien abra el enlace puede añadir la colección a su propia app. Guarda el enlace también como copia de seguridad.", compEsta:"Solo esta", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar colecciones", impAjuda:"Pega aquí el enlace que recibiste o guardaste.", impAdicionar:"Añadir", impErro:"No encontré ninguna colección en ese texto. Revisa que el enlace esté completo.", impRecebidas:"Colecciones recibidas", impJaTem:"ya la tienes",
+  edOrdem:"Orden de las notas", edEscala:"Escala", edSerie:"Serie", edAjudaSerie:"Toca las notas en el orden de la serie. Puedes empezar por cualquiera: la app la transporta a los 12 tonos.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversión|retrógrado de la inversión", compartilhar:"Compartir", importar:"Importar", compAjuda:"Quien abra el enlace puede añadir la colección a su propia app. Guarda el enlace también como copia de seguridad.", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar colecciones", impAjuda:"Pega aquí el enlace que recibiste o guardaste.", impAdicionar:"Añadir", impErro:"No encontré ninguna colección en ese texto. Revisa que el enlace esté completo.", impRecebidas:"Colecciones recibidas", impJaTem:"ya la tienes",
   minhas:"Mis colecciones", suaColecao:"Tu colección de notas", novaColecao:"+ Nueva colección", editarColecao:"Editar", semColecao:"Todavía no has creado ninguna. Arma una y aparecerá aquí.", edNova:"Nueva colección", edEditar:"Editar colección", edNome:"Nombre", edAjuda:"Marca las notas a partir de C. La app las transporta a los 12 tonos.", edSalvar:"Guardar", edApagar:"Borrar colección", edConfirma:"Toca otra vez para borrar", edCancelar:"Cancelar", edPoucas:"Marca al menos una nota más.", edRepetido:"Ya existe una colección con ese nombre.", edPadrao:"Colección {n}",
   voltarOpcoes:"Volver a las opciones", continuar:"Continuar",
   titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Un tono a la vez, hasta completar los 12',
@@ -531,7 +535,7 @@ es: {
   ]
 },
 de: {
-  edOrdem:"Reihenfolge der Töne", edEscala:"Skala", edSerie:"Reihe", edAjudaSerie:"Tippe die Töne in der Reihenfolge der Reihe an. Du kannst mit jedem Ton beginnen: Die App transponiert in alle 12 Tonarten.", edQuantas:"Gewählte Töne: {n}", formas:"Grundreihe|Krebs|Umkehrung|Krebsumkehrung", compartilhar:"Teilen", importar:"Importieren", compAjuda:"Wer den Link öffnet, kann die Sammlung in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", compEsta:"Nur diese", compTodas:"Alle ({n})", enviar:"Senden", impTitulo:"Sammlungen importieren", impAjuda:"Füge hier den Link ein, den du erhalten oder gespeichert hast.", impAdicionar:"Hinzufügen", impErro:"In diesem Text ist keine Sammlung. Prüfe, ob der Link vollständig ist.", impRecebidas:"Empfangene Sammlungen", impJaTem:"schon vorhanden",
+  edOrdem:"Reihenfolge der Töne", edEscala:"Skala", edSerie:"Reihe", edAjudaSerie:"Tippe die Töne in der Reihenfolge der Reihe an. Du kannst mit jedem Ton beginnen: Die App transponiert in alle 12 Tonarten.", edQuantas:"Gewählte Töne: {n}", formas:"Grundreihe|Krebs|Umkehrung|Krebsumkehrung", compartilhar:"Teilen", importar:"Importieren", compAjuda:"Wer den Link öffnet, kann die Sammlung in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", compTodas:"Alle ({n})", enviar:"Senden", impTitulo:"Sammlungen importieren", impAjuda:"Füge hier den Link ein, den du erhalten oder gespeichert hast.", impAdicionar:"Hinzufügen", impErro:"In diesem Text ist keine Sammlung. Prüfe, ob der Link vollständig ist.", impRecebidas:"Empfangene Sammlungen", impJaTem:"schon vorhanden",
   minhas:"Meine Sammlungen", suaColecao:"Deine Tonsammlung", novaColecao:"+ Neue Sammlung", editarColecao:"Bearbeiten", semColecao:"Du hast noch keine angelegt. Stelle eine zusammen, dann erscheint sie hier.", edNova:"Neue Sammlung", edEditar:"Sammlung bearbeiten", edNome:"Name", edAjuda:"Wähle die Töne ab C. Die App transponiert sie in alle 12 Tonarten.", edSalvar:"Speichern", edApagar:"Sammlung löschen", edConfirma:"Zum Löschen erneut tippen", edCancelar:"Abbrechen", edPoucas:"Wähle mindestens einen weiteren Ton.", edRepetido:"Eine Sammlung mit diesem Namen gibt es schon.", edPadrao:"Sammlung {n}",
   voltarOpcoes:"Zurück zu den Optionen", continuar:"Weiter",
   titulo:'Tonarten-Tra<b>i</b>ner', sub:'Eine Tonart nach der anderen, durch alle 12',
@@ -563,7 +567,7 @@ de: {
   ]
 },
 fr: {
-  edOrdem:"Ordre des notes", edEscala:"Gamme", edSerie:"Série", edAjudaSerie:"Touchez les notes dans l'ordre de la série. Vous pouvez commencer par n'importe laquelle : l'app la transpose dans les 12 tonalités.", edQuantas:"Notes cochées : {n}", formas:"original|rétrograde|renversement|rétrograde du renversement", compartilhar:"Partager", importar:"Importer", compAjuda:"Toute personne qui ouvre le lien peut ajouter la collection à son app. Gardez aussi le lien comme sauvegarde.", compEsta:"Seulement celle-ci", compTodas:"Toutes ({n})", enviar:"Envoyer", impTitulo:"Importer des collections", impAjuda:"Collez ici le lien reçu ou conservé.", impAdicionar:"Ajouter", impErro:"Aucune collection trouvée dans ce texte. Vérifiez que le lien est complet.", impRecebidas:"Collections reçues", impJaTem:"vous l'avez déjà",
+  edOrdem:"Ordre des notes", edEscala:"Gamme", edSerie:"Série", edAjudaSerie:"Touchez les notes dans l'ordre de la série. Vous pouvez commencer par n'importe laquelle : l'app la transpose dans les 12 tonalités.", edQuantas:"Notes cochées : {n}", formas:"original|rétrograde|renversement|rétrograde du renversement", compartilhar:"Partager", importar:"Importer", compAjuda:"Toute personne qui ouvre le lien peut ajouter la collection à son app. Gardez aussi le lien comme sauvegarde.", compTodas:"Toutes ({n})", enviar:"Envoyer", impTitulo:"Importer des collections", impAjuda:"Collez ici le lien reçu ou conservé.", impAdicionar:"Ajouter", impErro:"Aucune collection trouvée dans ce texte. Vérifiez que le lien est complet.", impRecebidas:"Collections reçues", impJaTem:"vous l'avez déjà",
   minhas:"Mes collections", suaColecao:"Votre collection de notes", novaColecao:"+ Nouvelle collection", editarColecao:"Modifier", semColecao:"Vous n'en avez pas encore créé. Composez-en une et elle apparaîtra ici.", edNova:"Nouvelle collection", edEditar:"Modifier la collection", edNome:"Nom", edAjuda:"Cochez les notes à partir de C. L'app les transpose dans les 12 tonalités.", edSalvar:"Enregistrer", edApagar:"Supprimer la collection", edConfirma:"Touchez encore pour supprimer", edCancelar:"Annuler", edPoucas:"Cochez au moins une note de plus.", edRepetido:"Une collection porte déjà ce nom.", edPadrao:"Collection {n}",
   voltarOpcoes:"Retour aux options", continuar:"Continuer",
   titulo:'T<b>i</b>rage de Tonalités', sub:"Une tonalité à la fois, jusqu'aux 12",
@@ -595,7 +599,7 @@ fr: {
   ]
 },
 it: {
-  edOrdem:"Ordine delle note", edEscala:"Scala", edSerie:"Serie", edAjudaSerie:"Tocca le note nell'ordine della serie. Puoi iniziare da qualsiasi nota: l'app la traspone nelle 12 tonalità.", edQuantas:"Note selezionate: {n}", formas:"originale|retrogrado|inversione|retrogrado dell'inversione", compartilhar:"Condividi", importar:"Importa", compAjuda:"Chi apre il link può aggiungere la raccolta alla propria app. Conserva il link anche come copia di sicurezza.", compEsta:"Solo questa", compTodas:"Tutte ({n})", enviar:"Invia", impTitulo:"Importa raccolte", impAjuda:"Incolla qui il link ricevuto o salvato.", impAdicionar:"Aggiungi", impErro:"Nessuna raccolta trovata in questo testo. Controlla che il link sia completo.", impRecebidas:"Raccolte ricevute", impJaTem:"ce l'hai già",
+  edOrdem:"Ordine delle note", edEscala:"Scala", edSerie:"Serie", edAjudaSerie:"Tocca le note nell'ordine della serie. Puoi iniziare da qualsiasi nota: l'app la traspone nelle 12 tonalità.", edQuantas:"Note selezionate: {n}", formas:"originale|retrogrado|inversione|retrogrado dell'inversione", compartilhar:"Condividi", importar:"Importa", compAjuda:"Chi apre il link può aggiungere la raccolta alla propria app. Conserva il link anche come copia di sicurezza.", compTodas:"Tutte ({n})", enviar:"Invia", impTitulo:"Importa raccolte", impAjuda:"Incolla qui il link ricevuto o salvato.", impAdicionar:"Aggiungi", impErro:"Nessuna raccolta trovata in questo testo. Controlla che il link sia completo.", impRecebidas:"Raccolte ricevute", impJaTem:"ce l'hai già",
   minhas:"Le mie raccolte", suaColecao:"La tua raccolta di note", novaColecao:"+ Nuova raccolta", editarColecao:"Modifica", semColecao:"Non ne hai ancora creata nessuna. Componine una e apparirà qui.", edNova:"Nuova raccolta", edEditar:"Modifica raccolta", edNome:"Nome", edAjuda:"Seleziona le note a partire da C. L'app le traspone nelle 12 tonalità.", edSalvar:"Salva", edApagar:"Elimina raccolta", edConfirma:"Tocca di nuovo per eliminare", edCancelar:"Annulla", edPoucas:"Seleziona almeno un'altra nota.", edRepetido:"Esiste già una raccolta con questo nome.", edPadrao:"Raccolta {n}",
   voltarOpcoes:"Torna alle opzioni", continuar:"Continua",
   titulo:'Sortegg<b>i</b>o di Tonalità', sub:'Una tonalità alla volta, fino a completare le 12',
@@ -1231,21 +1235,41 @@ function copiar(texto,dentro,pronto){
   if(navigator.clipboard) navigator.clipboard.writeText(texto).then(pronto,manual); else manual();
 }
 
-let enviarTodas=false;
-const paraEnviar=()=>enviarTodas?colecoes:[colecaoAtual()];
+let marcadasEnvio=new Set();
+const paraEnviar=()=>colecoes.filter(c=>marcadasEnvio.has(c.id));
 function desenharEnvio(){
-  el("envioQuais").hidden=colecoes.length<2;
-  el("envioQuais").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.quais==="todas")===enviarTodas)));
-  el("envioQuais").lastElementChild.textContent=T("compTodas",{n:colecoes.length});
-  el("envioNome").textContent=paraEnviar().map(c=>c.nome).join(" • ");
+  let linha=(texto,valor,marcada)=>{
+    let l=document.createElement("label"), c=document.createElement("input"), t=document.createElement("span");
+    c.type="checkbox"; c.value=valor; c.checked=marcada; t.textContent=texto;
+    l.append(c,t);
+    return l;
+  };
+  let linhas=colecoes.map(c=>linha(c.nome,c.id,marcadasEnvio.has(c.id)));
+  if(colecoes.length>1){
+    let todas=linha(T("compTodas",{n:colecoes.length}),"",false);
+    todas.className="todas";
+    linhas.unshift(todas);
+  }
+  el("envioLista").replaceChildren(...linhas);
+  atualizarEnvio();
+}
+function atualizarEnvio(){
+  let n=paraEnviar().length, todas=el("envioLista").querySelector(".todas input");
+  if(todas){ todas.checked=n===colecoes.length; todas.indeterminate=n>0&&n<colecoes.length; }
   el("envioEnviar").hidden=!navigator.share;
+  el("envioEnviar").disabled=el("envioCopiar").disabled=n===0;
   el("envioCopiar").className=navigator.share?"":"principal";
   el("envioCopiar").textContent=T("copiar");
 }
-el("compartilhar").addEventListener("click",()=>{ enviarTodas=false; desenharEnvio(); el("envio").showModal(); });
-el("envioQuais").addEventListener("click",e=>{
-  let b=e.target.closest("button");
-  if(b){ enviarTodas=b.dataset.quais==="todas"; desenharEnvio(); }
+el("compartilhar").addEventListener("click",()=>{ marcadasEnvio=new Set([colecaoAtual().id]); desenharEnvio(); el("envio").showModal(); });
+el("envioLista").addEventListener("change",e=>{
+  let c=e.target;
+  if(!c.value){
+    marcadasEnvio=new Set(c.checked?colecoes.map(x=>x.id):[]);
+    el("envioLista").querySelectorAll("input").forEach(x=>{ x.checked=c.checked; });
+  }
+  else if(c.checked) marcadasEnvio.add(c.value); else marcadasEnvio.delete(c.value);
+  atualizarEnvio();
 });
 el("envioEnviar").addEventListener("click",()=>{
   navigator.share({title:paraEnviar().map(c=>c.nome).join(", ").slice(0,80),url:criarLink(paraEnviar())}).catch(()=>{});
