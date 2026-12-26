@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sorteador de Tonalidades</title>
-<meta name="description" content="Sorteie uma tonalidade e estude o campo harmônico nos 12 tons.">
+<title>SorTom</title>
+<meta name="description" content="SorTom, sorteador de tonalidades: estude acordes, arpejos e escalas nos 12 tons, com partitura para o seu instrumento.">
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Sorteador de Tonalidades">
+<meta name="apple-mobile-web-app-title" content="SorTom">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -62,9 +62,9 @@ button:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 @media (max-width: 355px) { .idiomas { gap: 3px; } .idiomas button { width: 34px; } }
 
 header { text-align: center; padding: 4px 0 6px; }
-h1 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; color: var(--azul); }
-h1 b { font-weight: inherit; color: var(--laranja); }
-header p { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+/* Nome em desenho vetorial: fonte Outfit, a mesma do Mustimer */
+h1 svg { display: block; height: 30px; margin: 0 auto; }
+header p { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
 
 .card { background: var(--card); border-radius: var(--radius); padding: 18px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); }
 
@@ -301,8 +301,8 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
     </div>
   </div>
   <header id="cabecalho">
-    <h1 data-t="titulo">Sorteador de Tonal<b>i</b>dades</h1>
-    <p data-t="sub">Um tom de cada vez, até completar os 12</p>
+    <h1 aria-label="SorTom"><svg viewBox="0 0 358.6 80" aria-hidden="true"><path fill="#cde3fe" d="M27.5 77Q19.3 77 13.5 74Q7.7 71 3.2 65.3L9.6 58.9Q12.9 63.5 17.2 65.8Q21.5 68.2 27.8 68.2Q34 68.2 37.8 65.5Q41.5 62.8 41.5 58.1Q41.5 54.2 39.7 51.8Q37.9 49.4 34.8 47.9Q31.8 46.3 28.2 45.1Q24.6 43.9 21 42.4Q17.4 40.9 14.4 38.8Q11.4 36.6 9.5 33.1Q7.7 29.6 7.7 24.3Q7.7 18.4 10.6 14.2Q13.4 10.1 18.4 7.8Q23.3 5.6 29.5 5.6Q36.3 5.6 41.7 8.2Q47.1 10.9 50.5 15.2L44.1 21.6Q41 18 37.5 16.2Q33.9 14.4 29.3 14.4Q23.7 14.4 20.4 16.8Q17.1 19.3 17.1 23.7Q17.1 27.2 19 29.4Q20.8 31.5 23.8 33Q26.8 34.5 30.4 35.7Q34.1 37 37.7 38.5Q41.3 40 44.3 42.3Q47.3 44.6 49.1 48.2Q51 51.9 51 57.4Q51 66.6 44.6 71.8Q38.3 77 27.5 77ZM83.8 77Q76.8 77 71.2 73.7Q65.6 70.4 62.3 64.7Q59 59.1 59 52.1Q59 45.2 62.3 39.6Q65.6 34.1 71.2 30.8Q76.8 27.5 83.8 27.5Q90.7 27.5 96.3 30.8Q102 34 105.2 39.6Q108.6 45.2 108.6 52.1Q108.6 59.1 105.2 64.7Q102 70.4 96.3 73.7Q90.7 77 83.8 77ZM83.8 68.3Q88.3 68.3 91.8 66.2Q95.3 64.2 97.3 60.5Q99.3 56.8 99.3 52.1Q99.3 47.5 97.2 43.9Q95.2 40.3 91.8 38.2Q88.3 36.2 83.8 36.2Q79.3 36.2 75.8 38.2Q72.2 40.3 70.3 43.9Q68.3 47.5 68.3 52.1Q68.3 56.8 70.3 60.5Q72.2 64.2 75.8 66.2Q79.3 68.3 83.8 68.3ZM118.7 76V28.5H127.7V76ZM127.7 49 124.3 47.4Q124.3 38.4 128.5 32.9Q132.7 27.5 140.6 27.5Q144.2 27.5 147.1 28.8Q150 30 152.5 32.9L146.6 39Q145.1 37.4 143.3 36.7Q141.5 36 139.1 36Q134.1 36 130.9 39.2Q127.7 42.4 127.7 49ZM244.8 77Q237.8 77 232.2 73.7Q226.6 70.4 223.3 64.7Q220 59.1 220 52.1Q220 45.2 223.3 39.6Q226.6 34.1 232.2 30.8Q237.8 27.5 244.8 27.5Q251.7 27.5 257.3 30.8Q262.9 34 266.2 39.6Q269.6 45.2 269.6 52.1Q269.6 59.1 266.2 64.7Q262.9 70.4 257.3 73.7Q251.7 77 244.8 77ZM244.8 68.3Q249.3 68.3 252.8 66.2Q256.3 64.2 258.3 60.5Q260.3 56.8 260.3 52.1Q260.3 47.5 258.2 43.9Q256.2 40.3 252.8 38.2Q249.3 36.2 244.8 36.2Q240.3 36.2 236.8 38.2Q233.2 40.3 231.3 43.9Q229.3 47.5 229.3 52.1Q229.3 56.8 231.3 60.5Q233.2 64.2 236.8 66.2Q240.3 68.3 244.8 68.3ZM279.7 76V28.5H288.7V76ZM311.8 76V47.3Q311.8 42 308.6 39Q305.3 35.9 300.4 35.9Q297.1 35.9 294.5 37.3Q291.9 38.7 290.3 41.2Q288.7 43.7 288.7 47.2L285 45.4Q285 40 287.3 36Q289.7 32 293.8 29.7Q297.9 27.5 303 27.5Q308 27.5 312.1 29.7Q316.1 31.9 318.5 35.9Q320.8 39.9 320.8 45.5V76ZM343.9 76V47.3Q343.9 42 340.7 39Q337.4 35.9 332.6 35.9Q329.3 35.9 326.7 37.3Q324 38.7 322.4 41.2Q320.8 43.7 320.8 47.2L315.7 45.4Q316 39.9 318.7 36Q321.3 32 325.5 29.7Q329.7 27.5 334.7 27.5Q339.9 27.5 344 29.7Q348.1 31.9 350.5 35.9Q353 39.9 353 45.5V76Z"/><path fill="#f59e0b" d="M180.6 76V8.6H190V76ZM157 15.2V6.6H213.5V15.2Z"/></svg></h1>
+    <p data-t="sub">Sorteador de Tonalidades</p>
   </header>
 
   <button type="button" id="voltarOpcoes" hidden>
@@ -448,7 +448,7 @@ pt: {
   edOrdem:"Ordem das notas", edEscala:"Escala", edSerie:"Série", edAjudaSerie:"Toque nas notas na ordem da série. Pode começar por qualquer uma: o app transpõe para os 12 tons.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversão|retrógrado da inversão", compartilhar:"Compartilhar", importar:"Importar", compAjuda:"Quem abrir o link pode adicionar a coleção ao próprio app. Guarde o link também como cópia de segurança.", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar coleções", impAjuda:"Cole aqui o link que você recebeu ou guardou.", impAdicionar:"Adicionar", impErro:"Não achei nenhuma coleção nesse texto. Confira se o link está inteiro.", impRecebidas:"Coleções recebidas", impJaTem:"você já tem",
   minhas:"Minhas coleções", suaColecao:"Sua coleção de notas", novaColecao:"+ Nova coleção", editarColecao:"Editar", semColecao:"Você ainda não criou nenhuma. Monte uma e ela aparece aqui.", edNova:"Nova coleção", edEditar:"Editar coleção", edNome:"Nome", edAjuda:"Marque as notas a partir de C. O app transpõe para os 12 tons.", edSalvar:"Salvar", edApagar:"Apagar coleção", edConfirma:"Toque de novo para apagar", edCancelar:"Cancelar", edPoucas:"Marque pelo menos mais uma nota.", edRepetido:"Já existe uma coleção com esse nome.", edPadrao:"Coleção {n}",
   voltarOpcoes:"Voltar às opções", continuar:"Continuar",
-  titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Um tom de cada vez, até completar os 12',
+  sub:"Sorteador de Tonalidades",
   opcoes:'Opções de estudo', acorde:"Tipo de acorde", triade:'Tríades', tetrade:'Tétrades',
   forma:"O que estudar", acordes:"Acordes", arpejos:"Arpejos", escalas:"Escalas", instrumento:"Instrumento da partitura", somReal:"som real: {n}",
   modos:"Jônio|Dórico|Frígio|Lídio|Mixolídio|Eólio|Lócrio", alterado:"Alterado", dominante:"dominante", menMel:"menor melódica", menHar:"menor harmônica",
@@ -461,7 +461,7 @@ pt: {
   modo:'Ordem do ciclo', quintas:'Quintas', quartas:'Quartas', cromaticoAsc:'Crom. ↑', cromaticoDesc:'Crom. ↓', random:'Aleatória',
   sortear:'Sortear', comecar:'Começar', proxima:'Próxima tonalidade', novaOrdem:'Sortear nova ordem', outraOrdem:'Sortear outra ordem', recomecar:'Recomeçar',
   anterior:'Anterior', posicao:'{c} de {t}', ultima:'última do ciclo', semAcidentes:'sem acidentes', campo:'Campo harmônico',
-  instalar:'Instalar app', instalarTitulo:'Instalar o Sorteador', fechar:'Fechar',
+  instalar:'Instalar app', instalarTitulo:"Instalar o SorTom", fechar:'Fechar',
   ios:'1. Toque em <b>Compartilhar</b> (quadrado com seta para cima).<br>2. Role e toque em <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>.',
   mac:'1. Na barra superior do Mac, clique em <b>Arquivo</b>.<br>2. Clique em <b>Adicionar ao Dock…</b><br>3. Confirme em <b>Adicionar</b>.',
   chromium:"Clique no ícone de instalar, no lado direito da barra de endereço.<br><br>Se ele não aparecer, abra o menu do navegador (<b>⋮</b> ou <b>⋯</b>) e procure a opção de instalar esta página como app.", firefoxWin:"1. Clique no ícone de apps da web, na barra de endereço.<br>2. Escolha adicionar à barra de tarefas.<br><br>Precisa do Firefox 143 ou mais novo.", firefoxOutros:"O Firefox ainda não instala apps neste sistema. Você tem duas saídas:<br><br><b>Com ícone próprio:</b> copie o link, abra no {b} e clique em Instalar app.<br><br><b>Aqui no Firefox:</b> salve nos favoritos com <b>{k}</b>. Depois da primeira visita, funciona até sem internet.", ou:" ou ", copiar:"Copiar link", copiado:"Link copiado",
@@ -481,7 +481,7 @@ en: {
   edOrdem:"Note order", edEscala:"Scale", edSerie:"Row", edAjudaSerie:"Tap the notes in the order of the row. You can start on any note: the app transposes it to all 12 keys.", edQuantas:"Selected notes: {n}", formas:"prime|retrograde|inversion|retrograde inversion", compartilhar:"Share", importar:"Import", compAjuda:"Anyone who opens the link can add the collection to their own app. You can also keep the link as a backup.", compTodas:"All ({n})", enviar:"Send", impTitulo:"Import collections", impAjuda:"Paste the link you received or saved.", impAdicionar:"Add", impErro:"No collection found in this text. Check that the link is complete.", impRecebidas:"Collections received", impJaTem:"you already have it",
   minhas:"My collections", suaColecao:"Your note collection", novaColecao:"+ New collection", editarColecao:"Edit", semColecao:"You have not created any yet. Build one and it will show up here.", edNova:"New collection", edEditar:"Edit collection", edNome:"Name", edAjuda:"Select the notes starting on C. The app transposes them to all 12 keys.", edSalvar:"Save", edApagar:"Delete collection", edConfirma:"Tap again to delete", edCancelar:"Cancel", edPoucas:"Select at least one more note.", edRepetido:"A collection with this name already exists.", edPadrao:"Collection {n}",
   voltarOpcoes:"Back to options", continuar:"Continue",
-  titulo:'Key Random<b>i</b>zer', sub:'One key at a time, through all 12',
+  sub:"Key Randomizer",
   opcoes:'Practice options', acorde:"Chord type", triade:'Triads', tetrade:'Seventh chords',
   forma:"What to practice", acordes:"Chords", arpejos:"Arpeggios", escalas:"Scales", instrumento:"Instrument for the sheet music", somReal:"concert pitch: {n}",
   modos:"Ionian|Dorian|Phrygian|Lydian|Mixolydian|Aeolian|Locrian", alterado:"Altered", dominante:"dominant", menMel:"melodic minor", menHar:"harmonic minor",
@@ -494,7 +494,7 @@ en: {
   modo:'Cycle order', quintas:'Fifths', quartas:'Fourths', cromaticoAsc:'Chrom. ↑', cromaticoDesc:'Chrom. ↓', random:'Shuffled',
   sortear:'Pick a key', comecar:'Start', proxima:'Next key', novaOrdem:'Pick a new order', outraOrdem:'Pick another order', recomecar:'Start over',
   anterior:'Back', posicao:'{c} of {t}', ultima:'last in the cycle', semAcidentes:'no sharps or flats', campo:'Diatonic chords',
-  instalar:'Install app', instalarTitulo:'Install Key Randomizer', fechar:'Close',
+  instalar:'Install app', instalarTitulo:"Install SorTom", fechar:'Close',
   ios:'1. Tap <b>Share</b> (square with upward arrow).<br>2. Scroll down and tap <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>.',
   mac:'1. In the top Mac menu bar, click <b>File</b>.<br>2. Click <b>Add to Dock…</b><br>3. Click <b>Add</b>.',
   chromium:"Click the install icon on the right side of the address bar.<br><br>If it is not there, open the browser menu (<b>⋮</b> or <b>⋯</b>) and look for the option to install this page as an app.", firefoxWin:"1. Click the web apps icon in the address bar.<br>2. Choose to add it to the taskbar.<br><br>Requires Firefox 143 or later.", firefoxOutros:"Firefox cannot install apps on this system yet. You have two options:<br><br><b>With its own icon:</b> copy the link, open it in {b} and click Install app.<br><br><b>Here in Firefox:</b> bookmark it with <b>{k}</b>. After the first visit, it even works offline.", ou:" or ", copiar:"Copy link", copiado:"Link copied",
@@ -514,7 +514,7 @@ es: {
   edOrdem:"Orden de las notas", edEscala:"Escala", edSerie:"Serie", edAjudaSerie:"Toca las notas en el orden de la serie. Puedes empezar por cualquiera: la app la transporta a los 12 tonos.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversión|retrógrado de la inversión", compartilhar:"Compartir", importar:"Importar", compAjuda:"Quien abra el enlace puede añadir la colección a su propia app. Guarda el enlace también como copia de seguridad.", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar colecciones", impAjuda:"Pega aquí el enlace que recibiste o guardaste.", impAdicionar:"Añadir", impErro:"No encontré ninguna colección en ese texto. Revisa que el enlace esté completo.", impRecebidas:"Colecciones recibidas", impJaTem:"ya la tienes",
   minhas:"Mis colecciones", suaColecao:"Tu colección de notas", novaColecao:"+ Nueva colección", editarColecao:"Editar", semColecao:"Todavía no has creado ninguna. Arma una y aparecerá aquí.", edNova:"Nueva colección", edEditar:"Editar colección", edNome:"Nombre", edAjuda:"Marca las notas a partir de C. La app las transporta a los 12 tonos.", edSalvar:"Guardar", edApagar:"Borrar colección", edConfirma:"Toca otra vez para borrar", edCancelar:"Cancelar", edPoucas:"Marca al menos una nota más.", edRepetido:"Ya existe una colección con ese nombre.", edPadrao:"Colección {n}",
   voltarOpcoes:"Volver a las opciones", continuar:"Continuar",
-  titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Un tono a la vez, hasta completar los 12',
+  sub:"Sorteador de Tonalidades",
   opcoes:'Opciones de estudio', acorde:"Tipo de acorde", triade:'Tríadas', tetrade:'Tétradas',
   forma:"Qué estudiar", acordes:"Acordes", arpejos:"Arpegios", escalas:"Escalas", instrumento:"Instrumento de la partitura", somReal:"sonido real: {n}",
   modos:"Jónico|Dórico|Frigio|Lidio|Mixolidio|Eólico|Locrio", alterado:"Alterado", dominante:"dominante", menMel:"menor melódica", menHar:"menor armónica",
@@ -527,7 +527,7 @@ es: {
   modo:'Orden del ciclo', quintas:'Quintas', quartas:'Cuartas', cromaticoAsc:'Crom. ↑', cromaticoDesc:'Crom. ↓', random:'Aleatorio',
   sortear:'Sortear', comecar:'Empezar', proxima:'Siguiente tonalidad', novaOrdem:'Sortear nuevo orden', outraOrdem:'Sortear otro orden', recomecar:'Volver a empezar',
   anterior:'Anterior', posicao:'{c} de {t}', ultima:'última del ciclo', semAcidentes:'sin alteraciones', campo:'Campo armónico',
-  instalar:'Instalar app', instalarTitulo:'Instalar el Sorteador', fechar:'Cerrar',
+  instalar:'Instalar app', instalarTitulo:"Instalar SorTom", fechar:'Cerrar',
   ios:'1. Toca <b>Compartir</b> (cuadrado con flecha hacia arriba).<br>2. Baja y toca <b>Añadir a pantalla de inicio</b>.<br>3. Toca <b>Añadir</b>.',
   mac:'1. En el menú superior del Mac, haz clic en <b>Archivo</b>.<br>2. Haz clic en <b>Añadir al Dock…</b><br>3. Haz clic en <b>Añadir</b>.',
   chromium:"Haz clic en el icono de instalar, a la derecha de la barra de direcciones.<br><br>Si no aparece, abre el menú del navegador (<b>⋮</b> o <b>⋯</b>) y busca la opción de instalar esta página como app.", firefoxWin:"1. Haz clic en el icono de aplicaciones web, en la barra de direcciones.<br>2. Elige añadir a la barra de tareas.<br><br>Requiere Firefox 143 o posterior.", firefoxOutros:"Firefox todavía no instala apps en este sistema. Tienes dos opciones:<br><br><b>Con icono propio:</b> copia el enlace, ábrelo en {b} y haz clic en Instalar app.<br><br><b>Aquí en Firefox:</b> guárdalo en marcadores con <b>{k}</b>. Después de la primera visita, funciona incluso sin internet.", ou:" o ", copiar:"Copiar enlace", copiado:"Enlace copiado",
@@ -547,7 +547,7 @@ de: {
   edOrdem:"Reihenfolge der Töne", edEscala:"Skala", edSerie:"Reihe", edAjudaSerie:"Tippe die Töne in der Reihenfolge der Reihe an. Du kannst mit jedem Ton beginnen: Die App transponiert in alle 12 Tonarten.", edQuantas:"Gewählte Töne: {n}", formas:"Grundreihe|Krebs|Umkehrung|Krebsumkehrung", compartilhar:"Teilen", importar:"Importieren", compAjuda:"Wer den Link öffnet, kann die Sammlung in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", compTodas:"Alle ({n})", enviar:"Senden", impTitulo:"Sammlungen importieren", impAjuda:"Füge hier den Link ein, den du erhalten oder gespeichert hast.", impAdicionar:"Hinzufügen", impErro:"In diesem Text ist keine Sammlung. Prüfe, ob der Link vollständig ist.", impRecebidas:"Empfangene Sammlungen", impJaTem:"schon vorhanden",
   minhas:"Meine Sammlungen", suaColecao:"Deine Tonsammlung", novaColecao:"+ Neue Sammlung", editarColecao:"Bearbeiten", semColecao:"Du hast noch keine angelegt. Stelle eine zusammen, dann erscheint sie hier.", edNova:"Neue Sammlung", edEditar:"Sammlung bearbeiten", edNome:"Name", edAjuda:"Wähle die Töne ab C. Die App transponiert sie in alle 12 Tonarten.", edSalvar:"Speichern", edApagar:"Sammlung löschen", edConfirma:"Zum Löschen erneut tippen", edCancelar:"Abbrechen", edPoucas:"Wähle mindestens einen weiteren Ton.", edRepetido:"Eine Sammlung mit diesem Namen gibt es schon.", edPadrao:"Sammlung {n}",
   voltarOpcoes:"Zurück zu den Optionen", continuar:"Weiter",
-  titulo:'Tonarten-Tra<b>i</b>ner', sub:'Eine Tonart nach der anderen, durch alle 12',
+  sub:"Tonarten-Trainer",
   opcoes:'Übe-Optionen', acorde:"Akkordtyp", triade:'Dreiklänge', tetrade:'Vierklänge',
   forma:"Was üben?", acordes:"Akkorde", arpejos:"Arpeggien", escalas:"Tonleitern", instrumento:"Instrument für die Noten", somReal:"klingend: {n}",
   modos:"Ionisch|Dorisch|Phrygisch|Lydisch|Mixolydisch|Äolisch|Lokrisch", alterado:"Alteriert", dominante:"dominant", menMel:"melodisch Moll", menHar:"harmonisch Moll",
@@ -560,7 +560,7 @@ de: {
   modo:'Reihenfolge', quintas:'Quinten', quartas:'Quarten', cromaticoAsc:'Chrom. ↑', cromaticoDesc:'Chrom. ↓', random:'Gemischt',
   sortear:'Tonart auslosen', comecar:'Starten', proxima:'Nächste Tonart', novaOrdem:'Neu auslosen', outraOrdem:'Neu auslosen', recomecar:'Von vorn beginnen',
   anterior:'Zurück', posicao:'{c} von {t}', ultima:'letzte im Zyklus', semAcidentes:'ohne Vorzeichen', campo:'Leitereigene Akkorde',
-  instalar:'App installieren', instalarTitulo:'Tonarten-Trainer installieren', fechar:'Schließen',
+  instalar:'App installieren', instalarTitulo:"SorTom installieren", fechar:'Schließen',
   ios:'1. Tippe auf <b>Teilen</b> (Quadrat mit Pfeil nach oben).<br>2. Scrolle und tippe auf <b>Zum Home-Bildschirm</b>.<br>3. Tippe auf <b>Hinzufügen</b>.',
   mac:'1. Klicke in der Mac-Menüleiste auf <b>Ablage</b>.<br>2. Klicke auf <b>Zum Dock hinzufügen…</b><br>3. Klicke auf <b>Hinzufügen</b>.',
   chromium:"Klicke auf das Installationssymbol rechts in der Adressleiste.<br><br>Falls es fehlt, öffne das Browser-Menü (<b>⋮</b> oder <b>⋯</b>) und suche die Option, diese Seite als App zu installieren.", firefoxWin:"1. Klicke auf das Web-App-Symbol in der Adressleiste.<br>2. Wähle das Hinzufügen zur Taskleiste.<br><br>Benötigt Firefox 143 oder neuer.", firefoxOutros:"Firefox kann auf diesem System noch keine Apps installieren. Du hast zwei Möglichkeiten:<br><br><b>Mit eigenem Symbol:</b> Kopiere den Link, öffne ihn in {b} und klicke auf App installieren.<br><br><b>Hier in Firefox:</b> Speichere ein Lesezeichen mit <b>{k}</b>. Nach dem ersten Besuch läuft die App sogar offline.", ou:" oder ", copiar:"Link kopieren", copiado:"Link kopiert",
@@ -580,7 +580,7 @@ fr: {
   edOrdem:"Ordre des notes", edEscala:"Gamme", edSerie:"Série", edAjudaSerie:"Touchez les notes dans l'ordre de la série. Vous pouvez commencer par n'importe laquelle : l'app la transpose dans les 12 tonalités.", edQuantas:"Notes cochées : {n}", formas:"original|rétrograde|renversement|rétrograde du renversement", compartilhar:"Partager", importar:"Importer", compAjuda:"Toute personne qui ouvre le lien peut ajouter la collection à son app. Gardez aussi le lien comme sauvegarde.", compTodas:"Toutes ({n})", enviar:"Envoyer", impTitulo:"Importer des collections", impAjuda:"Collez ici le lien reçu ou conservé.", impAdicionar:"Ajouter", impErro:"Aucune collection trouvée dans ce texte. Vérifiez que le lien est complet.", impRecebidas:"Collections reçues", impJaTem:"vous l'avez déjà",
   minhas:"Mes collections", suaColecao:"Votre collection de notes", novaColecao:"+ Nouvelle collection", editarColecao:"Modifier", semColecao:"Vous n'en avez pas encore créé. Composez-en une et elle apparaîtra ici.", edNova:"Nouvelle collection", edEditar:"Modifier la collection", edNome:"Nom", edAjuda:"Cochez les notes à partir de C. L'app les transpose dans les 12 tonalités.", edSalvar:"Enregistrer", edApagar:"Supprimer la collection", edConfirma:"Touchez encore pour supprimer", edCancelar:"Annuler", edPoucas:"Cochez au moins une note de plus.", edRepetido:"Une collection porte déjà ce nom.", edPadrao:"Collection {n}",
   voltarOpcoes:"Retour aux options", continuar:"Continuer",
-  titulo:'T<b>i</b>rage de Tonalités', sub:"Une tonalité à la fois, jusqu'aux 12",
+  sub:"Tirage de Tonalités",
   opcoes:'Options de travail', acorde:"Type d'accord", triade:'Triades', tetrade:'Tétrades',
   forma:"Que travailler ?", acordes:"Accords", arpejos:"Arpèges", escalas:"Gammes", instrumento:"Instrument de la partition", somReal:"son réel : {n}",
   modos:"Ionien|Dorien|Phrygien|Lydien|Mixolydien|Éolien|Locrien", alterado:"Altéré", dominante:"dominant", menMel:"mineur mélodique", menHar:"mineur harmonique",
@@ -593,7 +593,7 @@ fr: {
   modo:'Ordre du cycle', quintas:'Quintes', quartas:'Quartes', cromaticoAsc:'Chrom. ↑', cromaticoDesc:'Chrom. ↓', random:'Aléatoire',
   sortear:'Tirer au sort', comecar:'Commencer', proxima:'Tonalité suivante', novaOrdem:'Nouveau tirage', outraOrdem:'Nouveau tirage', recomecar:'Recommencer',
   anterior:'Précédente', posicao:'{c} sur {t}', ultima:'dernière du cycle', semAcidentes:'sans altération', campo:'Accords de la gamme',
-  instalar:"Installer l'app", instalarTitulo:"Installer l'app", fechar:'Fermer',
+  instalar:"Installer l'app", instalarTitulo:"Installer SorTom", fechar:'Fermer',
   ios:"1. Appuyez sur <b>Partager</b> (carré avec flèche vers le haut).<br>2. Faites défiler et appuyez sur <b>Sur l'écran d'accueil</b>.<br>3. Appuyez sur <b>Ajouter</b>.",
   mac:'1. Dans la barre de menu du Mac, cliquez sur <b>Fichier</b>.<br>2. Cliquez sur <b>Ajouter au Dock…</b><br>3. Cliquez sur <b>Ajouter</b>.',
   chromium:"Cliquez sur l'icône d'installation, à droite de la barre d'adresse.<br><br>Si elle n'apparaît pas, ouvrez le menu du navigateur (<b>⋮</b> ou <b>⋯</b>) et cherchez l'option pour installer cette page comme application.", firefoxWin:"1. Cliquez sur l'icône des applications web, dans la barre d'adresse.<br>2. Choisissez l'ajout à la barre des tâches.<br><br>Nécessite Firefox 143 ou plus récent.", firefoxOutros:"Firefox n'installe pas encore d'applications sur ce système. Vous avez deux solutions :<br><br><b>Avec sa propre icône :</b> copiez le lien, ouvrez-le dans {b} et cliquez sur Installer l'app.<br><br><b>Ici dans Firefox :</b> ajoutez un marque-page avec <b>{k}</b>. Après la première visite, l'app fonctionne même hors ligne.", ou:" ou ", copiar:"Copier le lien", copiado:"Lien copié",
@@ -613,7 +613,7 @@ it: {
   edOrdem:"Ordine delle note", edEscala:"Scala", edSerie:"Serie", edAjudaSerie:"Tocca le note nell'ordine della serie. Puoi iniziare da qualsiasi nota: l'app la traspone nelle 12 tonalità.", edQuantas:"Note selezionate: {n}", formas:"originale|retrogrado|inversione|retrogrado dell'inversione", compartilhar:"Condividi", importar:"Importa", compAjuda:"Chi apre il link può aggiungere la raccolta alla propria app. Conserva il link anche come copia di sicurezza.", compTodas:"Tutte ({n})", enviar:"Invia", impTitulo:"Importa raccolte", impAjuda:"Incolla qui il link ricevuto o salvato.", impAdicionar:"Aggiungi", impErro:"Nessuna raccolta trovata in questo testo. Controlla che il link sia completo.", impRecebidas:"Raccolte ricevute", impJaTem:"ce l'hai già",
   minhas:"Le mie raccolte", suaColecao:"La tua raccolta di note", novaColecao:"+ Nuova raccolta", editarColecao:"Modifica", semColecao:"Non ne hai ancora creata nessuna. Componine una e apparirà qui.", edNova:"Nuova raccolta", edEditar:"Modifica raccolta", edNome:"Nome", edAjuda:"Seleziona le note a partire da C. L'app le traspone nelle 12 tonalità.", edSalvar:"Salva", edApagar:"Elimina raccolta", edConfirma:"Tocca di nuovo per eliminare", edCancelar:"Annulla", edPoucas:"Seleziona almeno un'altra nota.", edRepetido:"Esiste già una raccolta con questo nome.", edPadrao:"Raccolta {n}",
   voltarOpcoes:"Torna alle opzioni", continuar:"Continua",
-  titulo:'Sortegg<b>i</b>o di Tonalità', sub:'Una tonalità alla volta, fino a completare le 12',
+  sub:"Sorteggio di Tonalità",
   opcoes:'Opzioni di studio', acorde:"Tipo di accordo", triade:'Triadi', tetrade:'Quadriadi',
   forma:"Cosa studiare", acordes:"Accordi", arpejos:"Arpeggi", escalas:"Scale", instrumento:"Strumento della partitura", somReal:"suono reale: {n}",
   modos:"Ionico|Dorico|Frigio|Lidio|Misolidio|Eolio|Locrio", alterado:"Alterato", dominante:"dominante", menMel:"minore melodica", menHar:"minore armonica",
@@ -626,7 +626,7 @@ it: {
   modo:'Ordine del ciclo', quintas:'Quinte', quartas:'Quarte', cromaticoAsc:'Crom. ↑', cromaticoDesc:'Crom. ↓', random:'Casuale',
   sortear:'Sorteggia', comecar:'Inizia', proxima:'Tonalità successiva', novaOrdem:'Sorteggia di nuovo', outraOrdem:'Sorteggia di nuovo', recomecar:'Ricomincia',
   anterior:'Precedente', posicao:'{c} di {t}', ultima:'ultima del ciclo', semAcidentes:'senza alterazioni', campo:'Accordi della scala',
-  instalar:'Installa app', instalarTitulo:"Installa l'app", fechar:'Chiudi',
+  instalar:'Installa app', instalarTitulo:"Installa SorTom", fechar:'Chiudi',
   ios:"1. Tocca <b>Condividi</b> (quadrato con freccia verso l'alto).<br>2. Scorri e tocca <b>Aggiungi alla schermata Home</b>.<br>3. Tocca <b>Aggiungi</b>.",
   mac:'1. Nella barra dei menu del Mac, fai clic su <b>File</b>.<br>2. Fai clic su <b>Aggiungi al Dock…</b><br>3. Fai clic su <b>Aggiungi</b>.',
   chromium:"Fai clic sull'icona di installazione, a destra nella barra degli indirizzi.<br><br>Se non compare, apri il menu del browser (<b>⋮</b> o <b>⋯</b>) e cerca l'opzione per installare questa pagina come app.", firefoxWin:"1. Fai clic sull'icona delle app web, nella barra degli indirizzi.<br>2. Scegli di aggiungerla alla barra delle applicazioni.<br><br>Richiede Firefox 143 o successivo.", firefoxOutros:"Firefox non installa ancora app su questo sistema. Hai due soluzioni:<br><br><b>Con un'icona propria:</b> copia il link, aprilo in {b} e fai clic su Installa app.<br><br><b>Qui in Firefox:</b> salvalo nei segnalibri con <b>{k}</b>. Dopo la prima visita funziona anche senza internet.", ou:" o ", copiar:"Copia link", copiado:"Link copiato",
@@ -1423,7 +1423,6 @@ function trocarIdioma(novo){
   document.documentElement.lang = novo==="pt" ? "pt-BR" : novo;
   document.querySelectorAll("[data-t]").forEach(x=>{ x.innerHTML=T(x.dataset.t); });
   document.querySelectorAll("[data-idioma]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.idioma===novo)));
-  document.title=el("app").querySelector("h1").textContent;
   el("abrirGuia").setAttribute("aria-label",T("guiaAbrir"));
   el("guiaX").setAttribute("aria-label",T("guiaFechar"));
   el("campo").setAttribute("aria-label",T("campo"));
