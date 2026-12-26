@@ -293,7 +293,7 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
       </div>
       <div class="grupo" id="grupo-familia">
         <span class="rotulo" id="rot-familia" data-t="familia"></span>
-        <div class="seg seg-3" data-grupo="familia" role="group" aria-labelledby="rot-familia"><button type="button" data-valor="tonal" data-t="tonal" aria-pressed="false"></button><button type="button" data-valor="pentas" data-t="pentas" aria-pressed="false"></button><button type="button" data-valor="messiaen" data-t="messiaen" aria-pressed="false"></button></div>
+        <div class="seg seg-2" data-grupo="familia" role="group" aria-labelledby="rot-familia"><button type="button" data-valor="tonal" data-t="tonal" aria-pressed="false"></button><button type="button" data-valor="barry" data-t="barry" aria-pressed="false"></button><button type="button" data-valor="pentas" data-t="pentas" aria-pressed="false"></button><button type="button" data-valor="messiaen" data-t="messiaen" aria-pressed="false"></button></div>
       </div>
       <div class="grupo" id="grupo-penta">
         <label class="rotulo" for="penta" data-t="penta"></label>
@@ -351,7 +351,7 @@ pt: {
   opcoes:'Opções de estudo', acorde:"Tipo de acorde", triade:'Tríades', tetrade:'Tétrades',
   forma:"O que estudar", acordes:"Acordes", arpejos:"Arpejos", escalas:"Escalas", instrumento:"Instrumento da partitura", somReal:"som real: {n}",
   modos:"Jônio|Dórico|Frígio|Lídio|Mixolídio|Eólio|Lócrio", alterado:"Alterado", dominante:"dominante", menMel:"menor melódica", menHar:"menor harmônica",
-  familia:"Tipo de escala", tonal:"Maior / menor", pentas:"Pentatônicas", penta:"Pentatônica", mess:"Modo de transposição limitada", messNome:"Modo {n} de Messiaen", transp:"transposição {n} de {t}", mesmas:"mesmas notas a partir de {l}", tons:"tons inteiros", octa:"octatônica", messiaen:"Messiaen",
+  familia:"Escala de base", barry:"Barry Harris", barryNomes:"maior 6 diminuta|menor 6 diminuta", tonal:"Maior / menor", pentas:"Pentatônicas", penta:"Pentatônica", mess:"Modo de transposição limitada", messNome:"Modo {n} de Messiaen", transp:"transposição {n} de {t}", mesmas:"mesmas notas a partir de {l}", tons:"tons inteiros", octa:"octatônica", messiaen:"Messiaen",
   pentaNomes:"pentatônica maior|pentatônica menor|pentatônica menor com 6ª|pentatônica dominante|pentatônica maior ♭6|pentatônica Hirajoshi|pentatônica Insen",
   instrumentos:"Piano / teclado|Flauta|Oboé|Violino|Viola|Violoncelo|Contrabaixo / baixo|Violão / guitarra|Clarinete (Si♭)|Trompete (Si♭)|Sax soprano ou tenor (Si♭)|Sax alto ou barítono (Mi♭)|Trompa (Fá)|Corne inglês (Fá)|Trombone / eufônio|Fagote|Tuba (Dó)",
   tipo:'Tonalidades', maior:'Maiores', menorTom:'Menores',
@@ -368,7 +368,7 @@ pt: {
   aviso:'Combinado! Se quiser rever o guia mais tarde, é só tocar neste botão.', entendi:'Entendi',
   guia:[
     ['Um tom de cada vez','<p>Pratique acordes, escalas ou uma música nos <strong>12 tons</strong>.</p><p>O app mostra só a tonalidade atual, com a armadura e o campo harmônico. As próximas ficam escondidas, para você pensar em cada uma quando ela chegar.</p>'],
-    ['Escolha o que estudar','<ul><li><strong>Acordes, arpejos ou escalas</strong>, com tríades, tétrades, modos, pentatônicas e os modos de Messiaen.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li><li><strong>Instrumento:</strong> a partitura já sai transposta para ele.</li></ul>'],
+    ['Escolha o que estudar','<ul><li><strong>Acordes, arpejos ou escalas</strong>, com tríades, tétrades, modos, pentatônicas, Barry Harris e Messiaen.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li><li><strong>Instrumento:</strong> a partitura já sai transposta para ele.</li></ul>'],
     ['Com ou sem sorteio','<ul><li><strong>Sorteado:</strong> o app sorteia o tom em que o ciclo começa.</li><li><strong>Eu escolho:</strong> você marca o tom inicial e segue a ordem a partir dele, sem sorteio.</li></ul>'],
     ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As 12 barras mostram quanto falta.</p><p>Em arpejos e escalas, toque em um grau (I, II, III…) para ver a partitura dele.</p><p>Se fechar o app no meio, ele volta de onde você parou.</p>']
   ]
@@ -378,7 +378,7 @@ en: {
   opcoes:'Practice options', acorde:"Chord type", triade:'Triads', tetrade:'Seventh chords',
   forma:"What to practice", acordes:"Chords", arpejos:"Arpeggios", escalas:"Scales", instrumento:"Instrument for the sheet music", somReal:"concert pitch: {n}",
   modos:"Ionian|Dorian|Phrygian|Lydian|Mixolydian|Aeolian|Locrian", alterado:"Altered", dominante:"dominant", menMel:"melodic minor", menHar:"harmonic minor",
-  familia:"Scale type", tonal:"Major / minor", pentas:"Pentatonic", penta:"Pentatonic scale", mess:"Mode of limited transposition", messNome:"Messiaen mode {n}", transp:"transposition {n} of {t}", mesmas:"same notes starting on {l}", tons:"whole tone", octa:"octatonic", messiaen:"Messiaen",
+  familia:"Parent scale", barry:"Barry Harris", barryNomes:"major 6th diminished|minor 6th diminished", tonal:"Major / minor", pentas:"Pentatonic", penta:"Pentatonic scale", mess:"Mode of limited transposition", messNome:"Messiaen mode {n}", transp:"transposition {n} of {t}", mesmas:"same notes starting on {l}", tons:"whole tone", octa:"octatonic", messiaen:"Messiaen",
   pentaNomes:"major pentatonic|minor pentatonic|minor 6 pentatonic|dominant pentatonic|major ♭6 pentatonic|Hirajoshi pentatonic|Insen pentatonic",
   instrumentos:"Piano / keyboard|Flute|Oboe|Violin|Viola|Cello|Double bass / bass guitar|Guitar|Clarinet (B♭)|Trumpet (B♭)|Soprano or tenor sax (B♭)|Alto or baritone sax (E♭)|French horn (F)|English horn (F)|Trombone / euphonium|Bassoon|Tuba (C)",
   tipo:'Keys', maior:'Major', menorTom:'Minor',
@@ -395,7 +395,7 @@ en: {
   aviso:'Got it! To see the guide again later, just tap this button.', entendi:'OK',
   guia:[
     ['One key at a time','<p>Practice chords, scales or a tune in <strong>all 12 keys</strong>.</p><p>The app shows only the current key, with its key signature and diatonic chords. The next ones stay hidden, so you think about each key when it comes up.</p>'],
-    ['Choose what to practice','<ul><li><strong>Chords, arpeggios or scales</strong>, with triads, seventh chords, modes, pentatonics and the Messiaen modes.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li><li><strong>Instrument:</strong> the sheet music is transposed for it.</li></ul>'],
+    ['Choose what to practice','<ul><li><strong>Chords, arpeggios or scales</strong>, with triads, seventh chords, modes, pentatonics, Barry Harris and Messiaen.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li><li><strong>Instrument:</strong> the sheet music is transposed for it.</li></ul>'],
     ['Random or not','<ul><li><strong>Random:</strong> the app picks the key the cycle starts on.</li><li><strong>I choose:</strong> you set the starting key and follow the order from there, with nothing left to chance.</li></ul>'],
     ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The 12 bars show how far you have come.</p><p>In arpeggios and scales, tap a degree (I, II, III…) to see its sheet music.</p><p>If you close the app midway, it picks up where you left off.</p>']
   ]
@@ -405,7 +405,7 @@ es: {
   opcoes:'Opciones de estudio', acorde:"Tipo de acorde", triade:'Tríadas', tetrade:'Tétradas',
   forma:"Qué estudiar", acordes:"Acordes", arpejos:"Arpegios", escalas:"Escalas", instrumento:"Instrumento de la partitura", somReal:"sonido real: {n}",
   modos:"Jónico|Dórico|Frigio|Lidio|Mixolidio|Eólico|Locrio", alterado:"Alterado", dominante:"dominante", menMel:"menor melódica", menHar:"menor armónica",
-  familia:"Tipo de escala", tonal:"Mayor / menor", pentas:"Pentatónicas", penta:"Pentatónica", mess:"Modo de transposición limitada", messNome:"Modo {n} de Messiaen", transp:"transposición {n} de {t}", mesmas:"mismas notas desde {l}", tons:"tonos enteros", octa:"octatónica", messiaen:"Messiaen",
+  familia:"Escala de base", barry:"Barry Harris", barryNomes:"mayor sexta disminuida|menor sexta disminuida", tonal:"Mayor / menor", pentas:"Pentatónicas", penta:"Pentatónica", mess:"Modo de transposición limitada", messNome:"Modo {n} de Messiaen", transp:"transposición {n} de {t}", mesmas:"mismas notas desde {l}", tons:"tonos enteros", octa:"octatónica", messiaen:"Messiaen",
   pentaNomes:"pentatónica mayor|pentatónica menor|pentatónica menor con 6ª|pentatónica dominante|pentatónica mayor ♭6|pentatónica Hirajoshi|pentatónica Insen",
   instrumentos:"Piano / teclado|Flauta|Oboe|Violín|Viola|Violonchelo|Contrabajo / bajo|Guitarra|Clarinete (Si♭)|Trompeta (Si♭)|Saxo soprano o tenor (Si♭)|Saxo alto o barítono (Mi♭)|Trompa (Fa)|Corno inglés (Fa)|Trombón / bombardino|Fagot|Tuba (Do)",
   tipo:'Tonalidades', maior:'Mayores', menorTom:'Menores',
@@ -422,7 +422,7 @@ es: {
   aviso:'¡Listo! Si quieres volver a ver la guía más tarde, solo toca este botón.', entendi:'Entendido',
   guia:[
     ['Un tono a la vez','<p>Practica acordes, escalas o una canción en los <strong>12 tonos</strong>.</p><p>La app muestra solo la tonalidad actual, con su armadura y su campo armónico. Las siguientes quedan ocultas, para que pienses en cada una cuando llegue.</p>'],
-    ['Elige qué estudiar','<ul><li><strong>Acordes, arpegios o escalas</strong>, con tríadas, tétradas, modos, pentatónicas y los modos de Messiaen.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li><li><strong>Instrumento:</strong> la partitura ya sale transportada para él.</li></ul>'],
+    ['Elige qué estudiar','<ul><li><strong>Acordes, arpegios o escalas</strong>, con tríadas, tétradas, modos, pentatónicas, Barry Harris y Messiaen.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li><li><strong>Instrumento:</strong> la partitura ya sale transportada para él.</li></ul>'],
     ['Con o sin sorteo','<ul><li><strong>Al azar:</strong> la app sortea el tono en el que empieza el ciclo.</li><li><strong>Yo elijo:</strong> marcas el tono inicial y sigues el orden desde ahí, sin sorteo.</li></ul>'],
     ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las 12 barras muestran cuánto falta.</p><p>En arpegios y escalas, toca un grado (I, II, III…) para ver su partitura.</p><p>Si cierras la app a mitad del ciclo, vuelve a donde lo dejaste.</p>']
   ]
@@ -432,7 +432,7 @@ de: {
   opcoes:'Übe-Optionen', acorde:"Akkordtyp", triade:'Dreiklänge', tetrade:'Vierklänge',
   forma:"Was üben?", acordes:"Akkorde", arpejos:"Arpeggien", escalas:"Tonleitern", instrumento:"Instrument für die Noten", somReal:"klingend: {n}",
   modos:"Ionisch|Dorisch|Phrygisch|Lydisch|Mixolydisch|Äolisch|Lokrisch", alterado:"Alteriert", dominante:"dominant", menMel:"melodisch Moll", menHar:"harmonisch Moll",
-  familia:"Skalentyp", tonal:"Dur / Moll", pentas:"Pentatonik", penta:"Pentatonik", mess:"Modus mit begrenzter Transponierbarkeit", messNome:"Messiaen-Modus {n}", transp:"Transposition {n} von {t}", mesmas:"gleiche Töne ab {l}", tons:"Ganztonleiter", octa:"oktatonisch", messiaen:"Messiaen",
+  familia:"Grundskala", barry:"Barry Harris", barryNomes:"Dur 6 vermindert|Moll 6 vermindert", tonal:"Dur / Moll", pentas:"Pentatonik", penta:"Pentatonik", mess:"Modus mit begrenzter Transponierbarkeit", messNome:"Messiaen-Modus {n}", transp:"Transposition {n} von {t}", mesmas:"gleiche Töne ab {l}", tons:"Ganztonleiter", octa:"oktatonisch", messiaen:"Messiaen",
   pentaNomes:"Dur-Pentatonik|Moll-Pentatonik|Moll-6-Pentatonik|Dominant-Pentatonik|Dur-♭6-Pentatonik|Hirajoshi-Pentatonik|Insen-Pentatonik",
   instrumentos:"Klavier / Keyboard|Flöte|Oboe|Violine|Bratsche|Cello|Kontrabass / E-Bass|Gitarre|Klarinette (B)|Trompete (B)|Sopran- oder Tenorsax (B)|Alt- oder Baritonsax (Es)|Horn (F)|Englischhorn (F)|Posaune / Euphonium|Fagott|Tuba (C)",
   tipo:'Tonarten', maior:'Dur', menorTom:'Moll',
@@ -449,7 +449,7 @@ de: {
   aviso:'Alles klar! Wenn du die Anleitung später noch einmal sehen möchtest, tippe einfach auf diesen Button.', entendi:'Verstanden',
   guia:[
     ['Eine Tonart nach der anderen','<p>Übe Akkorde, Tonleitern oder ein Stück in <strong>allen 12 Tonarten</strong>.</p><p>Die App zeigt nur die aktuelle Tonart mit Vorzeichen und leitereigenen Akkorden. Die nächsten bleiben verborgen, damit du an jede erst denkst, wenn sie dran ist.</p><p>Notennamen international: <strong>B</strong> = H, <strong>Bb</strong> = B.</p>'],
-    ['Wähle, was du übst','<ul><li><strong>Akkorde, Arpeggien oder Tonleitern</strong> mit Dreiklängen, Vierklängen, Modi, Pentatonik und Messiaen-Modi.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li><li><strong>Instrument:</strong> Die Noten werden passend transponiert.</li></ul>'],
+    ['Wähle, was du übst','<ul><li><strong>Akkorde, Arpeggien oder Tonleitern</strong> mit Dreiklängen, Vierklängen, Modi, Pentatonik, Barry Harris und Messiaen.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li><li><strong>Instrument:</strong> Die Noten werden passend transponiert.</li></ul>'],
     ['Mit oder ohne Zufall','<ul><li><strong>Zufällig:</strong> Die App lost aus, mit welcher Tonart der Zyklus beginnt.</li><li><strong>Selbst wählen:</strong> Du legst die Starttonart fest und folgst von dort der Reihenfolge, ohne Auslosung.</li></ul>'],
     ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die 12 Balken zeigen, wie weit du bist.</p><p>Bei Arpeggien und Tonleitern tippst du auf eine Stufe (I, II, III…), um ihre Noten zu sehen.</p><p>Wenn du die App zwischendurch schließt, geht es später an derselben Stelle weiter.</p>']
   ]
@@ -459,7 +459,7 @@ fr: {
   opcoes:'Options de travail', acorde:"Type d'accord", triade:'Triades', tetrade:'Tétrades',
   forma:"Que travailler ?", acordes:"Accords", arpejos:"Arpèges", escalas:"Gammes", instrumento:"Instrument de la partition", somReal:"son réel : {n}",
   modos:"Ionien|Dorien|Phrygien|Lydien|Mixolydien|Éolien|Locrien", alterado:"Altéré", dominante:"dominant", menMel:"mineur mélodique", menHar:"mineur harmonique",
-  familia:"Type de gamme", tonal:"Majeur / mineur", pentas:"Pentatoniques", penta:"Gamme pentatonique", mess:"Mode à transpositions limitées", messNome:"Mode {n} de Messiaen", transp:"transposition {n} sur {t}", mesmas:"mêmes notes à partir de {l}", tons:"par tons", octa:"octatonique", messiaen:"Messiaen",
+  familia:"Gamme de base", barry:"Barry Harris", barryNomes:"majeure sixte diminuée|mineure sixte diminuée", tonal:"Majeur / mineur", pentas:"Pentatoniques", penta:"Gamme pentatonique", mess:"Mode à transpositions limitées", messNome:"Mode {n} de Messiaen", transp:"transposition {n} sur {t}", mesmas:"mêmes notes à partir de {l}", tons:"par tons", octa:"octatonique", messiaen:"Messiaen",
   pentaNomes:"pentatonique majeure|pentatonique mineure|pentatonique mineure 6|pentatonique dominante|pentatonique majeure ♭6|pentatonique Hirajoshi|pentatonique Insen",
   instrumentos:"Piano / clavier|Flûte|Hautbois|Violon|Alto|Violoncelle|Contrebasse / basse|Guitare|Clarinette (Si♭)|Trompette (Si♭)|Sax soprano ou ténor (Si♭)|Sax alto ou baryton (Mi♭)|Cor (Fa)|Cor anglais (Fa)|Trombone / euphonium|Basson|Tuba (Ut)",
   tipo:'Tonalités', maior:'Majeures', menorTom:'Mineures',
@@ -476,7 +476,7 @@ fr: {
   aviso:"C'est noté ! Pour revoir le guide plus tard, il suffit de toucher ce bouton.", entendi:'Compris',
   guia:[
     ['Une tonalité à la fois',"<p>Travaillez des accords, des gammes ou un morceau dans les <strong>12 tonalités</strong>.</p><p>L'app n'affiche que la tonalité en cours, avec son armure et les accords de sa gamme. Les suivantes restent cachées, pour que vous pensiez à chacune au moment où elle arrive.</p>"],
-    ['Choisissez quoi travailler','<ul><li><strong>Accords, arpèges ou gammes</strong>, avec triades, tétrades, modes, pentatoniques et modes de Messiaen.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li><li><strong>Instrument :</strong> la partition est transposée pour lui.</li></ul>'],
+    ['Choisissez quoi travailler','<ul><li><strong>Accords, arpèges ou gammes</strong>, avec triades, tétrades, modes, pentatoniques, Barry Harris et Messiaen.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li><li><strong>Instrument :</strong> la partition est transposée pour lui.</li></ul>'],
     ['Avec ou sans tirage',"<ul><li><strong>Au hasard :</strong> l'app tire au sort la tonalité de départ.</li><li><strong>Je choisis :</strong> vous fixez la tonalité de départ et suivez l'ordre à partir de là, sans tirage.</li></ul>"],
     ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les 12 barres montrent où vous en êtes.</p><p>Pour les arpèges et les gammes, touchez un degré (I, II, III…) pour voir sa partition.</p><p>Si vous fermez l'app en cours de cycle, elle reprend là où vous en étiez.</p>"]
   ]
@@ -486,7 +486,7 @@ it: {
   opcoes:'Opzioni di studio', acorde:"Tipo di accordo", triade:'Triadi', tetrade:'Quadriadi',
   forma:"Cosa studiare", acordes:"Accordi", arpejos:"Arpeggi", escalas:"Scale", instrumento:"Strumento della partitura", somReal:"suono reale: {n}",
   modos:"Ionico|Dorico|Frigio|Lidio|Misolidio|Eolio|Locrio", alterado:"Alterato", dominante:"dominante", menMel:"minore melodica", menHar:"minore armonica",
-  familia:"Tipo di scala", tonal:"Magg. / minore", pentas:"Pentatoniche", penta:"Scala pentatonica", mess:"Modo a trasposizione limitata", messNome:"Modo {n} di Messiaen", transp:"trasposizione {n} di {t}", mesmas:"stesse note a partire da {l}", tons:"esatonale", octa:"ottatonica", messiaen:"Messiaen",
+  familia:"Scala di base", barry:"Barry Harris", barryNomes:"maggiore sesta diminuita|minore sesta diminuita", tonal:"Magg. / minore", pentas:"Pentatoniche", penta:"Scala pentatonica", mess:"Modo a trasposizione limitata", messNome:"Modo {n} di Messiaen", transp:"trasposizione {n} di {t}", mesmas:"stesse note a partire da {l}", tons:"esatonale", octa:"ottatonica", messiaen:"Messiaen",
   pentaNomes:"pentatonica maggiore|pentatonica minore|pentatonica minore 6|pentatonica dominante|pentatonica maggiore ♭6|pentatonica Hirajoshi|pentatonica Insen",
   instrumentos:"Pianoforte / tastiera|Flauto|Oboe|Violino|Viola|Violoncello|Contrabbasso / basso|Chitarra|Clarinetto (Si♭)|Tromba (Si♭)|Sax soprano o tenore (Si♭)|Sax contralto o baritono (Mi♭)|Corno (Fa)|Corno inglese (Fa)|Trombone / eufonio|Fagotto|Tuba (Do)",
   tipo:'Tonalità', maior:'Maggiori', menorTom:'Minori',
@@ -503,7 +503,7 @@ it: {
   aviso:'Va bene! Se vuoi rivedere la guida più tardi, tocca questo pulsante.', entendi:'Ho capito',
   guia:[
     ['Una tonalità alla volta',"<p>Studia accordi, scale o un brano in tutte le <strong>12 tonalità</strong>.</p><p>L'app mostra solo la tonalità attuale, con l'armatura di chiave e gli accordi della scala. Le successive restano nascoste, così pensi a ognuna quando arriva.</p>"],
-    ['Scegli cosa studiare','<ul><li><strong>Accordi, arpeggi o scale</strong>, con triadi, quadriadi, modi, pentatoniche e modi di Messiaen.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li><li><strong>Strumento:</strong> la partitura è già trasposta.</li></ul>'],
+    ['Scegli cosa studiare','<ul><li><strong>Accordi, arpeggi o scale</strong>, con triadi, quadriadi, modi, pentatoniche, Barry Harris e Messiaen.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li><li><strong>Strumento:</strong> la partitura è già trasposta.</li></ul>'],
     ['Con o senza sorteggio',"<ul><li><strong>A caso:</strong> l'app sorteggia la tonalità da cui parte il ciclo.</li><li><strong>Scelgo io:</strong> imposti la tonalità iniziale e segui l'ordine da lì, senza sorteggio.</li></ul>"],
     ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le 12 barre mostrano a che punto sei.</p><p>In arpeggi e scale, tocca un grado (I, II, III…) per vederne la partitura.</p><p>Se chiudi l'app a metà ciclo, riprende da dove eri rimasto.</p>"]
   ]
@@ -540,12 +540,18 @@ const MESSIAEN = {
   1:[[0,2,4,6,8,10],2], 2:[[0,1,3,4,6,7,9,10],3], 3:[[0,2,3,4,6,7,8,10,11],4], 4:[[0,1,2,5,6,7,8,11],6],
   5:[[0,1,5,6,7,11],6], 6:[[0,2,4,5,6,8,10,11],6], 7:[[0,1,2,3,5,6,7,8,9,11],6]
 };
-const familiaAtual=()=>escolha.forma==="escalas"?escolha.familia:"tonal";
+// Barry Harris: escala de 8 notas em que o acorde de sexta se alterna com o diminuto
+const BARRY = { maior:[0,2,4,5,7,8,9,11], menor:[0,2,3,5,7,8,9,11], letras:[0,1,2,3,4,5,5,6] };
+const GRAUS_BARRY=["I","II","III","IV","V","♭VI","VI","VII"];
+
+// Pentatônicas e Messiaen só existem como escala; Barry Harris vale também para acordes e arpejos
+const soEscala=f=>f==="pentas"||f==="messiaen";
+const familiaAtual=()=>escolha.forma!=="escalas"&&soEscala(escolha.familia)?"tonal":escolha.familia;
 function tipoAtual(){
   let f=familiaAtual();
-  return f==="tonal" ? escolha.tipo : f==="pentas"&&PENTAS[escolha.penta][2] ? "menor" : "maior";
+  return !soEscala(f) ? escolha.tipo : f==="pentas"&&PENTAS[escolha.penta][2] ? "menor" : "maior";
 }
-const semM=t=>familiaAtual()==="tonal"?t:t.replace("m","");
+const semM=t=>soEscala(familiaAtual())?t.replace("m",""):t;
 
 // Clave, semitons entre o som real e o escrito, e nota escrita mais grave a usar (MIDI)
 const INSTRUMENTOS = {
@@ -575,12 +581,12 @@ function aplicar(){
   modo=escolha.modo;
   listaAtual=(tipoAtual()==="maior"?ciclo:cicloMenor).slice();
   let f=familiaAtual();
-  el("grupo-familia").hidden = escolha.forma!=="escalas";
+  document.querySelectorAll('[data-grupo="familia"] button').forEach(b=>{ b.hidden=escolha.forma!=="escalas"&&soEscala(b.dataset.valor); });
   el("grupo-penta").hidden = f!=="pentas";
   el("grupo-mess").hidden = f!=="messiaen";
-  el("grupo-tipo").hidden = f!=="tonal";
+  el("grupo-tipo").hidden = soEscala(f);
   el("grupo-menor").hidden = f!=="tonal"||escolha.tipo==="maior";
-  el("grupo-acorde").hidden = escolha.forma==="escalas";
+  el("grupo-acorde").hidden = escolha.forma==="escalas"||f==="barry";
 
   // O tom inicial é guardado como nota (0 = C), para valer em maior e em menor
   el("tons").hidden = escolha.inicio!=="escolhido";
@@ -588,9 +594,9 @@ function aplicar(){
 
   let nomes=[];
   document.querySelectorAll("[data-grupo]").forEach(g=>g.querySelectorAll("button").forEach(b=>{
-    let grupo=g.dataset.grupo, sim=b.dataset.valor===escolha[grupo];
+    let grupo=g.dataset.grupo, sim=b.dataset.valor===(grupo==="familia"?f:escolha[grupo]);
     b.setAttribute("aria-pressed",String(sim));
-    if(sim && grupo!=="inicio" && !g.parentNode.hidden && !(grupo==="familia"&&f!=="messiaen")) nomes.push(b.textContent);
+    if(sim && grupo!=="inicio" && !g.parentNode.hidden && !(grupo==="familia"&&f!=="messiaen"&&f!=="barry")) nomes.push(b.textContent);
   }));
   let maiuscula=x=>x[0].toUpperCase()+x.slice(1);
   let pentas=T("pentaNomes").split("|").map(maiuscula);
@@ -791,7 +797,20 @@ function grafia(raiz,ints){
 }
 
 // colunas: lista de acordes (cada um, uma lista de notas); rotulos: texto sob cada coluna
-function desenharPauta(t,colunas,rotulos,cabeca){
+function desenharPauta(t,colunas,rotulos,cabeca,porLinha=colunas.length){
+  let partes=[], topo, altura;
+  for(let i=0;i<colunas.length;i+=porLinha){
+    let s=linhaDePauta(t,colunas.slice(i,i+porLinha),rotulos.slice(i,i+porLinha),cabeca);
+    topo=s.topo; altura=s.altura;
+    partes.push("<g transform='translate(0 "+partes.length*altura+")'>"+s.svg+"</g>");
+  }
+  let p=el("pauta");
+  p.setAttribute("viewBox","0 "+topo+" 340 "+altura*partes.length);
+  p.setAttribute("aria-label",rotulos.join(", "));
+  p.innerHTML=partes.join("");
+}
+
+function linhaDePauta(t,colunas,rotulos,cabeca){
   let [clave,,minimo]=INSTRUMENTOS[escolha.instrumento];
   let [base,ref,desl]=CLAVES[clave], y=g=>40-(g-base)*5;
   let use=(id,x,yy)=>"<use href='#g-"+id+"' x='"+x.toFixed(1)+"' y='"+yy+"'/>";
@@ -808,33 +827,33 @@ function desenharPauta(t,colunas,rotulos,cabeca){
   });
   x+=6;
 
-  let passo=(L-6-x)/colunas.length, meia=cabeca==="semibreve"?8.45:5.9;
+  let passo=(L-6-x)/colunas.length, meia=cabeca==="semibreve"?8.45:5.9, melodia=colunas[0].length===1;
   let fundo=clave==="sol8"?67:clave==="fa"?42:clave==="do"?42:58, topo=clave.startsWith("sol")?-15:-3;
   // Altura fixa por instrumento, para a tela não pular de um tom para o outro
   let alt=n=>12*Math.floor(n/7)+12+semitons[letras[n%7]], g0=0;
   while(alt(g0)<minimo) g0++;
   fundo=Math.max(fundo,y(g0-1)+8); topo=Math.min(topo,y(g0+14)-15);
-  if(cabeca==="semibreve"){ fundo=Math.max(58,fundo); topo=Math.min(-15,topo); }
+  if(!melodia){ fundo=Math.max(58,fundo); topo=Math.min(-15,topo); }
 
   colunas.forEach((notas,i)=>{
-    let cx=x+passo*(i+.5)+3;
-    notas.forEach(n=>{
-      let yy=y(n.grau), ac=ACIDENTE(n.nome);
+    // Notas vizinhas (segundas) num acorde: a de cima vai para a direita
+    let lado=[];
+    notas.forEach((n,k)=>lado.push(k>0&&n.grau-notas[k-1].grau===1&&!lado[k-1]));
+    let coluna=x+passo*(i+.5)+3-(lado.includes(true)?meia*.6:0);
+    notas.forEach((n,k)=>{
+      let yy=y(n.grau), ac=ACIDENTE(n.nome), cx=coluna+(lado[k]?2*meia-.4:0);
       for(let l=50;l<=yy;l+=10) linhas+="M"+(cx-meia-4).toFixed(1)+" "+l+"h"+(2*meia+8);
       for(let l=-10;l>=yy;l-=10) linhas+="M"+(cx-meia-4).toFixed(1)+" "+l+"h"+(2*meia+8);
       svg+=use(cabeca,cx-meia,yy);
       // Numa escala, o acidente vale até o fim do compasso (ex.: Eb seguido de E pede bequadro)
       let vigente=n.grau in noCompasso ? noCompasso[n.grau] : naArmadura[n.grau%7]||0;
-      if(cabeca==="preta") noCompasso[n.grau]=ac;
-      if(ac!==vigente) svg+=use(SIMBOLO[ac],cx-meia-LARGURA[SIMBOLO[ac]]-1.8,yy);
+      if(melodia) noCompasso[n.grau]=ac;
+      if(ac!==vigente) svg+=use(SIMBOLO[ac],coluna-meia-LARGURA[SIMBOLO[ac]]-(melodia?1.8:1.2),yy);
     });
-    svg+="<text x='"+cx.toFixed(1)+"' y='"+(fundo+13)+"'>"+rotulos[i]+"</text>";
+    svg+="<text x='"+(x+passo*(i+.5)+3).toFixed(1)+"' y='"+(fundo+13)+"'>"+rotulos[i]+"</text>";
   });
 
-  let p=el("pauta");
-  p.setAttribute("viewBox","0 "+topo+" "+L+" "+(fundo+18-topo));
-  p.setAttribute("aria-label",rotulos.join(", "));
-  p.innerHTML="<path class='linhas' fill='none' d='"+linhas+"'/><g fill='currentColor'>"+svg+"</g>";
+  return { topo, altura:fundo+18-topo, svg:"<path class='linhas' fill='none' d='"+linhas+"'/><g fill='currentColor'>"+svg+"</g>" };
 }
 
 function nomeDoModo(i){
@@ -843,6 +862,37 @@ function nomeDoModo(i){
   return (menorModo==="melodica"
     ? [T("menMel"),m[1]+" ♭2",m[3]+" ♯5",m[3]+" ♭7",m[4]+" ♭13",m[6]+" ♮2",T("alterado")]
     : [T("menHar"),m[6]+" ♮6",m[0]+" ♯5",m[1]+" ♯4",m[2]+" "+T("dominante"),m[3]+" ♯2",T("alterado")+" ♭♭7"])[i];
+}
+
+function desenharBarry(t){
+  let raiz=t.replace("m",""), menor=t.includes("m"), minimo=INSTRUMENTOS[escolha.instrumento][2], g=escolha.grau;
+  let notas=BARRY[menor?"menor":"maior"].map((n,i)=>nota(letras[(LETRA(raiz)+BARRY.letras[i])%7],(semitomDe(raiz)+n)%12))
+    .map((n,i,a)=>n.endsWith("bb") ? nota(a[i-1][0],(semitomDe(raiz)+8)%12) : n);   // em Db, A em vez de Bbb
+  // Terças dentro da escala: nos graus I, III, V e VI sai o acorde de sexta (e inversões); nos outros, o diminuto
+  let sexta=raiz+(menor?"m6":"6"), empilha=i=>[0,2,4,6].map(k=>notas[(i+k)%8]);
+  let cifras=notas.map((n,i)=>i===0?sexta:[2,4,6].includes(i)?sexta+"/"+n:n+"°");
+
+  if(escolha.forma==="acordes"){
+    el("campo").innerHTML=cifras.map((a,i)=>"<li><small>"+GRAUS_BARRY[i]+"</small><span>"+a.replace("/","<wbr>/")+"</span></li>").join("");
+    el("tituloPauta").textContent="";
+    desenharPauta(t,notas.map((_,i)=>subir(empilha(i),minimoDosAcordes())),GRAUS_BARRY,"semibreve",4);
+    return;
+  }
+
+  let escalas=escolha.forma==="escalas", desde=T("aPartir",{n:notas[g]});
+  el("campo").innerHTML=notas.map((n,i)=>"<li class='grau'><button type='button' data-grau='"+i+"' aria-pressed='"+(i===g)+"'><small>"+GRAUS_BARRY[i]+"</small><span>"+(escalas?n:cifras[i].replace("/","<wbr>/"))+"</span></button></li>").join("");
+  el("tituloPauta").innerHTML=escalas
+    ? raiz+" "+T("barryNomes").split("|")[menor?1:0]+(g?" <small>• "+desde[0].toLowerCase()+desde.slice(1)+"</small>":"")
+    : cifras[g];
+  let linha=escalas ? notas.map((_,k)=>notas[(g+k)%8]) : empilha(g);
+  linha=linha.concat(linha[0]);
+  desenharPauta(t,subir(linha,minimo).map(n=>[n]),linha,"preta");
+}
+
+// Região confortável de leitura para acordes empilhados
+function minimoDosAcordes(){
+  let clave=INSTRUMENTOS[escolha.instrumento][0];
+  return clave==="fa"?41:clave==="do"?48:58;
 }
 
 // Pentatônicas e modos de Messiaen: a grade escolhe por qual nota da escala começar
@@ -875,17 +925,17 @@ function desenharCampo(t){
   el("mesmas").hidden=true;
   el("campo").hidden=false;
   el("campo").className="";
-  if(familiaAtual()!=="tonal") return desenharSimetrica(t);
+  if(soEscala(familiaAtual())) return desenharSimetrica(t);
+  if(familiaAtual()==="barry") return desenharBarry(t);
 
-  let cifras=campo(t), notas=notasDaEscala(t), g=escolha.grau, minimo=INSTRUMENTOS[escolha.instrumento][2];
+  let cifras=campo(t), notas=notasDaEscala(t), g=escolha.grau<7?escolha.grau:0, minimo=INSTRUMENTOS[escolha.instrumento][2];
   let quebra=a=>a.replace("(","<wbr>("), pula=tipoAcorde==="triade"?[0,2,4]:[0,2,4,6];
   let empilha=i=>pula.map(k=>notas[(i+k)%7]);
 
   if(escolha.forma==="acordes"){
     el("campo").innerHTML=cifras.map((a,i)=>"<li><small>"+GRAUS[i]+"</small><span>"+quebra(a)+"</span></li>").join("");
     el("tituloPauta").textContent="";
-    let clave=INSTRUMENTOS[escolha.instrumento][0], grave=clave==="fa"?41:clave==="do"?48:58;
-    desenharPauta(t,notas.map((_,i)=>subir(empilha(i),grave)),GRAUS,"semibreve");
+    desenharPauta(t,notas.map((_,i)=>subir(empilha(i),minimoDosAcordes())),GRAUS,"semibreve");
     return;
   }
 
@@ -977,7 +1027,7 @@ function trocarIdioma(novo){
   if(s&&s.escolha&&PENTAS.hasOwnProperty(s.escolha.penta)&&Number.isInteger(s.escolha.penta)) escolha.penta=s.escolha.penta;
   if(s&&s.escolha&&MESSIAEN.hasOwnProperty(s.escolha.mess)) escolha.mess=Number(s.escolha.mess);
   if(s&&s.escolha&&INSTRUMENTOS.hasOwnProperty(s.escolha.instrumento)) escolha.instrumento=s.escolha.instrumento;
-  if(s&&s.escolha&&[0,1,2,3,4,5,6].includes(s.escolha.grau)) escolha.grau=s.escolha.grau;
+  if(s&&s.escolha&&[0,1,2,3,4,5,6,7].includes(s.escolha.grau)) escolha.grau=s.escolha.grau;
   aplicar();
   let valida=a=>Array.isArray(a)&&a.every(t=>listaAtual.includes(t))&&new Set(a).size===a.length;
   if(s&&valida(s.restantes)) embaralhadas=s.restantes; else iniciar();
