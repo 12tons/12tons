@@ -252,16 +252,14 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
   background: var(--bg);
   animation: sair 0.4s ease 2.4s forwards;
 }
-#dado { width: min(250px, 66vw); aspect-ratio: 1; animation: acender 0.25s ease both; }
+#dado { width: min(250px, 66vw); aspect-ratio: 1; }
 #dado polygon { stroke: #12284b; stroke-width: 3.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 #dado text { font-weight: 700; text-anchor: middle; fill: #fff; }
 #dado .frente text { fill: #12284b; }
-@keyframes acender { from { opacity: 0; } to { opacity: 1; } }
 @keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes sair { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
   .trocou { animation: none; }
-  #dado { animation: none; }
   #abertura { animation-duration: 0.01s; animation-delay: 0.9s; }
 }
 
@@ -1560,7 +1558,9 @@ function trocarIdioma(novo){
     svg.append(g);
     return {g,p,e,cores:nota==="C"?[[245,158,11],[255,190,74]]:[[42,102,179],[100,165,242]]};
   });
-  // Gira tudo em torno de um eixo inclinado; com ângulo 0, é o desenho do ícone
+  // Gira tudo em torno de um eixo inclinado; com ângulo 0, é o desenho do ícone.
+  // Começa e termina nessa posição (voltas inteiras), já girando e do tamanho do ícone: no app instalado,
+  // o Android mostra antes o ícone parado, e assim parece que é o mesmo dado que saiu rolando
   let [ex,ey,ez]=[.62,.74,.26].map((v,_,a)=>v/Math.hypot(...a));
   function posar(ang){
     let c=Math.cos(ang), s=Math.sin(ang), k=1-c;
@@ -1579,13 +1579,17 @@ function trocarIdioma(novo){
     });
   }
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return posar(0);
+  const VOLTAS=2;
   let inicio=null;
-  posar(-5*Math.PI);
+  posar(0);
+  svg.style.transform="scale(.66)";
   requestAnimationFrame(function quadro(agora){
     if(!svg.isConnected) return;
     inicio=inicio===null?agora:inicio;
     let x=Math.min(1,(agora-inicio)/DURA);
-    posar(-5*Math.PI*Math.pow(1-x,3));
+    let falta=Math.pow(1-x,3);
+    posar(-2*Math.PI*VOLTAS*falta);
+    svg.style.transform="scale("+(1-.34*Math.pow(1-x,5)).toFixed(4)+")";
     if(x<1) requestAnimationFrame(quadro);
   });
 })();
