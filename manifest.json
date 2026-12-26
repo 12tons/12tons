@@ -1,7 +1,7 @@
 {
   "id": "/12tons/",
   "name": "Sorteador de Tonalidades",
-  "short_name": "Sorteador",
+  "short_name": "Sorteador de Tonalidades",
   "description": "Sorteie uma tonalidade e estude o campo harmônico nos 12 tons.",
   "lang": "pt-BR",
   "start_url": "./",
