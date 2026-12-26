@@ -50,7 +50,8 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
 - Visual do Mustimer: fundo azul-escuro, azul-claro `#cde3fe` e laranja discreto `#f59e0b`.
 - Uma tonalidade por vez: as próximas ficam escondidas, de propósito, pelo efeito cognitivo.
 - O tom inicial pode ser sorteado ou escolhido (modo linear, sem sorteio).
-- Nos menores, C#m e G#m em vez de Dbm e Abm. Cifras internacionais em todos os idiomas.
+- Nos menores, C#m e G#m em vez de Dbm e Abm. Cifras internacionais em todos os idiomas. Tônica da menor
+  harmônica: `Cm(7M)`; da melódica: `Cm6`, com a sétima maior subentendida.
 - Escalas: maior, menores e seus modos; pentatônicas (7 tipos); Barry Harris (maior e menor 6 diminuta, também
   em acordes e arpejos); os 7 modos de Messiaen; coleções da pessoa.
 - Coleções: de 2 a 12 notas, como escala (crescente) ou série (na ordem tocada, com retrógrado, inversão e

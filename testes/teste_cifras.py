@@ -4,8 +4,9 @@ from comum import *
 
 # Intervalos de cada cifra: tríades e tétrades (as tensões entre parênteses não mudam a tétrade)
 TRI = {'': (0,4,7), 'm': (0,3,7), '°': (0,3,6), '(#5)': (0,4,8)}
-TET = {'7M': (0,4,7,11), 'm7': (0,3,7,10), '7': (0,4,7,10), 'ø': (0,3,6,10), '°': (0,3,6,9), 'm(7M)': (0,3,7,11), 'm7M6': (0,3,7,11),
-       '7M(#5)': (0,4,8,11), 'maj7(#5)': (0,4,8,11), '7(#11)': (0,4,7,10), '7(b13)': (0,4,7,10)}
+TET = {'7M': (0,4,7,11), 'm7': (0,3,7,10), '7': (0,4,7,10), 'ø': (0,3,6,10), '°': (0,3,6,9), 'm(7M)': (0,3,7,11), 'm6': (0,3,7,11),   # sétima maior subentendida na tônica
+      
+       '7M(#5)': (0,4,8,11), '7(#11)': (0,4,7,10), '7(b13)': (0,4,7,10)}
 
 with sync_playwright() as p:
     b = p.chromium.launch(**chrome()); pg = b.new_page(locale='pt-BR'); e = []; pg.on('pageerror', lambda x: e.append(str(x)))

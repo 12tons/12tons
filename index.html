@@ -1091,7 +1091,8 @@ function campo(t){
   if(menorModo==="melodica"){
     e=escala(t,mel);
     if(triade) return [e[0]+"m",e[1]+"m",e[2]+"(#5)",e[3],e[4],e[5]+"°",e[6]+"°"];
-    return [e[0]+"m7M6",e[1]+"m7",e[2]+"maj7(#5)",e[3]+"7(#11)",e[4]+"7(b13)",e[5]+"ø",e[6]+"ø"];
+    // m6: na função de tônica, a sétima maior fica subentendida
+    return [e[0]+"m6",e[1]+"m7",e[2]+"7M(#5)",e[3]+"7(#11)",e[4]+"7(b13)",e[5]+"ø",e[6]+"ø"];
   }
 }
 
