@@ -54,6 +54,13 @@ button:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
   gap: 14px;
 }
 
+.topo { position: relative; min-height: 36px; display: flex; justify-content: center; padding: 0 40px 0 0; }
+.idiomas { display: flex; gap: 5px; }
+.idiomas button { background: var(--card); border: 1px solid var(--card-light); border-radius: 10px; width: 38px; height: 34px; font-size: 1.1rem; line-height: 1; opacity: 0.6; }
+.idiomas button[aria-pressed="true"] { opacity: 1; border-color: var(--primary); background: rgba(59, 130, 246, 0.2); }
+#abrirGuia { position: absolute; right: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; border: none; background: #e2e8f0; color: #0f172a; font-weight: 700; font-size: 1rem; }
+@media (max-width: 355px) { .idiomas { gap: 3px; } .idiomas button { width: 34px; } }
+
 header { text-align: center; padding: 4px 0 6px; }
 h1 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; color: var(--azul); }
 h1 b { font-weight: inherit; color: var(--laranja); }
@@ -80,6 +87,8 @@ header p { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
   transition: background 0.15s, border-color 0.15s;
 }
 .seg button[aria-pressed="true"] { background: rgba(59, 130, 246, 0.25); border-color: var(--primary); color: var(--azul); }
+
+#tons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
 
 /* Opções: abertas antes do sorteio, recolhidas durante o estudo (igual às gavetas do Mustimer) */
 #opcoes { padding: 0 18px; }
@@ -137,6 +146,37 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 18px; 
 svg rect { fill: var(--text); }
 svg rect.b7 { fill: var(--laranja); }
 
+/* Guia rápido, no modelo do Mustimer */
+#guia { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; overflow-y: auto; padding: 16px; background: rgba(15, 23, 42, 0.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.guia-caixa { width: 100%; max-width: 390px; margin: auto; }
+.guia-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+#guiaX { width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(148, 163, 184, 0.35); font-size: 1.25rem; line-height: 1; }
+.guia-cartao { background: #fff; color: #334155; border-radius: 18px; padding: 22px; min-height: 322px; box-shadow: 0 9px 0 -5px #cbd5e1, 0 18px 0 -10px #94a3b8, 0 26px 45px rgba(2, 6, 23, 0.5); touch-action: pan-y; }
+#guiaNome { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: #2563eb; margin-bottom: 6px; }
+#guiaTitulo { font-size: 1.3rem; font-weight: 700; line-height: 1.25; color: #0f172a; margin-bottom: 12px; outline: none; }
+#guiaTexto { font-size: 0.97rem; line-height: 1.55; }
+#guiaTexto p + p { margin-top: 10px; }
+#guiaTexto ul { padding-left: 18px; }
+#guiaTexto li + li { margin-top: 8px; }
+#guiaTexto strong { color: #0f172a; }
+#guiaPontos { display: flex; justify-content: center; margin: 26px 0 8px; }
+#guiaPontos button { background: none; border: none; padding: 10px 4px; }
+#guiaPontos i { display: block; width: 8px; height: 8px; border-radius: 4px; background: #64748b; transition: width 0.2s; }
+#guiaPontos [aria-current] i { width: 22px; background: #60a5fa; }
+.guia-acoes { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+.guia-acoes button { border: none; background: none; font-size: 0.92rem; font-weight: 600; min-height: 42px; padding: 0 16px; border-radius: 10px; }
+#guiaPular { padding-left: 4px; }
+#guiaVoltar { background: var(--card-light); margin-right: 8px; }
+#guiaAvancar { background: var(--primary); color: #fff; }
+#guiaNaoAbrir { display: block; margin: 12px auto 0; background: none; border: none; text-decoration: underline; text-underline-offset: 3px; font-size: 0.92rem; padding: 10px; }
+
+/* Destaque no "?" quando a pessoa pede para o guia não abrir mais */
+#aviso::before { content: ""; position: fixed; inset: 0; z-index: 40; background: rgba(2, 6, 23, 0.78); }
+#aviso div { position: absolute; z-index: 41; right: 0; top: 96px; width: min(280px, 100%); padding: 16px; background: var(--card); border: 1px solid var(--card-light); border-radius: var(--radius); font-size: 0.95rem; line-height: 1.5; }
+#aviso svg { position: absolute; z-index: 41; right: 10px; top: 42px; }
+#aviso button { display: block; margin: 12px 0 0 auto; padding: 10px 18px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-weight: 600; }
+.avisando #abrirGuia { z-index: 41; box-shadow: 0 0 0 4px var(--laranja); }
+
 dialog { margin: auto; width: min(360px, calc(100vw - 32px)); background: var(--card); color: var(--text); border: 1px solid var(--card-light); border-radius: var(--radius); padding: 20px; }
 dialog::backdrop { background: rgba(2, 6, 23, 0.7); }
 dialog h2 { font-size: 1.1rem; margin-bottom: 12px; }
@@ -175,10 +215,35 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
 
 <div id="abertura" aria-hidden="true"><svg viewBox="0 0 58 20" aria-hidden="true"><rect class="" style="--n:0" x="0" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:1" x="5" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:2" x="10" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:3" x="15" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:4" x="20" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:5" x="25" y="4" width="3" height="16" rx="1.5"/><rect class="b7" style="--n:6" x="30" y="0" width="3" height="20" rx="1.5"/><rect class="" style="--n:7" x="35" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:8" x="40" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:9" x="45" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:10" x="50" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:11" x="55" y="4" width="3" height="16" rx="1.5"/></svg><span>12tons</span></div>
 
-<div class="container">
+<div id="guia" role="dialog" aria-modal="true" aria-labelledby="guiaTitulo" hidden>
+  <div class="guia-caixa">
+    <div class="guia-topo"><div class="idiomas" role="group" aria-label="Language"><button type="button" data-idioma="pt" aria-label="Português" title="Português" aria-pressed="false">🇧🇷</button><button type="button" data-idioma="en" aria-label="English" title="English" aria-pressed="false">🇺🇸</button><button type="button" data-idioma="es" aria-label="Español" title="Español" aria-pressed="false">🇪🇸</button><button type="button" data-idioma="de" aria-label="Deutsch" title="Deutsch" aria-pressed="false">🇩🇪</button><button type="button" data-idioma="fr" aria-label="Français" title="Français" aria-pressed="false">🇫🇷</button><button type="button" data-idioma="it" aria-label="Italiano" title="Italiano" aria-pressed="false">🇮🇹</button></div><button type="button" id="guiaX">&times;</button></div>
+    <div class="guia-cartao">
+      <p id="guiaNome"></p>
+      <h2 id="guiaTitulo" tabindex="-1"></h2>
+      <div id="guiaTexto"></div>
+    </div>
+    <div id="guiaPontos"></div>
+    <div class="guia-acoes">
+      <button type="button" id="guiaPular" data-t="pular"></button>
+      <span><button type="button" id="guiaVoltar" data-t="voltar"></button><button type="button" id="guiaAvancar"></button></span>
+    </div>
+    <button type="button" id="guiaNaoAbrir" data-t="naoAbrir"></button>
+  </div>
+</div>
+
+<div class="container" id="app">
+  <div class="topo">
+    <div class="idiomas" role="group" aria-label="Language"><button type="button" data-idioma="pt" aria-label="Português" title="Português" aria-pressed="false">🇧🇷</button><button type="button" data-idioma="en" aria-label="English" title="English" aria-pressed="false">🇺🇸</button><button type="button" data-idioma="es" aria-label="Español" title="Español" aria-pressed="false">🇪🇸</button><button type="button" data-idioma="de" aria-label="Deutsch" title="Deutsch" aria-pressed="false">🇩🇪</button><button type="button" data-idioma="fr" aria-label="Français" title="Français" aria-pressed="false">🇫🇷</button><button type="button" data-idioma="it" aria-label="Italiano" title="Italiano" aria-pressed="false">🇮🇹</button></div>
+    <button type="button" id="abrirGuia">?</button>
+    <div id="aviso" hidden>
+      <svg width="44" height="50" viewBox="0 0 44 58" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 54C24 50 34 34 34 8"/><path d="M24 17L34 6L42 19"/></svg>
+      <div role="status"><span data-t="aviso"></span><button type="button" id="avisoOk" data-t="entendi"></button></div>
+    </div>
+  </div>
   <header>
-    <h1 aria-label="Sorteador de Tonalidades">Sorteador de Tonal<b>i</b>dades</h1>
-    <p>Um tom de cada vez, até completar os 12</p>
+    <h1 data-t="titulo">Sorteador de Tonal<b>i</b>dades</h1>
+    <p data-t="sub">Um tom de cada vez, até completar os 12</p>
   </header>
 
   <section class="card" id="estudo" aria-label="Tonalidade atual" hidden>
@@ -192,30 +257,35 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
       <ol id="campo" aria-label="Campo harmônico"></ol>
     </div>
     <div class="acoes">
-      <button type="button" id="anterior">Anterior</button>
+      <button type="button" id="anterior" data-t="anterior">Anterior</button>
       <button type="button" id="nova">Sortear outra ordem</button>
     </div>
   </section>
 
   <details class="card" id="opcoes" open>
-    <summary><span><b>Opções de estudo</b><span id="resumo"></span></span>
+    <summary><span><b data-t="opcoes">Opções de estudo</b><span id="resumo"></span></span>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="corpo-opcoes">
       <div class="grupo" id="grupo-acorde">
-        <span class="rotulo" id="rot-acorde">Acordes</span>
-        <div class="seg seg-2" data-grupo="acorde" role="group" aria-labelledby="rot-acorde"><button type="button" data-valor="triade" aria-pressed="false">Tríades</button><button type="button" data-valor="tetrade" aria-pressed="false">Tétrades</button></div>
+        <span class="rotulo" id="rot-acorde" data-t="acorde">Acordes</span>
+        <div class="seg seg-2" data-grupo="acorde" role="group" aria-labelledby="rot-acorde"><button type="button" data-valor="triade" data-t="triade" aria-pressed="false">Tríades</button><button type="button" data-valor="tetrade" data-t="tetrade" aria-pressed="false">Tétrades</button></div>
       </div>
       <div class="grupo" id="grupo-tipo">
-        <span class="rotulo" id="rot-tipo">Tonalidades</span>
-        <div class="seg seg-2" data-grupo="tipo" role="group" aria-labelledby="rot-tipo"><button type="button" data-valor="maior" aria-pressed="false">Maiores</button><button type="button" data-valor="menor" aria-pressed="false">Menores</button></div>
+        <span class="rotulo" id="rot-tipo" data-t="tipo">Tonalidades</span>
+        <div class="seg seg-2" data-grupo="tipo" role="group" aria-labelledby="rot-tipo"><button type="button" data-valor="maior" data-t="maior" aria-pressed="false">Maiores</button><button type="button" data-valor="menor" data-t="menorTom" aria-pressed="false">Menores</button></div>
       </div>
       <div class="grupo" id="grupo-menor" hidden>
-        <span class="rotulo" id="rot-menor">Escala menor</span>
-        <div class="seg seg-3" data-grupo="menor" role="group" aria-labelledby="rot-menor"><button type="button" data-valor="natural" aria-pressed="false">Natural</button><button type="button" data-valor="harmonica" aria-pressed="false">Harmônica</button><button type="button" data-valor="melodica" aria-pressed="false">Melódica</button></div>
+        <span class="rotulo" id="rot-menor" data-t="menor">Escala menor</span>
+        <div class="seg seg-3" data-grupo="menor" role="group" aria-labelledby="rot-menor"><button type="button" data-valor="natural" data-t="natural" aria-pressed="false">Natural</button><button type="button" data-valor="harmonica" data-t="harmonica" aria-pressed="false">Harmônica</button><button type="button" data-valor="melodica" data-t="melodica" aria-pressed="false">Melódica</button></div>
+      </div>
+      <div class="grupo" id="grupo-inicio">
+        <span class="rotulo" id="rot-inicio" data-t="inicio">Tom inicial</span>
+        <div class="seg seg-2" data-grupo="inicio" role="group" aria-labelledby="rot-inicio"><button type="button" data-valor="sorteado" data-t="sorteado" aria-pressed="false">Sorteado</button><button type="button" data-valor="escolhido" data-t="escolhido" aria-pressed="false">Eu escolho</button></div>
+        <div class="seg" id="tons" role="group" aria-labelledby="rot-inicio" hidden></div>
       </div>
       <div class="grupo" id="grupo-modo">
-        <span class="rotulo" id="rot-modo">Ordem do ciclo</span>
-        <div class="seg seg-5" data-grupo="modo" role="group" aria-labelledby="rot-modo"><button type="button" data-valor="quintas" aria-pressed="false">Quintas</button><button type="button" data-valor="quartas" aria-pressed="false">Quartas</button><button type="button" data-valor="cromaticoAsc" aria-pressed="false" aria-label="Cromático ascendente">Crom. ↑</button><button type="button" data-valor="cromaticoDesc" aria-pressed="false" aria-label="Cromático descendente">Crom. ↓</button><button type="button" data-valor="random" aria-pressed="false">Aleatória</button></div>
+        <span class="rotulo" id="rot-modo" data-t="modo">Ordem do ciclo</span>
+        <div class="seg seg-5" data-grupo="modo" role="group" aria-labelledby="rot-modo"><button type="button" data-valor="quintas" data-t="quintas" aria-pressed="false">Quintas</button><button type="button" data-valor="quartas" data-t="quartas" aria-pressed="false">Quartas</button><button type="button" data-valor="cromaticoAsc" data-t="cromaticoAsc" aria-pressed="false">Crom. ↑</button><button type="button" data-valor="cromaticoDesc" data-t="cromaticoDesc" aria-pressed="false">Crom. ↓</button><button type="button" data-valor="random" data-t="random" aria-pressed="false">Aleatória</button></div>
       </div>
     </div>
   </details>
@@ -223,19 +293,159 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
   <button type="button" class="sortear" id="principal">Sortear</button>
 
   <footer>
-    <button type="button" id="instalar">Instalar app</button>
+    <button type="button" id="instalar" data-t="instalar">Instalar app</button>
     <div class="marca"><svg viewBox="0 0 58 20" aria-hidden="true"><rect class="" style="--n:0" x="0" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:1" x="5" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:2" x="10" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:3" x="15" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:4" x="20" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:5" x="25" y="4" width="3" height="16" rx="1.5"/><rect class="b7" style="--n:6" x="30" y="0" width="3" height="20" rx="1.5"/><rect class="" style="--n:7" x="35" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:8" x="40" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:9" x="45" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:10" x="50" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:11" x="55" y="4" width="3" height="16" rx="1.5"/></svg><span>12tons</span></div>
   </footer>
 </div>
 
 <dialog id="ajuda" aria-labelledby="ajudaTitulo">
-  <h2 id="ajudaTitulo">Instalar o Sorteador</h2>
+  <h2 id="ajudaTitulo" data-t="instalarTitulo">Instalar o Sorteador</h2>
   <p id="ajudaTexto"></p>
-  <form method="dialog"><button>Fechar</button></form>
+  <form method="dialog"><button data-t="fechar">Fechar</button></form>
 </dialog>
 
 <script>
 const el = id => document.getElementById(id);
+
+// Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
+const TEXTOS = {
+pt: {
+  titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Um tom de cada vez, até completar os 12',
+  opcoes:'Opções de estudo', acorde:'Acordes', triade:'Tríades', tetrade:'Tétrades',
+  tipo:'Tonalidades', maior:'Maiores', menorTom:'Menores',
+  menor:'Escala menor', natural:'Natural', harmonica:'Harmônica', melodica:'Melódica',
+  inicio:'Tom inicial', sorteado:'Sorteado', escolhido:'Eu escolho', aPartir:'A partir de {n}',
+  modo:'Ordem do ciclo', quintas:'Quintas', quartas:'Quartas', cromaticoAsc:'Crom. ↑', cromaticoDesc:'Crom. ↓', random:'Aleatória',
+  sortear:'Sortear', comecar:'Começar', proxima:'Próxima tonalidade', novaOrdem:'Sortear nova ordem', outraOrdem:'Sortear outra ordem', recomecar:'Recomeçar',
+  anterior:'Anterior', posicao:'{c} de {t}', ultima:'última do ciclo', semAcidentes:'sem acidentes', campo:'Campo harmônico',
+  instalar:'Instalar app', instalarTitulo:'Instalar o Sorteador', fechar:'Fechar',
+  ios:'1. Toque em <b>Compartilhar</b> (quadrado com seta para cima).<br>2. Role e toque em <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>.',
+  generico:'Abra o menu do navegador (<b>⋮</b> ou <b>⋯</b>) e toque em <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.',
+  guiaAbrir:'Abrir guia rápido', guiaFechar:'Fechar guia', guiaNome:'Guia rápido • {c} de {t}', passo:'Ir para o passo {n}',
+  pular:'Pular', voltar:'Anterior', avancar:'Próximo', pronto:'Começar', naoAbrir:'Não abrir mais ao iniciar',
+  aviso:'Combinado! Se quiser rever o guia mais tarde, é só tocar neste botão.', entendi:'Entendi',
+  guia:[
+    ['Um tom de cada vez','<p>Pratique acordes, escalas ou uma música nos <strong>12 tons</strong>.</p><p>O app mostra só a tonalidade atual, com a armadura e o campo harmônico. As próximas ficam escondidas, para você pensar em cada uma quando ela chegar.</p>'],
+    ['Escolha o que estudar','<ul><li><strong>Acordes:</strong> tríades ou tétrades.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li></ul>'],
+    ['Com ou sem sorteio','<ul><li><strong>Sorteado:</strong> o app sorteia o tom em que o ciclo começa.</li><li><strong>Eu escolho:</strong> você marca o tom inicial e segue a ordem a partir dele, sem sorteio.</li></ul>'],
+    ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As 12 barras mostram quanto falta.</p><p>Se fechar o app no meio, ele volta de onde você parou.</p>']
+  ]
+},
+en: {
+  titulo:'Key Random<b>i</b>zer', sub:'One key at a time, through all 12',
+  opcoes:'Practice options', acorde:'Chords', triade:'Triads', tetrade:'Seventh chords',
+  tipo:'Keys', maior:'Major', menorTom:'Minor',
+  menor:'Minor scale', natural:'Natural', harmonica:'Harmonic', melodica:'Melodic',
+  inicio:'Starting key', sorteado:'Random', escolhido:'I choose', aPartir:'Starting on {n}',
+  modo:'Cycle order', quintas:'Fifths', quartas:'Fourths', cromaticoAsc:'Chrom. ↑', cromaticoDesc:'Chrom. ↓', random:'Shuffled',
+  sortear:'Pick a key', comecar:'Start', proxima:'Next key', novaOrdem:'Pick a new order', outraOrdem:'Pick another order', recomecar:'Start over',
+  anterior:'Back', posicao:'{c} of {t}', ultima:'last in the cycle', semAcidentes:'no sharps or flats', campo:'Diatonic chords',
+  instalar:'Install app', instalarTitulo:'Install Key Randomizer', fechar:'Close',
+  ios:'1. Tap <b>Share</b> (square with upward arrow).<br>2. Scroll down and tap <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>.',
+  generico:'Open your browser menu (<b>⋮</b> or <b>⋯</b>) and select <b>Install app</b> or <b>Add to Home Screen</b>.',
+  guiaAbrir:'Open quick guide', guiaFechar:'Close guide', guiaNome:'Quick guide • {c} of {t}', passo:'Go to step {n}',
+  pular:'Skip', voltar:'Back', avancar:'Next', pronto:'Get started', naoAbrir:"Don't open this on startup",
+  aviso:'Got it! To see the guide again later, just tap this button.', entendi:'OK',
+  guia:[
+    ['One key at a time','<p>Practice chords, scales or a tune in <strong>all 12 keys</strong>.</p><p>The app shows only the current key, with its key signature and diatonic chords. The next ones stay hidden, so you think about each key when it comes up.</p>'],
+    ['Choose what to practice','<ul><li><strong>Chords:</strong> triads or seventh chords.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li></ul>'],
+    ['Random or not','<ul><li><strong>Random:</strong> the app picks the key the cycle starts on.</li><li><strong>I choose:</strong> you set the starting key and follow the order from there, with nothing left to chance.</li></ul>'],
+    ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The 12 bars show how far you have come.</p><p>If you close the app midway, it picks up where you left off.</p>']
+  ]
+},
+es: {
+  titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Un tono a la vez, hasta completar los 12',
+  opcoes:'Opciones de estudio', acorde:'Acordes', triade:'Tríadas', tetrade:'Tétradas',
+  tipo:'Tonalidades', maior:'Mayores', menorTom:'Menores',
+  menor:'Escala menor', natural:'Natural', harmonica:'Armónica', melodica:'Melódica',
+  inicio:'Tono inicial', sorteado:'Al azar', escolhido:'Yo elijo', aPartir:'Desde {n}',
+  modo:'Orden del ciclo', quintas:'Quintas', quartas:'Cuartas', cromaticoAsc:'Crom. ↑', cromaticoDesc:'Crom. ↓', random:'Aleatorio',
+  sortear:'Sortear', comecar:'Empezar', proxima:'Siguiente tonalidad', novaOrdem:'Sortear nuevo orden', outraOrdem:'Sortear otro orden', recomecar:'Volver a empezar',
+  anterior:'Anterior', posicao:'{c} de {t}', ultima:'última del ciclo', semAcidentes:'sin alteraciones', campo:'Campo armónico',
+  instalar:'Instalar app', instalarTitulo:'Instalar el Sorteador', fechar:'Cerrar',
+  ios:'1. Toca <b>Compartir</b> (cuadrado con flecha hacia arriba).<br>2. Baja y toca <b>Añadir a pantalla de inicio</b>.<br>3. Toca <b>Añadir</b>.',
+  generico:'Abre el menú del navegador (<b>⋮</b> o <b>⋯</b>) y elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.',
+  guiaAbrir:'Abrir guía rápida', guiaFechar:'Cerrar guía', guiaNome:'Guía rápida • {c} de {t}', passo:'Ir al paso {n}',
+  pular:'Omitir', voltar:'Anterior', avancar:'Siguiente', pronto:'Empezar', naoAbrir:'No abrir más al iniciar',
+  aviso:'¡Listo! Si quieres volver a ver la guía más tarde, solo toca este botón.', entendi:'Entendido',
+  guia:[
+    ['Un tono a la vez','<p>Practica acordes, escalas o una canción en los <strong>12 tonos</strong>.</p><p>La app muestra solo la tonalidad actual, con su armadura y su campo armónico. Las siguientes quedan ocultas, para que pienses en cada una cuando llegue.</p>'],
+    ['Elige qué estudiar','<ul><li><strong>Acordes:</strong> tríadas o tétradas.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li></ul>'],
+    ['Con o sin sorteo','<ul><li><strong>Al azar:</strong> la app sortea el tono en el que empieza el ciclo.</li><li><strong>Yo elijo:</strong> marcas el tono inicial y sigues el orden desde ahí, sin sorteo.</li></ul>'],
+    ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las 12 barras muestran cuánto falta.</p><p>Si cierras la app a mitad del ciclo, vuelve a donde lo dejaste.</p>']
+  ]
+},
+de: {
+  titulo:'Tonarten-Tra<b>i</b>ner', sub:'Eine Tonart nach der anderen, durch alle 12',
+  opcoes:'Übe-Optionen', acorde:'Akkorde', triade:'Dreiklänge', tetrade:'Vierklänge',
+  tipo:'Tonarten', maior:'Dur', menorTom:'Moll',
+  menor:'Molltonleiter', natural:'Natürlich', harmonica:'Harmonisch', melodica:'Melodisch',
+  inicio:'Starttonart', sorteado:'Zufällig', escolhido:'Selbst wählen', aPartir:'Ab {n}',
+  modo:'Reihenfolge', quintas:'Quinten', quartas:'Quarten', cromaticoAsc:'Chrom. ↑', cromaticoDesc:'Chrom. ↓', random:'Gemischt',
+  sortear:'Tonart auslosen', comecar:'Starten', proxima:'Nächste Tonart', novaOrdem:'Neu auslosen', outraOrdem:'Neu auslosen', recomecar:'Von vorn beginnen',
+  anterior:'Zurück', posicao:'{c} von {t}', ultima:'letzte im Zyklus', semAcidentes:'ohne Vorzeichen', campo:'Leitereigene Akkorde',
+  instalar:'App installieren', instalarTitulo:'Tonarten-Trainer installieren', fechar:'Schließen',
+  ios:'1. Tippe auf <b>Teilen</b> (Quadrat mit Pfeil nach oben).<br>2. Scrolle und tippe auf <b>Zum Home-Bildschirm</b>.<br>3. Tippe auf <b>Hinzufügen</b>.',
+  generico:'Öffne das Browser-Menü (<b>⋮</b> oder <b>⋯</b>) und wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>.',
+  guiaAbrir:'Kurzanleitung öffnen', guiaFechar:'Anleitung schließen', guiaNome:'Kurzanleitung • {c} von {t}', passo:'Zu Schritt {n}',
+  pular:'Überspringen', voltar:'Zurück', avancar:'Weiter', pronto:'Loslegen', naoAbrir:'Beim Start nicht mehr öffnen',
+  aviso:'Alles klar! Wenn du die Anleitung später noch einmal sehen möchtest, tippe einfach auf diesen Button.', entendi:'Verstanden',
+  guia:[
+    ['Eine Tonart nach der anderen','<p>Übe Akkorde, Tonleitern oder ein Stück in <strong>allen 12 Tonarten</strong>.</p><p>Die App zeigt nur die aktuelle Tonart mit Vorzeichen und leitereigenen Akkorden. Die nächsten bleiben verborgen, damit du an jede erst denkst, wenn sie dran ist.</p><p>Notennamen international: <strong>B</strong> = H, <strong>Bb</strong> = B.</p>'],
+    ['Wähle, was du übst','<ul><li><strong>Akkorde:</strong> Dreiklänge oder Vierklänge.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li></ul>'],
+    ['Mit oder ohne Zufall','<ul><li><strong>Zufällig:</strong> Die App lost aus, mit welcher Tonart der Zyklus beginnt.</li><li><strong>Selbst wählen:</strong> Du legst die Starttonart fest und folgst von dort der Reihenfolge, ohne Auslosung.</li></ul>'],
+    ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die 12 Balken zeigen, wie weit du bist.</p><p>Wenn du die App zwischendurch schließt, geht es später an derselben Stelle weiter.</p>']
+  ]
+},
+fr: {
+  titulo:'T<b>i</b>rage de Tonalités', sub:"Une tonalité à la fois, jusqu'aux 12",
+  opcoes:'Options de travail', acorde:'Accords', triade:'Triades', tetrade:'Tétrades',
+  tipo:'Tonalités', maior:'Majeures', menorTom:'Mineures',
+  menor:'Gamme mineure', natural:'Naturelle', harmonica:'Harmonique', melodica:'Mélodique',
+  inicio:'Tonalité de départ', sorteado:'Au hasard', escolhido:'Je choisis', aPartir:'À partir de {n}',
+  modo:'Ordre du cycle', quintas:'Quintes', quartas:'Quartes', cromaticoAsc:'Chrom. ↑', cromaticoDesc:'Chrom. ↓', random:'Aléatoire',
+  sortear:'Tirer au sort', comecar:'Commencer', proxima:'Tonalité suivante', novaOrdem:'Nouveau tirage', outraOrdem:'Nouveau tirage', recomecar:'Recommencer',
+  anterior:'Précédente', posicao:'{c} sur {t}', ultima:'dernière du cycle', semAcidentes:'sans altération', campo:'Accords de la gamme',
+  instalar:"Installer l'app", instalarTitulo:"Installer l'app", fechar:'Fermer',
+  ios:"1. Appuyez sur <b>Partager</b> (carré avec flèche vers le haut).<br>2. Faites défiler et appuyez sur <b>Sur l'écran d'accueil</b>.<br>3. Appuyez sur <b>Ajouter</b>.",
+  generico:"Ouvrez le menu du navigateur (<b>⋮</b> ou <b>⋯</b>) et choisissez <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>.",
+  guiaAbrir:'Ouvrir le guide rapide', guiaFechar:'Fermer le guide', guiaNome:'Guide rapide • {c} sur {t}', passo:"Aller à l'étape {n}",
+  pular:'Passer', voltar:'Précédent', avancar:'Suivant', pronto:'Commencer', naoAbrir:'Ne plus ouvrir au démarrage',
+  aviso:"C'est noté ! Pour revoir le guide plus tard, il suffit de toucher ce bouton.", entendi:'Compris',
+  guia:[
+    ['Une tonalité à la fois',"<p>Travaillez des accords, des gammes ou un morceau dans les <strong>12 tonalités</strong>.</p><p>L'app n'affiche que la tonalité en cours, avec son armure et les accords de sa gamme. Les suivantes restent cachées, pour que vous pensiez à chacune au moment où elle arrive.</p>"],
+    ['Choisissez quoi travailler','<ul><li><strong>Accords :</strong> triades ou tétrades.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li></ul>'],
+    ['Avec ou sans tirage',"<ul><li><strong>Au hasard :</strong> l'app tire au sort la tonalité de départ.</li><li><strong>Je choisis :</strong> vous fixez la tonalité de départ et suivez l'ordre à partir de là, sans tirage.</li></ul>"],
+    ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les 12 barres montrent où vous en êtes.</p><p>Si vous fermez l'app en cours de cycle, elle reprend là où vous en étiez.</p>"]
+  ]
+},
+it: {
+  titulo:'Sortegg<b>i</b>o di Tonalità', sub:'Una tonalità alla volta, fino a completare le 12',
+  opcoes:'Opzioni di studio', acorde:'Accordi', triade:'Triadi', tetrade:'Quadriadi',
+  tipo:'Tonalità', maior:'Maggiori', menorTom:'Minori',
+  menor:'Scala minore', natural:'Naturale', harmonica:'Armonica', melodica:'Melodica',
+  inicio:'Tonalità iniziale', sorteado:'A caso', escolhido:'Scelgo io', aPartir:'A partire da {n}',
+  modo:'Ordine del ciclo', quintas:'Quinte', quartas:'Quarte', cromaticoAsc:'Crom. ↑', cromaticoDesc:'Crom. ↓', random:'Casuale',
+  sortear:'Sorteggia', comecar:'Inizia', proxima:'Tonalità successiva', novaOrdem:'Sorteggia di nuovo', outraOrdem:'Sorteggia di nuovo', recomecar:'Ricomincia',
+  anterior:'Precedente', posicao:'{c} di {t}', ultima:'ultima del ciclo', semAcidentes:'senza alterazioni', campo:'Accordi della scala',
+  instalar:'Installa app', instalarTitulo:"Installa l'app", fechar:'Chiudi',
+  ios:"1. Tocca <b>Condividi</b> (quadrato con freccia verso l'alto).<br>2. Scorri e tocca <b>Aggiungi alla schermata Home</b>.<br>3. Tocca <b>Aggiungi</b>.",
+  generico:'Apri il menu del browser (<b>⋮</b> o <b>⋯</b>) e seleziona <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.',
+  guiaAbrir:'Apri la guida rapida', guiaFechar:'Chiudi la guida', guiaNome:'Guida rapida • {c} di {t}', passo:'Vai al passo {n}',
+  pular:'Salta', voltar:'Indietro', avancar:'Avanti', pronto:'Inizia', naoAbrir:"Non aprire più all'avvio",
+  aviso:'Va bene! Se vuoi rivedere la guida più tardi, tocca questo pulsante.', entendi:'Ho capito',
+  guia:[
+    ['Una tonalità alla volta',"<p>Studia accordi, scale o un brano in tutte le <strong>12 tonalità</strong>.</p><p>L'app mostra solo la tonalità attuale, con l'armatura di chiave e gli accordi della scala. Le successive restano nascoste, così pensi a ognuna quando arriva.</p>"],
+    ['Scegli cosa studiare','<ul><li><strong>Accordi:</strong> triadi o quadriadi.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li></ul>'],
+    ['Con o senza sorteggio',"<ul><li><strong>A caso:</strong> l'app sorteggia la tonalità da cui parte il ciclo.</li><li><strong>Scelgo io:</strong> imposti la tonalità iniziale e segui l'ordine da lì, senza sorteggio.</li></ul>"],
+    ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le 12 barre mostrano a che punto sei.</p><p>Se chiudi l'app a metà ciclo, riprende da dove eri rimasto.</p>"]
+  ]
+}
+};
+
+const CHAVE_IDIOMA="sorteador_lingua_v1";
+let idioma="pt";
+const T=(chave,troca)=>TEXTOS[idioma][chave].replace(/\{(\w)\}/g,(_,k)=>troca[k]);
 
 const ciclo = ["C","G","D","A","E","B","F#","Db","Ab","Eb","Bb","F"];
 
@@ -250,7 +460,7 @@ const armaduras = {
   "Ebm":-6, "Bbm":-5, "Fm":-4, "Cm":-3, "Gm":-2, "Dm":-1
 };
 
-const escolha = { acorde:"tetrade", tipo:"maior", menor:"natural", modo:"quintas" };
+const escolha = { acorde:"tetrade", tipo:"maior", menor:"natural", inicio:"sorteado", tom:0, modo:"quintas" };
 let tipoAcorde, menorModo, modo;
 let listaAtual=[];
 let ordemAtual=[];
@@ -274,22 +484,30 @@ function aplicar(){
   listaAtual=(escolha.tipo==="maior"?ciclo:cicloMenor).slice();
   el("grupo-menor").hidden = escolha.tipo==="maior";
 
+  // O tom inicial é guardado como nota (0 = C), para valer em maior e em menor
+  el("tons").hidden = escolha.inicio!=="escolhido";
+  el("tons").innerHTML=cromatica().map(t=>"<button type='button' data-tom='"+semitomDe(t)+"' aria-pressed='"+(semitomDe(t)===escolha.tom)+"'>"+t+"</button>").join("");
+
   let nomes=[];
-  Object.keys(escolha).forEach(g=>document.querySelectorAll('[data-grupo="'+g+'"] button').forEach(b=>{
-    let sim=b.dataset.valor===escolha[g];
+  document.querySelectorAll("[data-grupo]").forEach(g=>g.querySelectorAll("button").forEach(b=>{
+    let grupo=g.dataset.grupo, sim=b.dataset.valor===escolha[grupo];
     b.setAttribute("aria-pressed",String(sim));
-    if(sim && !(g==="menor"&&escolha.tipo==="maior")) nomes.push(b.textContent);
+    if(sim && grupo!=="inicio" && !(grupo==="menor"&&escolha.tipo==="maior")) nomes.push(b.textContent);
   }));
+  if(escolha.inicio==="escolhido") nomes.push(T("aPartir",{n:tomEscolhido()}));
   el("resumo").textContent=nomes.join(" • ");
 }
+
+function cromatica(){ return listaAtual.slice().sort((a,b)=>semitomDe(a)-semitomDe(b)); }
+function tomEscolhido(){ return listaAtual.find(t=>semitomDe(t)===escolha.tom); }
 
 function escolher(grupo, valor){
   if(escolha[grupo]===valor) return;
   escolha[grupo]=valor;
   aplicar();
   if(grupo==="tipo") iniciar();
-  // Outro grupo de tons ou outro ciclo pede um novo sorteio; acorde e escala mudam na hora
-  if(grupo==="tipo"||grupo==="modo") ordemAtual=[];
+  // Outros tons, outro início ou outra ordem recomeçam o ciclo; acorde e escala mudam na hora
+  if(grupo!=="acorde"&&grupo!=="menor") ordemAtual=[];
   desenhar();
   guardar();
 }
@@ -308,7 +526,7 @@ function iniciar(){
 
 function textoArmadura(t){
   let qtd=armaduras[t];
-  return qtd===0 ? "sem acidentes" : (qtd>0?"♯":"♭").repeat(Math.abs(qtd));
+  return qtd===0 ? T("semAcidentes") : (qtd>0?"♯":"♭").repeat(Math.abs(qtd));
 }
 
 function semitomDe(nome){
@@ -374,7 +592,7 @@ function gerarCiclo(t){
   }
 
   if(modo==="cromaticoAsc"||modo==="cromaticoDesc"){
-    let crom=listaAtual.slice().sort((a,b)=>semitomDe(a)-semitomDe(b));
+    let crom=cromatica();
     let idx=crom.indexOf(t);
     return crom.map((_,i)=>crom[modo==="cromaticoAsc"?(idx+i)%12:(idx-i+12)%12]);
   }
@@ -388,9 +606,13 @@ function gerarCiclo(t){
   return out;
 }
 
-function sortear(){
-  if(embaralhadas.length===0) iniciar();
-  ordemAtual=gerarCiclo(embaralhadas.pop());
+function comecar(){
+  if(escolha.inicio==="escolhido"){
+    ordemAtual=gerarCiclo(tomEscolhido());
+  } else {
+    if(embaralhadas.length===0) iniciar();
+    ordemAtual=gerarCiclo(embaralhadas.pop());
+  }
   posicao=0;
   el("opcoes").open=false;
   mudarTela();
@@ -415,17 +637,20 @@ const GRAUS=["I","II","III","IV","V","VI","VII"];
 function desenhar(){
   let tem=ordemAtual.length>0, ultima=posicao===ordemAtual.length-1;
   el("estudo").hidden=!tem;
-  el("principal").textContent = !tem ? "Sortear" : ultima ? "Sortear nova ordem" : "Próxima tonalidade";
+  el("principal").textContent = T(
+    tem&&!ultima ? "proxima" :
+    escolha.inicio==="escolhido" ? (tem?"recomecar":"comecar") : (tem?"novaOrdem":"sortear"));
   if(!tem){ el("opcoes").open=true; return; }
 
   let t=ordemAtual[posicao];
   el("progresso").innerHTML=ordemAtual.map((_,i)=>"<i class='"+(i<posicao?"feita":i===posicao?"atual":"")+"'></i>").join("");
-  el("posicao").textContent=(posicao+1)+" de "+ordemAtual.length+(ultima?" • última do ciclo":"");
+  el("posicao").textContent=T("posicao",{c:posicao+1,t:ordemAtual.length})+(ultima?" • "+T("ultima"):"");
   el("tom").textContent=t;
   el("armadura").textContent=textoArmadura(t);
   el("campo").innerHTML=campo(t).map((a,i)=>"<li><small>"+GRAUS[i]+"</small><span>"+a.replace("(","<wbr>(")+"</span></li>").join("");
   el("anterior").disabled=posicao===0;
   el("nova").hidden=ultima;
+  el("nova").textContent=T(escolha.inicio==="escolhido"?"recomecar":"outraOrdem");
 }
 
 document.querySelectorAll("[data-grupo]").forEach(g=>g.addEventListener("click",e=>{
@@ -433,9 +658,36 @@ document.querySelectorAll("[data-grupo]").forEach(g=>g.addEventListener("click",
   if(b) escolher(g.dataset.grupo,b.dataset.valor);
 }));
 el("principal").addEventListener("click",()=>
-  ordemAtual.length===0||posicao===ordemAtual.length-1 ? sortear() : andar(1));
+  ordemAtual.length===0||posicao===ordemAtual.length-1 ? comecar() : andar(1));
 el("anterior").addEventListener("click",()=>andar(-1));
-el("nova").addEventListener("click",sortear);
+el("nova").addEventListener("click",comecar);
+
+el("tons").addEventListener("click",e=>{
+  let b=e.target.closest("button");
+  if(!b) return;
+  let n=Number(b.dataset.tom);
+  escolher("tom",n);
+  el("tons").querySelector("[data-tom='"+n+"']").focus({preventScroll:true});
+});
+
+function trocarIdioma(novo){
+  idioma=novo;
+  document.documentElement.lang = novo==="pt" ? "pt-BR" : novo;
+  document.querySelectorAll("[data-t]").forEach(x=>{ x.innerHTML=T(x.dataset.t); });
+  document.querySelectorAll("[data-idioma]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.idioma===novo)));
+  document.title=el("app").querySelector("h1").textContent;
+  el("abrirGuia").setAttribute("aria-label",T("guiaAbrir"));
+  el("guiaX").setAttribute("aria-label",T("guiaFechar"));
+  el("campo").setAttribute("aria-label",T("campo"));
+}
+
+// Idioma: o escolhido aqui, senão o do Mustimer, senão o do aparelho
+(function(){
+  let salvo=null;
+  try{ salvo=localStorage.getItem(CHAVE_IDIOMA)||localStorage.getItem("mustimer_lang"); }catch(e){}
+  let sigla=[salvo,...(navigator.languages||[navigator.language])].map(x=>String(x||"").toLowerCase().replace(/[^a-z-]/g,"").slice(0,2)).find(x=>TEXTOS.hasOwnProperty(x));
+  trocarIdioma(sigla||"en");
+})();
 
 // Volta de onde parou, se o app tiver sido fechado no meio do ciclo
 (function(){
@@ -444,6 +696,7 @@ el("nova").addEventListener("click",sortear);
   if(s&&s.escolha) Object.keys(escolha).forEach(g=>{
     if(document.querySelector('[data-grupo="'+g+'"] [data-valor="'+String(s.escolha[g]).replace(/[^A-Za-z]/g,"")+'"]')) escolha[g]=s.escolha[g];
   });
+  if(s&&s.escolha&&Number.isInteger(s.escolha.tom)&&s.escolha.tom>=0&&s.escolha.tom<12) escolha.tom=s.escolha.tom;
   aplicar();
   let valida=a=>Array.isArray(a)&&a.every(t=>listaAtual.includes(t))&&new Set(a).size===a.length;
   if(s&&valida(s.restantes)) embaralhadas=s.restantes; else iniciar();
@@ -451,6 +704,82 @@ el("nova").addEventListener("click",sortear);
     ordemAtual=s.ordem; posicao=s.posicao; el("opcoes").open=false;
   }
   desenhar();
+})();
+
+// Guia rápido: abre sempre, até a pessoa pedir para não abrir mais.
+// Não abre se houver um ciclo pela metade.
+(function(){
+  const CHAVE_GUIA="sorteador_guia_off_v1";
+  let passo=0, desligado=false;
+  try{ desligado=localStorage.getItem(CHAVE_GUIA)==="1"; }catch(e){}
+  const aberto=()=>!el("guia").hidden;
+
+  function mostrar(){
+    let guia=TEXTOS[idioma].guia, fim=passo===guia.length-1;
+    el("guiaNome").textContent=T("guiaNome",{c:passo+1,t:guia.length});
+    el("guiaTitulo").textContent=guia[passo][0];
+    el("guiaTexto").innerHTML=guia[passo][1];
+    el("guiaPontos").innerHTML=guia.map((_,i)=>"<button type='button' data-passo='"+i+"' aria-label='"+T("passo",{n:i+1}).replace(/'/g,"&#39;")+"'"+(i===passo?" aria-current='step'":"")+"><i></i></button>").join("");
+    el("guiaPular").style.visibility=fim?"hidden":"";
+    el("guiaVoltar").hidden=passo===0;
+    el("guiaAvancar").textContent=T(fim?"pronto":"avancar");
+    el("guiaNaoAbrir").hidden=desligado;
+  }
+  function ir(n){
+    if(n<0) return;
+    if(n>=TEXTOS[idioma].guia.length) return fechar();
+    passo=n; mostrar();
+  }
+  function abrir(){
+    fecharAviso();
+    passo=0; mostrar();
+    el("guia").hidden=false; el("app").inert=true;
+    el("guiaTitulo").focus({preventScroll:true});
+  }
+  function fechar(){
+    el("guia").hidden=true; el("app").inert=false;
+    el("abrirGuia").focus({preventScroll:true}); el("abrirGuia").blur();
+  }
+  function fecharAviso(){ el("aviso").hidden=true; el("app").classList.remove("avisando"); }
+
+  el("abrirGuia").addEventListener("click",abrir);
+  el("guiaX").addEventListener("click",fechar);
+  el("guiaPular").addEventListener("click",fechar);
+  el("guiaVoltar").addEventListener("click",()=>ir(passo-1));
+  el("guiaAvancar").addEventListener("click",()=>ir(passo+1));
+  el("guiaPontos").addEventListener("click",e=>{ let b=e.target.closest("button"); if(b) ir(Number(b.dataset.passo)); });
+  el("guiaNaoAbrir").addEventListener("click",()=>{
+    desligado=true;
+    try{ localStorage.setItem(CHAVE_GUIA,"1"); }catch(e){}
+    fechar(); scrollTo(0,0);
+    el("aviso").hidden=false; el("app").classList.add("avisando");
+    el("avisoOk").focus({preventScroll:true});
+  });
+  el("avisoOk").addEventListener("click",fecharAviso);
+
+  document.querySelectorAll("[data-idioma]").forEach(b=>b.addEventListener("click",()=>{
+    trocarIdioma(b.dataset.idioma);
+    try{ localStorage.setItem(CHAVE_IDIOMA,idioma); }catch(e){}
+    aplicar(); desenhar(); if(aberto()) mostrar();
+  }));
+
+  addEventListener("keydown",e=>{
+    if(e.key==="Escape"){ if(aberto()) fechar(); else fecharAviso(); }
+    if(aberto()&&e.key==="ArrowRight"&&passo<TEXTOS[idioma].guia.length-1) ir(passo+1);
+    if(aberto()&&e.key==="ArrowLeft") ir(passo-1);
+  });
+
+  // Deslizar o cartão para o lado
+  let x0=null,y0=0, cartao=document.querySelector(".guia-cartao");
+  cartao.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+  cartao.addEventListener("touchend",e=>{
+    if(x0===null) return;
+    let dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)) return;
+    if(dx<0){ if(passo<TEXTOS[idioma].guia.length-1) ir(passo+1); } else ir(passo-1);
+  });
+
+  if(!desligado && ordemAtual.length===0) abrir();
 })();
 
 // Abertura: some sozinha; um toque pula
@@ -470,9 +799,7 @@ el("nova").addEventListener("click",sortear);
     if(convite){ let c=convite; convite=null; c.prompt(); return; }
     let ua=navigator.userAgent;
     let ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-    el("ajudaTexto").innerHTML = ios
-      ? "1. Toque em <b>Compartilhar</b> (quadrado com seta para cima).<br>2. Role e toque em <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>."
-      : "Abra o menu do navegador (<b>⋮</b> ou <b>⋯</b>) e toque em <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.";
+    el("ajudaTexto").innerHTML=T(ios?"ios":"generico");
     el("ajuda").showModal();
   });
 })();
