@@ -88,6 +88,22 @@ header p { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 }
 .seg button[aria-pressed="true"] { background: rgba(59, 130, 246, 0.25); border-color: var(--primary); color: var(--azul); }
 
+.seg .larga { grid-column: 1 / -1; }
+.links { display: flex; justify-content: space-between; }
+.links button { background: none; border: none; color: #93c5fd; font-size: 0.88rem; min-height: 44px; padding: 0 2px; }
+#semColecao { font-size: 0.9rem; line-height: 1.45; }
+#editor input { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-light); border-radius: 10px; margin-bottom: 16px; }
+#editor input:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
+#editor p { font-size: 0.88rem; line-height: 1.4; }
+#edNotas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+#edNotas button { margin: 0; width: auto; min-height: 50px; padding: 4px 0; }
+#edNotas small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+#edNotas button:disabled { cursor: default; }
+#edErro { color: #fca5a5; min-height: 1.4em; margin-top: 10px; }
+#editor #edSalvar { background: var(--primary); color: #fff; margin-top: 6px; }
+#editor #edCancelar { margin-top: 8px; }
+#editor #edApagar { background: none; color: #fca5a5; margin-top: 4px; }
+
 #tons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
 
 /* Duas telas: opções e estudo. No estudo, esta barra ocupa o lugar do título */
@@ -113,6 +129,7 @@ header p { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 #campo li { width: calc(25% - 5px); min-height: 66px; padding: 8px 2px; display: flex; flex-direction: column; align-items: center; background: var(--bg); border-radius: 10px; }
 #campo small { font-size: 0.72rem; color: var(--muted); }
 #campo span { flex: 1; display: flex; flex-direction: column; justify-content: center; font-weight: 600; font-size: clamp(0.76rem, 3.85vw, 1.05rem); line-height: 1.15; }
+#campo.seis li { width: calc(16.66% - 5px); }
 #campo.cinco li { width: calc(20% - 5px); }
 #campo li.grau { min-height: 52px; padding: 0; }
 #campo button { flex: 1; width: 100%; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; background: none; border: 1px solid transparent; border-radius: 10px; }
@@ -300,7 +317,7 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
       </div>
       <div class="grupo" id="grupo-familia">
         <span class="rotulo" id="rot-familia" data-t="familia"></span>
-        <div class="seg seg-2" data-grupo="familia" role="group" aria-labelledby="rot-familia"><button type="button" data-valor="tonal" data-t="tonal" aria-pressed="false"></button><button type="button" data-valor="barry" data-t="barry" aria-pressed="false"></button><button type="button" data-valor="pentas" data-t="pentas" aria-pressed="false"></button><button type="button" data-valor="messiaen" data-t="messiaen" aria-pressed="false"></button></div>
+        <div class="seg seg-2" data-grupo="familia" role="group" aria-labelledby="rot-familia"><button type="button" data-valor="tonal" data-t="tonal" aria-pressed="false"></button><button type="button" data-valor="barry" data-t="barry" aria-pressed="false"></button><button type="button" data-valor="pentas" data-t="pentas" aria-pressed="false"></button><button type="button" data-valor="messiaen" data-t="messiaen" aria-pressed="false"></button><button type="button" data-valor="minhas" data-t="minhas" aria-pressed="false" class="larga"></button></div>
       </div>
       <div class="grupo" id="grupo-penta">
         <label class="rotulo" for="penta" data-t="penta"></label>
@@ -309,6 +326,12 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
       <div class="grupo" id="grupo-mess">
         <label class="rotulo" for="mess" data-t="mess"></label>
         <select id="mess"></select>
+      </div>
+      <div class="grupo" id="grupo-minhas">
+        <label class="rotulo" for="colecao" data-t="suaColecao"></label>
+        <p id="semColecao" data-t="semColecao"></p>
+        <select id="colecao"></select>
+        <div class="links"><button type="button" id="novaColecao" data-t="novaColecao"></button><button type="button" id="editarColecao" data-t="editarColecao"></button></div>
       </div>
       <div class="grupo" id="grupo-tipo">
         <span class="rotulo" id="rot-tipo" data-t="tipo">Tonalidades</span>
@@ -343,6 +366,20 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
   </footer>
 </div>
 
+<dialog id="editor" aria-labelledby="edTitulo">
+  <form id="edForm" novalidate>
+    <h2 id="edTitulo"></h2>
+    <label class="rotulo" for="edNome" data-t="edNome"></label>
+    <input type="text" id="edNome" maxlength="40" autocomplete="off">
+    <p class="rotulo" id="edAjuda" data-t="edAjuda"></p>
+    <div class="seg" id="edNotas" role="group" aria-labelledby="edAjuda"></div>
+    <p id="edErro" role="alert"></p>
+    <button type="submit" id="edSalvar" data-t="edSalvar"></button>
+    <button type="button" id="edCancelar" data-t="edCancelar"></button>
+    <button type="button" id="edApagar"></button>
+  </form>
+</dialog>
+
 <dialog id="ajuda" aria-labelledby="ajudaTitulo">
   <h2 id="ajudaTitulo" data-t="instalarTitulo">Instalar o Sorteador</h2>
   <p id="ajudaTexto"></p>
@@ -356,6 +393,7 @@ const el = id => document.getElementById(id);
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
+  minhas:"Minhas coleções", suaColecao:"Sua coleção de notas", novaColecao:"+ Nova coleção", editarColecao:"Editar", semColecao:"Você ainda não criou nenhuma. Monte uma e ela aparece aqui.", edNova:"Nova coleção", edEditar:"Editar coleção", edNome:"Nome", edAjuda:"Marque as notas a partir de C. O app transpõe para os 12 tons.", edSalvar:"Salvar", edApagar:"Apagar coleção", edConfirma:"Toque de novo para apagar", edCancelar:"Cancelar", edPoucas:"Marque pelo menos mais uma nota.", edRepetido:"Já existe uma coleção com esse nome.", edPadrao:"Coleção {n}",
   voltarOpcoes:"Voltar às opções", continuar:"Continuar",
   titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Um tom de cada vez, até completar os 12',
   opcoes:'Opções de estudo', acorde:"Tipo de acorde", triade:'Tríades', tetrade:'Tétrades',
@@ -380,12 +418,13 @@ pt: {
   aviso:'Combinado! Se quiser rever o guia mais tarde, é só tocar neste botão.', entendi:'Entendi',
   guia:[
     ['Um tom de cada vez','<p>Pratique acordes, escalas ou uma música nos <strong>12 tons</strong>.</p><p>O app mostra só a tonalidade atual, com a armadura e o campo harmônico. As próximas ficam escondidas, para você pensar em cada uma quando ela chegar.</p>'],
-    ['Escolha o que estudar','<ul><li><strong>Acordes, arpejos ou escalas</strong>, com tríades, tétrades, modos, pentatônicas, Barry Harris e Messiaen.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li><li><strong>Instrumento:</strong> a partitura já sai transposta para ele.</li></ul>'],
+    ['Escolha o que estudar','<ul><li><strong>Acordes, arpejos ou escalas</strong>, com tríades, tétrades, modos, pentatônicas, Barry Harris, Messiaen ou suas próprias coleções de notas.</li><li><strong>Tonalidades:</strong> maiores ou menores (natural, harmônica ou melódica).</li><li><strong>Ordem do ciclo:</strong> quintas, quartas, cromática ou aleatória.</li><li><strong>Instrumento:</strong> a partitura já sai transposta para ele.</li></ul>'],
     ['Com ou sem sorteio','<ul><li><strong>Sorteado:</strong> o app sorteia o tom em que o ciclo começa.</li><li><strong>Eu escolho:</strong> você marca o tom inicial e segue a ordem a partir dele, sem sorteio.</li></ul>'],
     ['Durante o estudo','<p>Toque seu instrumento no tom que aparece e, quando estiver pronto, vá para a <strong>Próxima tonalidade</strong>. As 12 barras mostram quanto falta.</p><p>Em arpejos e escalas, toque em um grau (I, II, III…) para ver a partitura dele.</p><p>Se fechar o app no meio, ele volta de onde você parou.</p>']
   ]
 },
 en: {
+  minhas:"My collections", suaColecao:"Your note collection", novaColecao:"+ New collection", editarColecao:"Edit", semColecao:"You have not created any yet. Build one and it will show up here.", edNova:"New collection", edEditar:"Edit collection", edNome:"Name", edAjuda:"Select the notes starting on C. The app transposes them to all 12 keys.", edSalvar:"Save", edApagar:"Delete collection", edConfirma:"Tap again to delete", edCancelar:"Cancel", edPoucas:"Select at least one more note.", edRepetido:"A collection with this name already exists.", edPadrao:"Collection {n}",
   voltarOpcoes:"Back to options", continuar:"Continue",
   titulo:'Key Random<b>i</b>zer', sub:'One key at a time, through all 12',
   opcoes:'Practice options', acorde:"Chord type", triade:'Triads', tetrade:'Seventh chords',
@@ -410,12 +449,13 @@ en: {
   aviso:'Got it! To see the guide again later, just tap this button.', entendi:'OK',
   guia:[
     ['One key at a time','<p>Practice chords, scales or a tune in <strong>all 12 keys</strong>.</p><p>The app shows only the current key, with its key signature and diatonic chords. The next ones stay hidden, so you think about each key when it comes up.</p>'],
-    ['Choose what to practice','<ul><li><strong>Chords, arpeggios or scales</strong>, with triads, seventh chords, modes, pentatonics, Barry Harris and Messiaen.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li><li><strong>Instrument:</strong> the sheet music is transposed for it.</li></ul>'],
+    ['Choose what to practice','<ul><li><strong>Chords, arpeggios or scales</strong>, with triads, seventh chords, modes, pentatonics, Barry Harris, Messiaen or your own note collections.</li><li><strong>Keys:</strong> major or minor (natural, harmonic or melodic).</li><li><strong>Cycle order:</strong> fifths, fourths, chromatic or shuffled.</li><li><strong>Instrument:</strong> the sheet music is transposed for it.</li></ul>'],
     ['Random or not','<ul><li><strong>Random:</strong> the app picks the key the cycle starts on.</li><li><strong>I choose:</strong> you set the starting key and follow the order from there, with nothing left to chance.</li></ul>'],
     ['While you practice','<p>Play in the key on screen and, when you are ready, go to the <strong>Next key</strong>. The 12 bars show how far you have come.</p><p>In arpeggios and scales, tap a degree (I, II, III…) to see its sheet music.</p><p>If you close the app midway, it picks up where you left off.</p>']
   ]
 },
 es: {
+  minhas:"Mis colecciones", suaColecao:"Tu colección de notas", novaColecao:"+ Nueva colección", editarColecao:"Editar", semColecao:"Todavía no has creado ninguna. Arma una y aparecerá aquí.", edNova:"Nueva colección", edEditar:"Editar colección", edNome:"Nombre", edAjuda:"Marca las notas a partir de C. La app las transporta a los 12 tonos.", edSalvar:"Guardar", edApagar:"Borrar colección", edConfirma:"Toca otra vez para borrar", edCancelar:"Cancelar", edPoucas:"Marca al menos una nota más.", edRepetido:"Ya existe una colección con ese nombre.", edPadrao:"Colección {n}",
   voltarOpcoes:"Volver a las opciones", continuar:"Continuar",
   titulo:'Sorteador de Tonal<b>i</b>dades', sub:'Un tono a la vez, hasta completar los 12',
   opcoes:'Opciones de estudio', acorde:"Tipo de acorde", triade:'Tríadas', tetrade:'Tétradas',
@@ -440,12 +480,13 @@ es: {
   aviso:'¡Listo! Si quieres volver a ver la guía más tarde, solo toca este botón.', entendi:'Entendido',
   guia:[
     ['Un tono a la vez','<p>Practica acordes, escalas o una canción en los <strong>12 tonos</strong>.</p><p>La app muestra solo la tonalidad actual, con su armadura y su campo armónico. Las siguientes quedan ocultas, para que pienses en cada una cuando llegue.</p>'],
-    ['Elige qué estudiar','<ul><li><strong>Acordes, arpegios o escalas</strong>, con tríadas, tétradas, modos, pentatónicas, Barry Harris y Messiaen.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li><li><strong>Instrumento:</strong> la partitura ya sale transportada para él.</li></ul>'],
+    ['Elige qué estudiar','<ul><li><strong>Acordes, arpegios o escalas</strong>, con tríadas, tétradas, modos, pentatónicas, Barry Harris, Messiaen o tus propias colecciones de notas.</li><li><strong>Tonalidades:</strong> mayores o menores (natural, armónica o melódica).</li><li><strong>Orden del ciclo:</strong> quintas, cuartas, cromático o aleatorio.</li><li><strong>Instrumento:</strong> la partitura ya sale transportada para él.</li></ul>'],
     ['Con o sin sorteo','<ul><li><strong>Al azar:</strong> la app sortea el tono en el que empieza el ciclo.</li><li><strong>Yo elijo:</strong> marcas el tono inicial y sigues el orden desde ahí, sin sorteo.</li></ul>'],
     ['Durante el estudio','<p>Toca tu instrumento en el tono que aparece y, cuando estés listo, pasa a la <strong>Siguiente tonalidad</strong>. Las 12 barras muestran cuánto falta.</p><p>En arpegios y escalas, toca un grado (I, II, III…) para ver su partitura.</p><p>Si cierras la app a mitad del ciclo, vuelve a donde lo dejaste.</p>']
   ]
 },
 de: {
+  minhas:"Meine Sammlungen", suaColecao:"Deine Tonsammlung", novaColecao:"+ Neue Sammlung", editarColecao:"Bearbeiten", semColecao:"Du hast noch keine angelegt. Stelle eine zusammen, dann erscheint sie hier.", edNova:"Neue Sammlung", edEditar:"Sammlung bearbeiten", edNome:"Name", edAjuda:"Wähle die Töne ab C. Die App transponiert sie in alle 12 Tonarten.", edSalvar:"Speichern", edApagar:"Sammlung löschen", edConfirma:"Zum Löschen erneut tippen", edCancelar:"Abbrechen", edPoucas:"Wähle mindestens einen weiteren Ton.", edRepetido:"Eine Sammlung mit diesem Namen gibt es schon.", edPadrao:"Sammlung {n}",
   voltarOpcoes:"Zurück zu den Optionen", continuar:"Weiter",
   titulo:'Tonarten-Tra<b>i</b>ner', sub:'Eine Tonart nach der anderen, durch alle 12',
   opcoes:'Übe-Optionen', acorde:"Akkordtyp", triade:'Dreiklänge', tetrade:'Vierklänge',
@@ -470,12 +511,13 @@ de: {
   aviso:'Alles klar! Wenn du die Anleitung später noch einmal sehen möchtest, tippe einfach auf diesen Button.', entendi:'Verstanden',
   guia:[
     ['Eine Tonart nach der anderen','<p>Übe Akkorde, Tonleitern oder ein Stück in <strong>allen 12 Tonarten</strong>.</p><p>Die App zeigt nur die aktuelle Tonart mit Vorzeichen und leitereigenen Akkorden. Die nächsten bleiben verborgen, damit du an jede erst denkst, wenn sie dran ist.</p><p>Notennamen international: <strong>B</strong> = H, <strong>Bb</strong> = B.</p>'],
-    ['Wähle, was du übst','<ul><li><strong>Akkorde, Arpeggien oder Tonleitern</strong> mit Dreiklängen, Vierklängen, Modi, Pentatonik, Barry Harris und Messiaen.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li><li><strong>Instrument:</strong> Die Noten werden passend transponiert.</li></ul>'],
+    ['Wähle, was du übst','<ul><li><strong>Akkorde, Arpeggien oder Tonleitern</strong> mit Dreiklängen, Vierklängen, Modi, Pentatonik, Barry Harris, Messiaen oder eigenen Tonsammlungen.</li><li><strong>Tonarten:</strong> Dur oder Moll (natürlich, harmonisch oder melodisch).</li><li><strong>Reihenfolge:</strong> Quinten, Quarten, chromatisch oder gemischt.</li><li><strong>Instrument:</strong> Die Noten werden passend transponiert.</li></ul>'],
     ['Mit oder ohne Zufall','<ul><li><strong>Zufällig:</strong> Die App lost aus, mit welcher Tonart der Zyklus beginnt.</li><li><strong>Selbst wählen:</strong> Du legst die Starttonart fest und folgst von dort der Reihenfolge, ohne Auslosung.</li></ul>'],
     ['Beim Üben','<p>Spiele in der angezeigten Tonart und gehe dann zur <strong>nächsten Tonart</strong>. Die 12 Balken zeigen, wie weit du bist.</p><p>Bei Arpeggien und Tonleitern tippst du auf eine Stufe (I, II, III…), um ihre Noten zu sehen.</p><p>Wenn du die App zwischendurch schließt, geht es später an derselben Stelle weiter.</p>']
   ]
 },
 fr: {
+  minhas:"Mes collections", suaColecao:"Votre collection de notes", novaColecao:"+ Nouvelle collection", editarColecao:"Modifier", semColecao:"Vous n'en avez pas encore créé. Composez-en une et elle apparaîtra ici.", edNova:"Nouvelle collection", edEditar:"Modifier la collection", edNome:"Nom", edAjuda:"Cochez les notes à partir de C. L'app les transpose dans les 12 tonalités.", edSalvar:"Enregistrer", edApagar:"Supprimer la collection", edConfirma:"Touchez encore pour supprimer", edCancelar:"Annuler", edPoucas:"Cochez au moins une note de plus.", edRepetido:"Une collection porte déjà ce nom.", edPadrao:"Collection {n}",
   voltarOpcoes:"Retour aux options", continuar:"Continuer",
   titulo:'T<b>i</b>rage de Tonalités', sub:"Une tonalité à la fois, jusqu'aux 12",
   opcoes:'Options de travail', acorde:"Type d'accord", triade:'Triades', tetrade:'Tétrades',
@@ -500,12 +542,13 @@ fr: {
   aviso:"C'est noté ! Pour revoir le guide plus tard, il suffit de toucher ce bouton.", entendi:'Compris',
   guia:[
     ['Une tonalité à la fois',"<p>Travaillez des accords, des gammes ou un morceau dans les <strong>12 tonalités</strong>.</p><p>L'app n'affiche que la tonalité en cours, avec son armure et les accords de sa gamme. Les suivantes restent cachées, pour que vous pensiez à chacune au moment où elle arrive.</p>"],
-    ['Choisissez quoi travailler','<ul><li><strong>Accords, arpèges ou gammes</strong>, avec triades, tétrades, modes, pentatoniques, Barry Harris et Messiaen.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li><li><strong>Instrument :</strong> la partition est transposée pour lui.</li></ul>'],
+    ['Choisissez quoi travailler','<ul><li><strong>Accords, arpèges ou gammes</strong>, avec triades, tétrades, modes, pentatoniques, Barry Harris, Messiaen ou vos propres collections de notes.</li><li><strong>Tonalités :</strong> majeures ou mineures (naturelle, harmonique ou mélodique).</li><li><strong>Ordre du cycle :</strong> quintes, quartes, chromatique ou aléatoire.</li><li><strong>Instrument :</strong> la partition est transposée pour lui.</li></ul>'],
     ['Avec ou sans tirage',"<ul><li><strong>Au hasard :</strong> l'app tire au sort la tonalité de départ.</li><li><strong>Je choisis :</strong> vous fixez la tonalité de départ et suivez l'ordre à partir de là, sans tirage.</li></ul>"],
     ['Pendant le travail',"<p>Jouez dans la tonalité affichée puis, quand vous êtes prêt, passez à la <strong>Tonalité suivante</strong>. Les 12 barres montrent où vous en êtes.</p><p>Pour les arpèges et les gammes, touchez un degré (I, II, III…) pour voir sa partition.</p><p>Si vous fermez l'app en cours de cycle, elle reprend là où vous en étiez.</p>"]
   ]
 },
 it: {
+  minhas:"Le mie raccolte", suaColecao:"La tua raccolta di note", novaColecao:"+ Nuova raccolta", editarColecao:"Modifica", semColecao:"Non ne hai ancora creata nessuna. Componine una e apparirà qui.", edNova:"Nuova raccolta", edEditar:"Modifica raccolta", edNome:"Nome", edAjuda:"Seleziona le note a partire da C. L'app le traspone nelle 12 tonalità.", edSalvar:"Salva", edApagar:"Elimina raccolta", edConfirma:"Tocca di nuovo per eliminare", edCancelar:"Annulla", edPoucas:"Seleziona almeno un'altra nota.", edRepetido:"Esiste già una raccolta con questo nome.", edPadrao:"Raccolta {n}",
   voltarOpcoes:"Torna alle opzioni", continuar:"Continua",
   titulo:'Sortegg<b>i</b>o di Tonalità', sub:'Una tonalità alla volta, fino a completare le 12',
   opcoes:'Opzioni di studio', acorde:"Tipo di accordo", triade:'Triadi', tetrade:'Quadriadi',
@@ -530,7 +573,7 @@ it: {
   aviso:'Va bene! Se vuoi rivedere la guida più tardi, tocca questo pulsante.', entendi:'Ho capito',
   guia:[
     ['Una tonalità alla volta',"<p>Studia accordi, scale o un brano in tutte le <strong>12 tonalità</strong>.</p><p>L'app mostra solo la tonalità attuale, con l'armatura di chiave e gli accordi della scala. Le successive restano nascoste, così pensi a ognuna quando arriva.</p>"],
-    ['Scegli cosa studiare','<ul><li><strong>Accordi, arpeggi o scale</strong>, con triadi, quadriadi, modi, pentatoniche, Barry Harris e Messiaen.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li><li><strong>Strumento:</strong> la partitura è già trasposta.</li></ul>'],
+    ['Scegli cosa studiare','<ul><li><strong>Accordi, arpeggi o scale</strong>, con triadi, quadriadi, modi, pentatoniche, Barry Harris, Messiaen o le tue raccolte di note.</li><li><strong>Tonalità:</strong> maggiori o minori (naturale, armonica o melodica).</li><li><strong>Ordine del ciclo:</strong> quinte, quarte, cromatico o casuale.</li><li><strong>Strumento:</strong> la partitura è già trasposta.</li></ul>'],
     ['Con o senza sorteggio',"<ul><li><strong>A caso:</strong> l'app sorteggia la tonalità da cui parte il ciclo.</li><li><strong>Scelgo io:</strong> imposti la tonalità iniziale e segui l'ordine da lì, senza sorteggio.</li></ul>"],
     ['Durante lo studio',"<p>Suona nella tonalità mostrata e, quando sei pronto, passa alla <strong>Tonalità successiva</strong>. Le 12 barre mostrano a che punto sei.</p><p>In arpeggi e scale, tocca un grado (I, II, III…) per vederne la partitura.</p><p>Se chiudi l'app a metà ciclo, riprende da dove eri rimasto.</p>"]
   ]
@@ -554,7 +597,7 @@ const armaduras = {
   "Ebm":-6, "Bbm":-5, "Fm":-4, "Cm":-3, "Gm":-2, "Dm":-1
 };
 
-const escolha = { forma:"acordes", familia:"tonal", penta:0, mess:1, acorde:"tetrade", tipo:"maior", menor:"natural", inicio:"sorteado", tom:0, modo:"quintas", instrumento:"piano", grau:0 };
+const escolha = { forma:"acordes", familia:"tonal", penta:0, mess:1, acorde:"tetrade", tipo:"maior", menor:"natural", inicio:"sorteado", tom:0, modo:"quintas", instrumento:"piano", grau:0, colecao:"" };
 
 // Pentatônicas: semitons, grau de cada nota (para a grafia) e se a armadura é a menor
 const PENTAS = [
@@ -572,7 +615,35 @@ const BARRY = { maior:[0,2,4,5,7,8,9,11], menor:[0,2,3,5,7,8,9,11], letras:[0,1,
 const GRAUS_BARRY=["I","II","III","IV","V","♭VI","VI","VII"];
 
 // Pentatônicas e Messiaen só existem como escala; Barry Harris vale também para acordes e arpejos
-const soEscala=f=>f==="pentas"||f==="messiaen";
+const soEscala=f=>["pentas","messiaen","minhas"].includes(f);
+
+// Coleções de notas criadas pela pessoa: semitons a partir da tônica
+const CHAVE_COLECOES="sorteador_colecoes_v1";
+const NOMES_GRAUS=["1","♭2","2","♭3","3","4","♯4","5","♭6","6","♭7","7"];
+let colecoes=[];
+try{
+  let lidas=JSON.parse(localStorage.getItem(CHAVE_COLECOES));
+  if(Array.isArray(lidas)) colecoes=lidas.filter(c=>c&&typeof c.id==="string"&&typeof c.nome==="string"&&
+    Array.isArray(c.ints)&&c.ints.length>1&&c.ints[0]===0&&c.ints.every((n,i,a)=>Number.isInteger(n)&&n<12&&(i===0||n>a[i-1])));
+}catch(e){}
+
+// Nome de cada grau conforme o resto da coleção: ♯4 ou ♭5, ♭6 ou ♯5, ♭3 ou ♯2
+function grausDaColecao(ints){
+  let tem=n=>ints.includes(n);
+  return ints.map(n=>
+    n===6&&!tem(7)&&(tem(5)||tem(3)&&!tem(4)) ? "♭5" :
+    n===8&&!tem(7)&&tem(4)&&!tem(5) ? "♯5" :
+    n===3&&tem(4)&&!tem(1)&&!tem(2) ? "♯2" : NOMES_GRAUS[n]);
+}
+// A letra segue o grau (♭6 de C é Ab); dobrados viram a nota simples equivalente
+function notasDaColecao(raiz,ints){
+  return grausDaColecao(ints).map((g,i)=>{
+    let l=LETRA(raiz)+Number(g.replace(/\D/g,""))-1, alvo=(semitomDe(raiz)+ints[i])%12, n=nota(letras[l%7],alvo);
+    return n.length<3 ? n : nota(letras[(l+(n[1]==="#"?1:6))%7],alvo);
+  });
+}
+const colecaoAtual=()=>colecoes.find(c=>c.id===escolha.colecao)||colecoes[0];
+const seguro=x=>x.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const familiaAtual=()=>escolha.forma!=="escalas"&&soEscala(escolha.familia)?"tonal":escolha.familia;
 function tipoAtual(){
   let f=familiaAtual();
@@ -612,6 +683,7 @@ function aplicar(){
   document.querySelectorAll('[data-grupo="familia"] button').forEach(b=>{ b.hidden=escolha.forma!=="escalas"&&soEscala(b.dataset.valor); });
   el("grupo-penta").hidden = f!=="pentas";
   el("grupo-mess").hidden = f!=="messiaen";
+  el("grupo-minhas").hidden = f!=="minhas";
   el("grupo-tipo").hidden = soEscala(f);
   el("grupo-menor").hidden = f!=="tonal"||escolha.tipo==="maior";
   el("grupo-acorde").hidden = escolha.forma==="escalas"||f==="barry";
@@ -634,6 +706,12 @@ function aplicar(){
   el("mess").value=escolha.mess;
   if(f==="pentas") nomes.splice(1,0,pentas[escolha.penta]);
   if(f==="messiaen") nomes.splice(1,1,T("messNome",{n:escolha.mess}));
+  let minha=colecaoAtual();
+  el("colecao").replaceChildren(...colecoes.map(c=>new Option(c.nome,c.id)));
+  el("colecao").hidden=el("editarColecao").hidden=!minha;
+  el("semColecao").hidden=!!minha;
+  if(minha) el("colecao").value=minha.id;
+  if(f==="minhas"&&minha) nomes.splice(1,0,minha.nome);
   if(escolha.inicio==="escolhido") nomes.push(T("aPartir",{n:semM(escrito(tomEscolhido()))}));
   let ids=Object.keys(INSTRUMENTOS), rotulos=T("instrumentos").split("|");
   el("instrumento").innerHTML=ids.map((k,i)=>"<option value='"+k+"'>"+rotulos[i]+"</option>").join("");
@@ -859,7 +937,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca){
   linhas+="M.5 0V40M"+(L-.5)+" 0V40";
   svg+=use(clave,6,ref);
 
-  let arm=familiaAtual()==="messiaen"?0:armaduras[t], x=39, naArmadura={}, noCompasso={};
+  let arm=["messiaen","minhas"].includes(familiaAtual())?0:armaduras[t], x=39, naArmadura={}, noCompasso={};
   (arm>0?ORDEM_SUST:ORDEM_BEM).slice(0,Math.abs(arm)).forEach(g=>{
     svg+=use(arm>0?"s":"b",x,y(g+desl));
     naArmadura[g%7]=Math.sign(arm);
@@ -905,7 +983,7 @@ function nomeDoModo(i){
 }
 
 function desenharBarry(t){
-  let raiz=t.replace("m",""), menor=t.includes("m"), minimo=INSTRUMENTOS[escolha.instrumento][2], g=escolha.grau;
+  let raiz=t.replace("m",""), menor=t.includes("m"), minimo=INSTRUMENTOS[escolha.instrumento][2], g=escolha.grau<8?escolha.grau:0;
   let notas=BARRY[menor?"menor":"maior"].map((n,i)=>nota(letras[(LETRA(raiz)+BARRY.letras[i])%7],(semitomDe(raiz)+n)%12))
     .map((n,i,a)=>n.endsWith("bb") ? nota(a[i-1][0],(semitomDe(raiz)+8)%12) : n);   // em Db, A em vez de Bbb
   // Terças dentro da escala: nos graus I, III, V e VI sai o acorde de sexta (e inversões); nos outros, o diminuto
@@ -937,7 +1015,7 @@ function minimoDosAcordes(){
 
 // Pentatônicas e modos de Messiaen: a grade escolhe por qual nota da escala começar
 function desenharSimetrica(t){
-  let raiz=semM(t), mess=familiaAtual()==="messiaen", notas, inicios, nome;
+  let raiz=semM(t), mess=familiaAtual()==="messiaen", notas, inicios, nome, minha=familiaAtual()==="minhas"&&colecaoAtual();
   if(mess){
     let [ints,periodo]=MESSIAEN[escolha.mess];
     notas=grafia(raiz,ints);
@@ -945,6 +1023,13 @@ function desenharSimetrica(t){
     nome=T("messNome",{n:escolha.mess});
     el("mesmas").textContent=T("mesmas",{l:notas.filter((_,i)=>ints[i]%periodo===0).join(", ")});
     el("mesmas").hidden=false;
+  } else if(minha){
+    let ints=minha.ints, periodo=[1,2,3,4,6,12].find(p=>ints.every(n=>ints.includes((n+p)%12)));
+    notas=notasDaColecao(raiz,ints);
+    inicios=ints.filter(n=>n<periodo).length;
+    nome=seguro(minha.nome);
+    el("mesmas").textContent=T("mesmas",{l:notas.filter((_,i)=>ints[i]%periodo===0).join(", ")});
+    el("mesmas").hidden=periodo===12||periodo===1;
   } else {
     let [ints,graus]=PENTAS[escolha.penta];
     notas=ints.map((n,i)=>nota(letras[(LETRA(raiz)+graus[i])%7],(semitomDe(raiz)+n)%12));
@@ -953,11 +1038,11 @@ function desenharSimetrica(t){
   }
   let g=escolha.grau<inicios?escolha.grau:0, desde=T("aPartir",{n:notas[g]});
   el("campo").hidden=inicios===1;
-  el("campo").className=inicios===5?"cinco":"";
+  el("campo").className=inicios===5?"cinco":inicios===6||inicios>8?"seis":"";
   el("campo").innerHTML=notas.slice(0,inicios).map((n,i)=>"<li class='grau'><button type='button' data-grau='"+i+"' aria-pressed='"+(i===g)+"'><small>"+(i+1)+"</small><span>"+n+"</span></button></li>").join("");
-  el("tituloPauta").innerHTML=(mess?raiz+" • ":raiz+" ")+nome+(g?" <small>• "+desde[0].toLowerCase()+desde.slice(1)+"</small>":"");
+  el("tituloPauta").innerHTML=(mess||minha?raiz+" • ":raiz+" ")+nome+(g?" <small>• "+desde[0].toLowerCase()+desde.slice(1)+"</small>":"");
   let linha=notas.slice(g).concat(notas.slice(0,g),notas[g]);
-  desenharPauta(t,subir(linha,INSTRUMENTOS[escolha.instrumento][2]).map(n=>[n]),linha,"preta");
+  desenharPauta(t,subir(linha,INSTRUMENTOS[escolha.instrumento][2]).map(n=>[n]),linha,"preta",linha.length>11?Math.ceil(linha.length/2):linha.length);
 }
 
 // Acordes: o campo inteiro na pauta. Arpejos e escalas: o grau tocado na grade
@@ -991,13 +1076,15 @@ const GRAUS=["I","II","III","IV","V","VI","VII"];
 
 // Mostra só a tonalidade atual: as próximas ficam escondidas de propósito
 function desenhar(){
-  let tem=ordemAtual.length>0, ultima=posicao===ordemAtual.length-1;
+  let semColecao=familiaAtual()==="minhas"&&!colecaoAtual();
+  let tem=ordemAtual.length>0&&!semColecao, ultima=posicao===ordemAtual.length-1;
   let estudando=tem&&tela==="estudo";
   el("estudo").hidden=el("voltarOpcoes").hidden=!estudando;
   el("opcoes").hidden=el("cabecalho").hidden=estudando;
   el("novaOrdem").hidden=!tem||estudando;
   el("novaOrdem").textContent=T(escolha.inicio==="escolhido"?"recomecar":"outraOrdem");
   el("principal").textContent = T(
+    semColecao ? "novaColecao" :
     tem&&!estudando ? "continuar" :
     tem&&!ultima ? "proxima" :
     escolha.inicio==="escolhido" ? (tem?"recomecar":"comecar") : (tem?"novaOrdem":"sortear"));
@@ -1008,7 +1095,8 @@ function desenhar(){
   el("posicao").textContent=T("posicao",{c:posicao+1,t:ordemAtual.length})+(ultima?" • "+T("ultima"):"");
   el("tom").textContent=semM(t);
   let [,periodo]=MESSIAEN[escolha.mess];
-  el("armadura").textContent=(familiaAtual()==="messiaen" ? T("transp",{n:semitomDe(t)%periodo+1,t:periodo}) : textoArmadura(t))+(INSTRUMENTOS[escolha.instrumento][1]?" • "+T("somReal",{n:semM(real)}):"");
+  el("armadura").textContent=(familiaAtual()==="messiaen" ? T("transp",{n:semitomDe(t)%periodo+1,t:periodo}) :
+    familiaAtual()==="minhas" ? grausDaColecao(colecaoAtual().ints).join(" ") : textoArmadura(t))+(INSTRUMENTOS[escolha.instrumento][1]?" • "+T("somReal",{n:semM(real)}):"");
   desenharCampo(t);
   el("anterior").disabled=posicao===0;
   el("nova").hidden=ultima;
@@ -1020,6 +1108,7 @@ document.querySelectorAll("[data-grupo]").forEach(g=>g.addEventListener("click",
   if(b) escolher(g.dataset.grupo,b.dataset.valor);
 }));
 el("principal").addEventListener("click",()=>
+  familiaAtual()==="minhas"&&!colecaoAtual() ? abrirEditor(null) :
   ordemAtual.length&&tela==="opcoes" ? irParaEstudo() :
   ordemAtual.length===0||posicao===ordemAtual.length-1 ? comecar() : andar(1));
 el("novaOrdem").addEventListener("click",comecar);
@@ -1043,6 +1132,56 @@ el("campo").addEventListener("click",e=>{
   el("campo").querySelector("[data-grau='"+n+"']").focus({preventScroll:true});
 });
 ["penta","mess"].forEach(k=>el(k).addEventListener("change",e=>escolher(k,Number(e.target.value))));
+el("colecao").addEventListener("change",e=>escolher("colecao",e.target.value));
+
+// Editor de coleções
+let editando=null, apagarArmado=false;
+function abrirEditor(c){
+  editando=c; apagarArmado=false;
+  let n=1;
+  while(colecoes.some(x=>x.nome===T("edPadrao",{n}))) n++;
+  el("edTitulo").textContent=T(c?"edEditar":"edNova");
+  el("edNome").value=c?c.nome:"";
+  el("edNome").placeholder=T("edPadrao",{n});
+  el("edErro").textContent="";
+  el("edApagar").hidden=!c;
+  el("edApagar").textContent=T("edApagar");
+  el("edNotas").innerHTML=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"].map((x,i)=>
+    "<button type='button' data-n='"+i+"' aria-pressed='"+(i===0||!!c&&c.ints.includes(i))+"'"+(i===0?" disabled":"")+"><small>"+NOMES_GRAUS[i]+"</small>"+x+"</button>").join("");
+  el("editor").showModal();
+}
+el("novaColecao").addEventListener("click",()=>abrirEditor(null));
+el("editarColecao").addEventListener("click",()=>abrirEditor(colecaoAtual()));
+el("edCancelar").addEventListener("click",()=>el("editor").close());
+el("edNotas").addEventListener("click",e=>{
+  let b=e.target.closest("button");
+  if(!b||b.disabled) return;
+  b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));
+  el("edErro").textContent="";
+});
+function fecharEditor(id){
+  try{ localStorage.setItem(CHAVE_COLECOES,JSON.stringify(colecoes)); }catch(e){}
+  escolha.colecao=id;
+  aplicar(); desenhar(); guardar();
+  el("editor").close();
+}
+el("edForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  let ints=[...el("edNotas").querySelectorAll("[aria-pressed='true']")].map(b=>Number(b.dataset.n));
+  let nome=el("edNome").value.trim()||el("edNome").placeholder;
+  if(ints.length<2){ el("edErro").textContent=T("edPoucas"); return; }
+  if(colecoes.some(c=>c!==editando&&c.nome.toLowerCase()===nome.toLowerCase())){ el("edErro").textContent=T("edRepetido"); return; }
+  let c=editando;
+  if(c) Object.assign(c,{nome,ints});
+  else colecoes.push(c={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome,ints});
+  fecharEditor(c.id);
+});
+el("edApagar").addEventListener("click",()=>{
+  if(!apagarArmado){ apagarArmado=true; el("edApagar").textContent=T("edConfirma"); return; }
+  colecoes=colecoes.filter(c=>c!==editando);
+  fecharEditor(colecoes[0]?colecoes[0].id:"");
+});
+
 el("instrumento").addEventListener("change",e=>escolher("instrumento",e.target.value));
 
 el("tons").addEventListener("click",e=>{
@@ -1082,13 +1221,15 @@ function trocarIdioma(novo){
   if(s&&s.escolha&&Number.isInteger(s.escolha.tom)&&s.escolha.tom>=0&&s.escolha.tom<12) escolha.tom=s.escolha.tom;
   if(s&&s.escolha&&PENTAS.hasOwnProperty(s.escolha.penta)&&Number.isInteger(s.escolha.penta)) escolha.penta=s.escolha.penta;
   if(s&&s.escolha&&MESSIAEN.hasOwnProperty(s.escolha.mess)) escolha.mess=Number(s.escolha.mess);
+  if(s&&s.escolha&&colecoes.some(c=>c.id===s.escolha.colecao)) escolha.colecao=s.escolha.colecao;
   if(s&&s.escolha&&INSTRUMENTOS.hasOwnProperty(s.escolha.instrumento)) escolha.instrumento=s.escolha.instrumento;
-  if(s&&s.escolha&&[0,1,2,3,4,5,6,7].includes(s.escolha.grau)) escolha.grau=s.escolha.grau;
+  if(s&&s.escolha&&Number.isInteger(s.escolha.grau)&&s.escolha.grau>=0&&s.escolha.grau<12) escolha.grau=s.escolha.grau;
   aplicar();
   let valida=a=>Array.isArray(a)&&a.every(t=>listaAtual.includes(t))&&new Set(a).size===a.length;
   if(s&&valida(s.restantes)) embaralhadas=s.restantes; else iniciar();
   if(s&&valida(s.ordem)&&s.ordem.length===12&&s.posicao>=0&&s.posicao<12&&s.posicao%1===0){
-    ordemAtual=s.ordem; posicao=s.posicao; tela="estudo";
+    ordemAtual=s.ordem; posicao=s.posicao;
+    if(familiaAtual()!=="minhas"||colecaoAtual()) tela="estudo";
   }
   try{
     history.replaceState(null,"");
