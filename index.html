@@ -233,6 +233,8 @@ dialog h2 { font-size: 1.1rem; margin-bottom: 12px; }
 dialog p { font-size: 0.95rem; line-height: 1.6; }
 dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--card-light); border: none; border-radius: 10px; font-weight: 600; }
 
+#ajudaEspera:empty { display: none; }
+#ajudaEspera { color: var(--muted); margin-top: 12px; }
 #copiarLink { background: var(--primary); color: #fff; }
 #copiarLink + form button { margin-top: 8px; }
 #copiarLink[hidden] + form button { margin-top: 18px; }
@@ -429,6 +431,8 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
 <dialog id="ajuda" aria-labelledby="ajudaTitulo">
   <h2 id="ajudaTitulo" data-t="instalarTitulo">Instalar o Sorteador</h2>
   <p id="ajudaTexto"></p>
+  <p id="ajudaEspera"></p>
+  <button type="button" id="instalarAgora" class="principal" data-t="instalarAgora" hidden></button>
   <button type="button" id="copiarLink" hidden></button>
   <form method="dialog"><button data-t="fechar">Fechar</button></form>
 </dialog>
@@ -439,6 +443,7 @@ const el = id => document.getElementById(id);
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
+  instalarAgora:"Instalar agora", aguarde:"Se você acabou de abrir o app, aguarde meio minuto: o botão de instalar pode aparecer aqui.", liberado:"O navegador já liberou a instalação.",
   edOrdem:"Ordem das notas", edEscala:"Escala", edSerie:"Série", edAjudaSerie:"Toque nas notas na ordem da série. Pode começar por qualquer uma: o app transpõe para os 12 tons.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversão|retrógrado da inversão", compartilhar:"Compartilhar", importar:"Importar", compAjuda:"Quem abrir o link pode adicionar a coleção ao próprio app. Guarde o link também como cópia de segurança.", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar coleções", impAjuda:"Cole aqui o link que você recebeu ou guardou.", impAdicionar:"Adicionar", impErro:"Não achei nenhuma coleção nesse texto. Confira se o link está inteiro.", impRecebidas:"Coleções recebidas", impJaTem:"você já tem",
   minhas:"Minhas coleções", suaColecao:"Sua coleção de notas", novaColecao:"+ Nova coleção", editarColecao:"Editar", semColecao:"Você ainda não criou nenhuma. Monte uma e ela aparece aqui.", edNova:"Nova coleção", edEditar:"Editar coleção", edNome:"Nome", edAjuda:"Marque as notas a partir de C. O app transpõe para os 12 tons.", edSalvar:"Salvar", edApagar:"Apagar coleção", edConfirma:"Toque de novo para apagar", edCancelar:"Cancelar", edPoucas:"Marque pelo menos mais uma nota.", edRepetido:"Já existe uma coleção com esse nome.", edPadrao:"Coleção {n}",
   voltarOpcoes:"Voltar às opções", continuar:"Continuar",
@@ -471,6 +476,7 @@ pt: {
   ]
 },
 en: {
+  instalarAgora:"Install now", aguarde:"If you have just opened the app, wait half a minute: the install button may appear here.", liberado:"Your browser is ready to install the app.",
   edOrdem:"Note order", edEscala:"Scale", edSerie:"Row", edAjudaSerie:"Tap the notes in the order of the row. You can start on any note: the app transposes it to all 12 keys.", edQuantas:"Selected notes: {n}", formas:"prime|retrograde|inversion|retrograde inversion", compartilhar:"Share", importar:"Import", compAjuda:"Anyone who opens the link can add the collection to their own app. You can also keep the link as a backup.", compTodas:"All ({n})", enviar:"Send", impTitulo:"Import collections", impAjuda:"Paste the link you received or saved.", impAdicionar:"Add", impErro:"No collection found in this text. Check that the link is complete.", impRecebidas:"Collections received", impJaTem:"you already have it",
   minhas:"My collections", suaColecao:"Your note collection", novaColecao:"+ New collection", editarColecao:"Edit", semColecao:"You have not created any yet. Build one and it will show up here.", edNova:"New collection", edEditar:"Edit collection", edNome:"Name", edAjuda:"Select the notes starting on C. The app transposes them to all 12 keys.", edSalvar:"Save", edApagar:"Delete collection", edConfirma:"Tap again to delete", edCancelar:"Cancel", edPoucas:"Select at least one more note.", edRepetido:"A collection with this name already exists.", edPadrao:"Collection {n}",
   voltarOpcoes:"Back to options", continuar:"Continue",
@@ -503,6 +509,7 @@ en: {
   ]
 },
 es: {
+  instalarAgora:"Instalar ahora", aguarde:"Si acabas de abrir la app, espera medio minuto: el botón de instalar puede aparecer aquí.", liberado:"El navegador ya permite la instalación.",
   edOrdem:"Orden de las notas", edEscala:"Escala", edSerie:"Serie", edAjudaSerie:"Toca las notas en el orden de la serie. Puedes empezar por cualquiera: la app la transporta a los 12 tonos.", edQuantas:"Notas marcadas: {n}", formas:"original|retrógrado|inversión|retrógrado de la inversión", compartilhar:"Compartir", importar:"Importar", compAjuda:"Quien abra el enlace puede añadir la colección a su propia app. Guarda el enlace también como copia de seguridad.", compTodas:"Todas ({n})", enviar:"Enviar", impTitulo:"Importar colecciones", impAjuda:"Pega aquí el enlace que recibiste o guardaste.", impAdicionar:"Añadir", impErro:"No encontré ninguna colección en ese texto. Revisa que el enlace esté completo.", impRecebidas:"Colecciones recibidas", impJaTem:"ya la tienes",
   minhas:"Mis colecciones", suaColecao:"Tu colección de notas", novaColecao:"+ Nueva colección", editarColecao:"Editar", semColecao:"Todavía no has creado ninguna. Arma una y aparecerá aquí.", edNova:"Nueva colección", edEditar:"Editar colección", edNome:"Nombre", edAjuda:"Marca las notas a partir de C. La app las transporta a los 12 tonos.", edSalvar:"Guardar", edApagar:"Borrar colección", edConfirma:"Toca otra vez para borrar", edCancelar:"Cancelar", edPoucas:"Marca al menos una nota más.", edRepetido:"Ya existe una colección con ese nombre.", edPadrao:"Colección {n}",
   voltarOpcoes:"Volver a las opciones", continuar:"Continuar",
@@ -535,6 +542,7 @@ es: {
   ]
 },
 de: {
+  instalarAgora:"Jetzt installieren", aguarde:"Wenn du die App gerade erst geöffnet hast, warte eine halbe Minute: Der Installationsbutton kann hier erscheinen.", liberado:"Der Browser ist bereit für die Installation.",
   edOrdem:"Reihenfolge der Töne", edEscala:"Skala", edSerie:"Reihe", edAjudaSerie:"Tippe die Töne in der Reihenfolge der Reihe an. Du kannst mit jedem Ton beginnen: Die App transponiert in alle 12 Tonarten.", edQuantas:"Gewählte Töne: {n}", formas:"Grundreihe|Krebs|Umkehrung|Krebsumkehrung", compartilhar:"Teilen", importar:"Importieren", compAjuda:"Wer den Link öffnet, kann die Sammlung in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", compTodas:"Alle ({n})", enviar:"Senden", impTitulo:"Sammlungen importieren", impAjuda:"Füge hier den Link ein, den du erhalten oder gespeichert hast.", impAdicionar:"Hinzufügen", impErro:"In diesem Text ist keine Sammlung. Prüfe, ob der Link vollständig ist.", impRecebidas:"Empfangene Sammlungen", impJaTem:"schon vorhanden",
   minhas:"Meine Sammlungen", suaColecao:"Deine Tonsammlung", novaColecao:"+ Neue Sammlung", editarColecao:"Bearbeiten", semColecao:"Du hast noch keine angelegt. Stelle eine zusammen, dann erscheint sie hier.", edNova:"Neue Sammlung", edEditar:"Sammlung bearbeiten", edNome:"Name", edAjuda:"Wähle die Töne ab C. Die App transponiert sie in alle 12 Tonarten.", edSalvar:"Speichern", edApagar:"Sammlung löschen", edConfirma:"Zum Löschen erneut tippen", edCancelar:"Abbrechen", edPoucas:"Wähle mindestens einen weiteren Ton.", edRepetido:"Eine Sammlung mit diesem Namen gibt es schon.", edPadrao:"Sammlung {n}",
   voltarOpcoes:"Zurück zu den Optionen", continuar:"Weiter",
@@ -567,6 +575,7 @@ de: {
   ]
 },
 fr: {
+  instalarAgora:"Installer maintenant", aguarde:"Si vous venez d'ouvrir l'app, patientez une demi-minute : le bouton d'installation peut apparaître ici.", liberado:"Le navigateur est prêt pour l'installation.",
   edOrdem:"Ordre des notes", edEscala:"Gamme", edSerie:"Série", edAjudaSerie:"Touchez les notes dans l'ordre de la série. Vous pouvez commencer par n'importe laquelle : l'app la transpose dans les 12 tonalités.", edQuantas:"Notes cochées : {n}", formas:"original|rétrograde|renversement|rétrograde du renversement", compartilhar:"Partager", importar:"Importer", compAjuda:"Toute personne qui ouvre le lien peut ajouter la collection à son app. Gardez aussi le lien comme sauvegarde.", compTodas:"Toutes ({n})", enviar:"Envoyer", impTitulo:"Importer des collections", impAjuda:"Collez ici le lien reçu ou conservé.", impAdicionar:"Ajouter", impErro:"Aucune collection trouvée dans ce texte. Vérifiez que le lien est complet.", impRecebidas:"Collections reçues", impJaTem:"vous l'avez déjà",
   minhas:"Mes collections", suaColecao:"Votre collection de notes", novaColecao:"+ Nouvelle collection", editarColecao:"Modifier", semColecao:"Vous n'en avez pas encore créé. Composez-en une et elle apparaîtra ici.", edNova:"Nouvelle collection", edEditar:"Modifier la collection", edNome:"Nom", edAjuda:"Cochez les notes à partir de C. L'app les transpose dans les 12 tonalités.", edSalvar:"Enregistrer", edApagar:"Supprimer la collection", edConfirma:"Touchez encore pour supprimer", edCancelar:"Annuler", edPoucas:"Cochez au moins une note de plus.", edRepetido:"Une collection porte déjà ce nom.", edPadrao:"Collection {n}",
   voltarOpcoes:"Retour aux options", continuar:"Continuer",
@@ -599,6 +608,7 @@ fr: {
   ]
 },
 it: {
+  instalarAgora:"Installa ora", aguarde:"Se hai appena aperto l'app, attendi mezzo minuto: il pulsante per installarla può comparire qui.", liberado:"Il browser è pronto per l'installazione.",
   edOrdem:"Ordine delle note", edEscala:"Scala", edSerie:"Serie", edAjudaSerie:"Tocca le note nell'ordine della serie. Puoi iniziare da qualsiasi nota: l'app la traspone nelle 12 tonalità.", edQuantas:"Note selezionate: {n}", formas:"originale|retrogrado|inversione|retrogrado dell'inversione", compartilhar:"Condividi", importar:"Importa", compAjuda:"Chi apre il link può aggiungere la raccolta alla propria app. Conserva il link anche come copia di sicurezza.", compTodas:"Tutte ({n})", enviar:"Invia", impTitulo:"Importa raccolte", impAjuda:"Incolla qui il link ricevuto o salvato.", impAdicionar:"Aggiungi", impErro:"Nessuna raccolta trovata in questo testo. Controlla che il link sia completo.", impRecebidas:"Raccolte ricevute", impJaTem:"ce l'hai già",
   minhas:"Le mie raccolte", suaColecao:"La tua raccolta di note", novaColecao:"+ Nuova raccolta", editarColecao:"Modifica", semColecao:"Non ne hai ancora creata nessuna. Componine una e apparirà qui.", edNova:"Nuova raccolta", edEditar:"Modifica raccolta", edNome:"Nome", edAjuda:"Seleziona le note a partire da C. L'app le traspone nelle 12 tonalità.", edSalvar:"Salva", edApagar:"Elimina raccolta", edConfirma:"Tocca di nuovo per eliminare", edCancelar:"Annulla", edPoucas:"Seleziona almeno un'altra nota.", edRepetido:"Esiste già una raccolta con questo nome.", edPadrao:"Raccolta {n}",
   voltarOpcoes:"Torna alle opzioni", continuar:"Continua",
@@ -1541,7 +1551,18 @@ function trocarIdioma(novo){
 (function(){
   let btn=el("instalar"), convite=null;
   if(matchMedia("(display-mode: standalone)").matches || navigator.standalone===true){ btn.hidden=true; return; }
-  addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); convite=e; });
+  addEventListener("beforeinstallprompt",e=>{
+    e.preventDefault(); convite=e;
+    if(el("ajuda").open) liberar();   // a pessoa tocou cedo demais e está lendo as instruções
+  });
+  function liberar(){
+    el("ajudaTexto").textContent=T("liberado");
+    el("ajudaEspera").textContent="";
+    el("copiarLink").hidden=true;
+    el("instalarAgora").hidden=false;
+  }
+  function convidar(){ let c=convite; convite=null; c.prompt(); }
+  el("instalarAgora").addEventListener("click",()=>{ el("ajuda").close(); if(convite) convidar(); });
   addEventListener("appinstalled",()=>{ btn.hidden=true; });
   // Qual instrução mostrar quando o navegador não oferece o convite de instalação
   function ondeEstou(){
@@ -1556,12 +1577,15 @@ function trocarIdioma(novo){
     copiar(ENDERECO,el("ajuda"),()=>{ el("copiarLink").textContent=T("copiado"); });
   });
   btn.addEventListener("click",async()=>{
-    if(convite){ let c=convite; convite=null; c.prompt(); return; }
+    if(convite) return convidar();
+    el("instalarAgora").hidden=true;
     let caso=ondeEstou(), noMac=/Macintosh/.test(navigator.userAgent);
     el("ajudaTexto").innerHTML=T(caso,{
       b:(noMac?["Safari","Chrome"]:["Chrome","Chromium","Edge"]).join(", ").replace(/, (?=[^,]*$)/,T("ou")),
       k:noMac?"⌘D":"Ctrl+D"
     });
+    let podeLiberar=caso==="chromium"||caso==="generico"&&/Chrome/.test(navigator.userAgent);
+    el("ajudaEspera").textContent=podeLiberar?T("aguarde"):"";
     el("copiarLink").hidden=caso!=="firefoxOutros";
     el("copiarLink").textContent=T("copiar");
     el("ajuda").showModal();
