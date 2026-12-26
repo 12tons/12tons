@@ -13,8 +13,9 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
 
 ## Arquivos
 - `index.html`: o app inteiro (HTML, CSS e JavaScript), sem bibliotecas.
-- `sw.js`: uso offline. Busca na internet primeiro; só mudar a versão do cache ao mudar o próprio `sw.js`,
-  a lista de arquivos ou os ícones.
+- `sw.js`: abre na hora com a cópia guardada e busca a versão nova por trás, que aparece na **abertura seguinte**.
+  Ao conferir uma publicação no celular, abrir duas vezes. Só mudar a versão do cache ao mudar o próprio `sw.js`, a
+  lista de arquivos ou os ícones.
 - `manifest.json`, `icon-*.png`, `apple-touch-icon.png`, `icon.svg` (desenho original do ícone).
 - `testes/`: testes automáticos (ver "Como testar"). Não fazem parte do app.
 - `README.md`: é a página de perfil do GitHub da conta 12tons, não a documentação do app.
@@ -66,6 +67,9 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
   para emendar com a tela de abertura do Android, que mostra o ícone parado e não dá para tirar. Nada na
   abertura deve subir de baixo para cima.
 - Ícone: dado claro, no estilo do ícone do Mustimer. A abertura usa a mesma geometria: se um mudar, mudar o outro.
+- A abertura precisa funcionar em celular lento: o dado parado já vem desenhado no HTML, o giro conta só o tempo em que
+  o celular desenhou de fato, e a tela sai quando o giro termina, não por relógio.
+- Opções: tom inicial, ordem do ciclo e instrumento ficam na gaveta "Ordem e instrumento", fechada, com resumo.
 - O logo 12tons (12 barras, a sétima laranja) fica no rodapé; as barras também mostram o progresso do ciclo.
 - Instalar: convite visível no topo das opções, só no navegador, que a pessoa pode dispensar; botão no rodapé.
   Instruções próprias por navegador; no Firefox do Mac e do Linux, que não instala, oferece copiar o link.

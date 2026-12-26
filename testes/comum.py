@@ -34,6 +34,18 @@ def chrome(*args):
     return o
 
 
+# As opções de ordem, tom e instrumento ficam numa gaveta fechada; nos testes, ela já abre ao carregar
+from playwright.sync_api import Page
+def _com_gaveta(original):
+    def f(self, *a, **k):
+        r = original(self, *a, **k)
+        self.evaluate("document.getElementById('gaveta')&&(document.getElementById('gaveta').open=true)")
+        return r
+    return f
+goto_puro = Page.goto
+Page.goto, Page.reload = _com_gaveta(Page.goto), _com_gaveta(Page.reload)
+
+
 # Leitura da partitura desenhada
 P = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11); LT = 'CDEFGAB'
 pc = lambda n: (P[n[0]] + n.count('#') - n[1:].count('b')) % 12
