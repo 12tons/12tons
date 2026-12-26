@@ -1073,7 +1073,7 @@ function acordeLivre(raiz,[semi,t,x,m,b],menor){
     baixo=a.notas.find(x=>semitomDe(x)===alvo)||[tentativas[(alvo-s+12)%12],...tentativas].find(x=>x.length<3);
     cifra+="/"+baixo;
   }
-  return {grau:(dif>0?"♯":dif<0?"♭":"")+romano,cifra:a.raiz+cifra,raiz:baixo,notas,ordens,tensao:quais.length>0};
+  return {grau:(dif>0?"♯":dif<0?"♭":"")+romano,cifra:a.raiz+cifra,raiz:baixo,notas,ordens,tensao:quais.length>0,tens:emOrdem(tens)};
 }
 const quebraCifra=c=>c.replace(/[(/]/g,"<wbr>$&").replace(/,/g,",<wbr>");
 
@@ -1899,7 +1899,7 @@ function alturasReais(colunas){
 }
 
 // colunas: lista de acordes (cada um, uma lista de notas); rotulos: texto sob cada coluna
-function desenharPauta(t,colunas,rotulos,cabeca,porLinha=colunas.length,compassos=false){
+function desenharPauta(t,colunas,rotulos,cabeca,porLinha=colunas.length,compassos=false,barras=true){
   parar();
   somAtual=alturasReais(colunas);
 
@@ -1907,7 +1907,7 @@ function desenharPauta(t,colunas,rotulos,cabeca,porLinha=colunas.length,compasso
   if(compassos) while(porLinha>1&&colunas.some((_,i)=>i%porLinha===0&&!linhaDePauta(t,colunas.slice(i,i+porLinha),rotulos.slice(i,i+porLinha),cabeca,true).cabe)) porLinha--;
   let partes=[], topo, altura;
   for(let i=0;i<colunas.length;i+=porLinha){
-    let s=linhaDePauta(t,colunas.slice(i,i+porLinha),rotulos.slice(i,i+porLinha),cabeca,compassos&&Math.max(...colunas.flat().map(n=>n.grau)));
+    let s=linhaDePauta(t,colunas.slice(i,i+porLinha),rotulos.slice(i,i+porLinha),cabeca,compassos&&Math.max(...colunas.flat().map(n=>n.grau)),barras);
     topo=s.topo; altura=s.altura;
     partes.push("<g transform='translate(0 "+partes.length*altura+")'>"+s.svg+"</g>");
   }
@@ -1917,7 +1917,7 @@ function desenharPauta(t,colunas,rotulos,cabeca,porLinha=colunas.length,compasso
   p.innerHTML=partes.join("");
 }
 
-function linhaDePauta(t,colunas,rotulos,cabeca,compassos){
+function linhaDePauta(t,colunas,rotulos,cabeca,compassos,barras){
   let [clave,,minimo]=INSTRUMENTOS[escolha.instrumento];
   let [base,ref,desl]=CLAVES[clave], y=g=>40-(g-base)*5;
   let use=(id,x,yy)=>"<use href='#g-"+id+"' x='"+x.toFixed(1)+"' y='"+yy+"'/>";
@@ -1964,7 +1964,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca,compassos){
   if(plano){
     let em=x;
     plano.forEach((q,i)=>{
-      if(i) linhas+="M"+em.toFixed(1)+" 0V40";
+      if(i&&barras) linhas+="M"+em.toFixed(1)+" 0V40";
       let w=q.precisa+sobra;
       q.meio=em+w/2; q.coluna=q.meio-q.miolo/2+q.dentro+meia;
       em+=w;
@@ -2040,7 +2040,7 @@ function desenharProgressao(t){
     if(tipo==="alvo") tipo=tipoAlvo();
     let notas=TIPOS_ACORDE[tipo].map((n,i)=>nota(letras[(l+passosDe(tipo)[i])%7],(s+n)%12));
     if(p.triades){ notas.pop(); tipo=tipo.replace(/7M?$/,""); }
-    return {grau:g.replace("7",""),cifra:notas[0]+tipo,raiz:notas[0],notas,tensao:tipo==="7(b13)"};
+    return {grau:g.replace("7",""),cifra:notas[0]+tipo,raiz:notas[0],notas,tensao:tipo==="7(b13)",tens:tipo==="7(b13)"?[notas[2]]:[]};
   });
   el("campo").innerHTML=acordes.map((a,i)=>"<li class='grau acorde'><button type='button' data-acorde='"+i+"'><small>"+a.grau+"</small><span>"+quebraCifra(a.cifra)+"</span></button></li>").join("");
   el("tituloPauta").innerHTML=seguro(nomeDaProg(escolha.prog))+" <small>• "+T("progAjuda")+"</small>";
@@ -2087,7 +2087,7 @@ function emparelhar(a,b){
 }
 
 // Escolhe a posição de cada acorde para a passagem inteira soar bem: vozes andam pouco, notas comuns ficam
-// paradas, tudo não anda junto com o baixo, e quintas e oitavas paralelas são proibidas
+// paradas, tudo não anda junto com o baixo; oitavas paralelas são proibidas, e quintas também, com duas exceções
 function conduzir(acordes,baixos){
   let minimo=minimoDosAcordes(), queda=INSTRUMENTOS[escolha.instrumento][1];   // baixos: som real; vozes: escrito
   let posicoes=acordes.map(({notas,tensao,ordens})=>(ordens||notas.map((_,k)=>notas.slice(k).concat(notas.slice(0,k)))).flatMap((lista,k)=>{
@@ -2095,6 +2095,7 @@ function conduzir(acordes,baixos){
     return [v,acima].map(x=>({v:x,m:x.map(midiDe),inv:tensao?0:k,tensao})).filter(x=>x.m[0]<minimo+15&&x.m[x.m.length-1]<minimo+27);
   }));
   posicoes=posicoes.map((l,i)=>l.length?l:[acordes[i].ordens?acordes[i].ordens[0]:acordes[i].notas].map(o=>{ let v=subir(o,minimo); return {v,m:v.map(midiDe),inv:0,tensao:true}; }));
+  let dissonante=acordes.map(a=>a.tens.map(semitomDe));
   let passagem=(a,b,i)=>{
     let [de,para]=emparelhar(a.m,b.m), d=para.map((x,k)=>x-de[k]), db=baixos[i]-baixos[i-1];
     let custo=d.reduce((s,x)=>s+Math.abs(x),0);
@@ -2105,7 +2106,10 @@ function conduzir(acordes,baixos){
     let A=[baixos[i-1]+queda,...de], B=[baixos[i]+queda,...para];
     for(let x=0;x<A.length;x++) for(let y=x+1;y<A.length;y++){
       let q=(A[y]-A[x])%12, z=(B[y]-B[x])%12;
-      if(q===z&&(q===7||q===0)&&A[x]!==B[x]) custo+=300;   // na prática, proibido
+      if(q!==z||q!==7&&q!==0||A[x]===B[x]) continue;
+      // Quintas paralelas valem quando se chega numa tensão ou em movimento cromático descendente, como no SubV
+      let livre=q===7&&(dissonante[i].includes(B[x]%12)||dissonante[i].includes(B[y]%12)||B[x]-A[x]===-1&&B[y]-A[y]===-1);
+      if(!livre) custo+=300;   // na prática, proibido
     }
     return custo;
   };
@@ -2189,12 +2193,13 @@ function desenharCampo(t){
   let quebra=a=>a.replace("(","<wbr>("), pula=tipoAcorde==="triade"?[0,2,4]:[0,2,4,6];
   // Na melódica, a tônica é o acorde de sexta (Cm6: C Eb G A); a sétima maior fica na escala
   let sexta=t.includes("m")&&menorModo==="melodica"&&pula.length===4;
-  let empilha=i=>pula.map(k=>notas[(i+(sexta&&i===0&&k===6?5:k))%7]);
+  // Nos acordes, a tensão do IV e do V soa no lugar da 5ª: F7(#11) = F A B Eb, G7(b13) = G B Eb F
+  let empilha=i=>pula.map(k=>sexta&&i===0&&k===6?5 : sexta&&k===4&&escolha.forma==="acordes"&&(i===3||i===4) ? (i===3?3:5) : k).map(k=>notas[(i+k)%7]);
 
   if(escolha.forma==="acordes"){
     el("campo").innerHTML=cifras.map((a,i)=>"<li class='grau acorde'><button type='button' data-acorde='"+i+"'><small>"+GRAUS[i]+"</small><span>"+quebra(a)+"</span></button></li>").join("");
     el("tituloPauta").textContent="";
-    desenharPauta(t,notas.map((_,i)=>subir(empilha(i),minimoDosAcordes())),GRAUS,"semibreve");
+    desenharPauta(t,notas.map((_,i)=>subir(empilha(i),minimoDosAcordes())),GRAUS,"semibreve",sexta?4:7,sexta,false);   // na melódica, com tantas segundas, em duas linhas
     return;
   }
 

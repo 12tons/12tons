@@ -50,3 +50,14 @@ def le_serie(svg):
         if i < len(u) and u[i][0] in AV and u[i][2] == y: ac = AV[u[i][0]]; l = u[i][1]; i += 1
         st[g] = ac; bx.append((l, x + 11.8)); out.append(12*(int(g)//7+1) + P[LT[int(g)%7]] + ac)
     return out, sum(q[0] < p[1]-1 for p, q in zip(bx, bx[1:]))
+
+
+def paralela(a, d, tens):
+    """Oitavas nunca; quintas só se a chegada tem tensão (classes de altura em tens) ou se as duas vozes descem meio tom"""
+    for x in range(len(a)):
+        for y in range(x+1, len(a)):
+            q = (a[y]-a[x]) % 12
+            if a[x] == d[x] or q != (d[y]-d[x]) % 12 or q not in (0, 7): continue
+            if q == 7 and ({d[x] % 12, d[y] % 12} & tens or (d[x]-a[x] == d[y]-a[y] == -1)): continue
+            return True
+    return False

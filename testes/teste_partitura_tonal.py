@@ -31,14 +31,14 @@ with sync_playwright() as p:
                     assert len({x[4] for x in res})==1
                     for t,g,w,svg,vb in res:
                         assert pc(w.strip('m'))==(pc(t.strip('m'))+tr)%12
-                        ks,notes=lepauta(svg); root=pc(w.strip('m'))
+                        partes=[lepauta(q) for q in svg.split('<g transform')[1:]]; ks=partes[0][0]; assert all(q[0]==ks for q in partes); notes=sum((q[1] for q in partes),[]); root=pc(w.strip('m'))
                         rel=root if sc=='maior' else (root+3)%12
                         assert (ks*7)%12==rel,(w,ks)
                         step=[0,2,4] if ac=='triade' else [0,2,4,6]
-                        grau=lambda k:[0,2,4,5] if (sc,ac,k)==('melodica','tetrade',0) else step   # tonica m6
+                        grau=lambda k:([0,2,4,5] if k==0 else [0,2,3,6] if k==3 and forma=='acordes' else [0,2,5,6] if k==4 and forma=='acordes' else step) if (sc,ac)==('melodica','tetrade') else step   # tonica m6; no IV e no V soa a tensao
                         col={}
                         for x,m in notes: col.setdefault(x,[]).append(m)
-                        y0,yh=float(vb.split()[1]),float(vb.split()[3])
+                        y0,yh=float(vb.split()[1]),float(vb.split()[3])/len(partes)
                         for y in re.findall(r'href="#g-(?:semibreve|preta)" x="[\d.-]+" y="([\d.-]+)"',svg): assert y0+5<=float(y)<=y0+yh-20,(ins,w,y,vb)
                         if forma=='acordes':
                             assert len(notes)==7*len(step)

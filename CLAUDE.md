@@ -77,7 +77,8 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
   de chegada: m7, m(7M) ou m6. Os códigos (`251`, `bluesm`...) ficam no histórico: não mudar.
 - Condução de vozes nas progressões, a pedido do dono: nada de blocos paralelos. `conduzir` escolhe as inversões
   para as vozes andarem pouco, com notas comuns paradas e sem tudo andar junto com o baixo.
-  Quintas e oitavas paralelas são proibidas, também entre as vozes e o baixo; nas prontas, nenhuma voz anda mais de
+  Oitavas paralelas são proibidas, também entre as vozes e o baixo. Quintas paralelas também, com duas exceções do
+  dono: quando uma das notas da quinta de chegada é tensão, e em movimento cromático descendente (SubV); nas prontas, nenhuma voz anda mais de
   3 semitons, e a sétima resolve descendo. A partitura mostra
   as vozes; o som acrescenta o baixo na fundamental, que não está escrito.
 - Progressões da pessoa: montadas em C ou Cm, de 2 a 16 acordes. O editor segue a faixa de acordes do Logic Pro
@@ -87,8 +88,9 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
   segurança como as coleções. O formato de cada acorde (5 números) vai nos links: não mudar.
 - Tensões precisam soar (regra do dono): a 5ª justa sai e o acorde tem 5 ou 6 vozes com duas ou três tensões, contando
   o baixo. Ex.: G7(b9,#11,13) = G no baixo, F Ab B C# E. Vale também para o 7(b13) das progressões prontas. Sem
-  sexta nem sétima, a 5ª fica. Uma nona, uma 11 e uma 13 por vez. No menu Acordes, o campo harmônico continua em
-  tétrades simples.
+  sexta nem sétima, a 5ª fica. Uma nona, uma 11 e uma 13 por vez.
+  No menu Acordes, vale para o IV e o V da melódica: F7(#11) = F A B Eb, G7(b13) = G B Eb F. Nos arpejos desses
+  graus, continua a tétrade com a 5ª.
 - Só os que faltam: a opção "Quais tons" aparece quando o assunto escolhido tem histórico e algum tom recebeu
   menos da metade da média, no período marcado na Evolução (mesma regra da dica de lá). Sorteia um ciclo só com
   esses tons, na ordem escolhida. Na Evolução, com um assunto filtrado, "Estudar os que faltam" começa direto.

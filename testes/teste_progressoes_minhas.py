@@ -140,12 +140,12 @@ with sync_playwright() as p:
                     nt, resto = re.fullmatch(r'([A-G](?:#|b)?)(.*)', c).groups(); assert pc(nt) == (raiz+a[0]) % 12, (onde, c)
                     baixo, *vz = s; pb = (real+(a[4] if a[4] >= 0 else a[0])) % 12; assert baixo % 12 == pb and baixo < vz[0]-2 and vz == sorted(set(vz)), (onde, c, s)
                     assert {x % 12 for x in s} == {(real+a[0]+x) % 12 for x in notas_de(resto)} | {pb}, (onde, c, s)
-                for a, d in zip(som, som[1:]):
+                for a, d, ch in zip(som, som[1:], ac[1:]):
                     if a == d: continue
                     if len(a) != len(d):   # vozes entram ou saem: vale a melhor correspondência
                         curta, longa = sorted((a[1:], d[1:]), key=len); m = min(combinations(longa, len(curta)), key=lambda c: sum(abs(x-y) for x, y in zip(c, curta)))
                         a, d = ([a[0], *curta], [d[0], *m]) if len(a) < len(d) else ([a[0], *m], [d[0], *curta])
-                    total += 1; ruim = sum(a[x] != d[x] and (a[y]-a[x]) % 12 == (d[y]-d[x]) % 12 in (0, 7) for x in range(len(a)) for y in range(x+1, len(a)))
+                    total += 1; ruim = paralela(a, d, {(real+ch[0]+TS[x]) % 12 for i, x in enumerate(TENS) if ch[3] >> i & 1})
                     chave = 'fixas' if idx < len(FIXAS) else 'sorteadas'; paral[chave] += bool(ruim); (pior if chave == 'fixas' else solta)[max(abs(y-x) for x, y in zip(a[1:], d[1:]))] += 1
                     if ruim: dobr[(idx, len(a), len(d))] += 1
     # Nas progressões de verdade, nenhuma paralela. Nas sorteadas (acordes sem lógica musical), às vezes não há saída

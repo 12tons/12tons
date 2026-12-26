@@ -43,10 +43,9 @@ with sync_playwright() as p:
                         assert abs(d[0]-a[0]) <= 8, (onde, a, d)
                         if cifras[i] == cifras[i-1]: assert not any(passo), onde
                         elif len({(x > 0)-(x < 0) for x in passo}) == 1 and (passo[0] > 0) == (d[0] > a[0]): juntas.append((onde, cifras[i-1], cifras[i]))
-                        # quintas e oitavas paralelas, entre quaisquer vozes e também com o baixo
-                        for x in range(len(a)):
-                            for y in range(x+1, len(a)):
-                                if a[x] != d[x] and (a[y]-a[x]) % 12 == (d[y]-d[x]) % 12 in (0, 7): paralelas.append((ins, k, alvo, titulo, cifras[i-1], cifras[i], a, d))
+                        # quintas e oitavas paralelas (com as exceções do dono), entre quaisquer vozes e também com o baixo
+                        tens = {(real+esp[i][0]+8) % 12} if '(b13)' in cifras[i] else set()
+                        if paralela(a, d, tens): paralelas.append((ins, k, alvo, titulo, cifras[i-1], cifras[i], a, d))
                         # sétima da menor e da dominante resolve descendo por grau quando o baixo anda em quartas
                         if (d[0]-a[0]) % 12 == 5 and len(passo) == 4 and re.search(r'm7$|ø|7(\(b13\))?$', cifras[i-1]) and k not in ('blues', 'bluesm'):
                             sete = next(j for j, x in enumerate(a[1:]) if (x-a[0]) % 12 == 10); assert passo[sete] in (0, -1, -2), (onde, cifras[i-1:i+1], a, d)
