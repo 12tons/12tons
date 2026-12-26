@@ -245,6 +245,20 @@ select:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 @media (max-width: 375px) { .faixa { gap: 8px; } #convite svg { display: none; } .faixa .acao { padding: 0 12px; } }
 
 footer { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 0 8px; }
+#feedback { min-height: 44px; padding: 0 16px; font-size: 0.92rem; color: var(--azul); background: none; border: none; text-decoration: underline; text-underline-offset: 3px; }
+#fb { max-height: calc(100vh - 24px); overflow-y: auto; }
+#fbCampos .rotulo { margin-top: 14px; line-height: 1.4; }
+#fbTipos { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+#fbTipos button { grid-column: span 2; padding: 8px 1px; font-size: 0.82rem; }
+#fbTipos button:nth-child(-n+2) { grid-column: span 3; }
+#fbDetalhes, #fbContato { width: 100%; min-height: 44px; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-light); border-radius: 10px; resize: vertical; }
+#fbDetalhes:focus-visible, #fbContato:focus-visible { outline: 2px solid var(--azul); outline-offset: 1px; }
+#fbAviso { margin-top: 12px; }
+#fbAviso:empty { display: none; }
+#fbAviso.erro { color: #fca5a5; }
+#fbLink { display: inline-block; padding: 10px 0; color: #93c5fd; }
+#fbLink:not([href]) { display: none; }
+#fbEnviar:disabled { opacity: 0.6; }
 #instalar { min-height: 48px; padding: 0 26px; font-size: 1rem; font-weight: 600; color: var(--azul); background: var(--card); border: 1px solid var(--primary); border-radius: 12px; }
 .marca { display: flex; flex-direction: column; align-items: center; gap: 5px; font-weight: 500; line-height: 1; opacity: 0.85; }
 .marca svg { width: 58px; height: 20px; }
@@ -485,6 +499,7 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
   <button type="button" id="novaOrdem" hidden></button>
 
   <footer>
+    <button type="button" id="feedback" data-t="fbBotao"></button>
     <button type="button" id="instalar" data-t="instalar">Instalar app</button>
     <div class="marca"><svg viewBox="0 0 58 20" aria-hidden="true"><rect class="" style="--n:0" x="0" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:1" x="5" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:2" x="10" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:3" x="15" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:4" x="20" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:5" x="25" y="4" width="3" height="16" rx="1.5"/><rect class="b7" style="--n:6" x="30" y="0" width="3" height="20" rx="1.5"/><rect class="" style="--n:7" x="35" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:8" x="40" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:9" x="45" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:10" x="50" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:11" x="55" y="4" width="3" height="16" rx="1.5"/></svg><span>12tons</span></div>
   </footer>
@@ -538,6 +553,27 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
   <form method="dialog"><button data-t="fechar"></button></form>
 </dialog>
 
+<dialog id="fb" aria-labelledby="fbTitulo">
+  <form id="fbForm" novalidate>
+    <h2 id="fbTitulo" data-t="fbBotao"></h2>
+    <div id="fbCampos">
+      <span class="rotulo" id="fbRotTipo" data-t="fbTipo"></span>
+      <div class="seg" id="fbTipos" role="group" aria-labelledby="fbRotTipo"></div>
+      <label class="rotulo" for="fbDetalhes" data-t="fbDetalhes"></label>
+      <textarea id="fbDetalhes" rows="4" maxlength="3000"></textarea>
+      <label class="rotulo" for="fbAparelho" data-t="fbAparelho"></label>
+      <select id="fbAparelho"></select>
+      <label class="rotulo" for="fbContato" data-t="fbContato"></label>
+      <input type="email" id="fbContato" maxlength="120" autocomplete="email">
+      <p class="rotulo" data-t="fbNota"></p>
+    </div>
+    <p id="fbAviso" role="status"></p>
+    <a id="fbLink" target="_blank" rel="noopener"></a>
+    <button type="submit" class="principal" id="fbEnviar"></button>
+    <button type="button" id="fbFechar" data-t="fechar"></button>
+  </form>
+</dialog>
+
 <dialog id="ajuda" aria-labelledby="ajudaTitulo">
   <h2 id="ajudaTitulo" data-t="instalarTitulo">Instalar o SorTom</h2>
   <p id="ajudaTexto"></p>
@@ -553,6 +589,7 @@ const el = id => document.getElementById(id);
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
+  fbBotao:"Enviar feedback", fbTipo:"O que você quer enviar?", fbTipos:"Problema|Sugestão|Dúvida|Elogio|Outro", fbAparelho:"Em qual aparelho?", fbOutro:"Outro", fbDetalhes:"Conte os detalhes", fbContato:"Seu e-mail, se quiser resposta (opcional)", fbNota:"Vai para um formulário do Google da 12tons, junto com o idioma, o aparelho e o navegador.", fbEnviar:"Enviar", fbEnviando:"Enviando…", fbEnviado:"Enviado. Obrigado por ajudar a melhorar o SorTom!", fbFalta:"Escreva os detalhes antes de enviar.", fbErro:"Não foi possível enviar. Confira a internet e tente de novo, ou abra o formulário: seu texto vai junto.", fbAbrir:"Abrir o formulário",
   evDia:"dia",
   evGraus:"Por grau", evDica:"Escolha um assunto na lista para ver também por grau.", evCompartilhar:"Compartilhar evolução", evNome:"Seu nome (opcional)", evBaixar:"Baixar imagem", evSalvar:"Salvar cópia", evRestaurar:"Restaurar cópia", evRestaurada:"Cópia restaurada.", evInvalida:"Esse arquivo não é uma cópia do SorTom.", evCopiaNota:"Vai trocar de aparelho? A cópia leva o histórico e as suas coleções.", evImagem:"Evolução no estudo",
   abaEstudar:"Estudar", abaEvolucao:"Evolução", evPeriodo:"Período", ev7:"7 dias", ev30:"30 dias", evTudo:"Tudo", evTempo:"de estudo", evDias:"dias", evTons:"tons", evPorTom:"Por tom", evFiltro:"Tudo o que estudei", evAssuntos:"O que você estudou", evMenos:"Menos estudados", evMais:"Mais estudados", evFalta:"Ainda não estudados", evVazio:"Nada registrado neste período. Comece um ciclo e o app anota sozinho os tons que você estudar.", evNota:"Conta o tom em que você fica pelo menos 10 segundos, até 10 minutos por vez. O histórico fica só neste aparelho.", evApagar:"Apagar histórico", menNat:"menor natural",
@@ -592,6 +629,7 @@ pt: {
   ]
 },
 en: {
+  fbBotao:"Send feedback", fbTipo:"What would you like to send?", fbTipos:"Problem|Suggestion|Question|Praise|Other", fbAparelho:"On which device?", fbOutro:"Other", fbDetalhes:"Tell us the details", fbContato:"Your email, if you would like a reply (optional)", fbNota:"It goes to a 12tons Google Form, along with your language, device and browser.", fbEnviar:"Send", fbEnviando:"Sending…", fbEnviado:"Sent. Thank you for helping improve SorTom!", fbFalta:"Please write the details before sending.", fbErro:"It could not be sent. Check your connection and try again, or open the form: your text goes with it.", fbAbrir:"Open the form",
   evDia:"day",
   evGraus:"By degree", evDica:"Pick a subject in the list to see it by degree too.", evCompartilhar:"Share progress", evNome:"Your name (optional)", evBaixar:"Download image", evSalvar:"Save backup", evRestaurar:"Restore backup", evRestaurada:"Backup restored.", evInvalida:"This file is not a SorTom backup.", evCopiaNota:"Changing devices? The backup includes your history and your collections.", evImagem:"Practice progress",
   abaEstudar:"Practice", abaEvolucao:"Progress", evPeriodo:"Period", ev7:"7 days", ev30:"30 days", evTudo:"All time", evTempo:"practiced", evDias:"days", evTons:"keys", evPorTom:"By key", evFiltro:"Everything I practiced", evAssuntos:"What you practiced", evMenos:"Least practiced", evMais:"Most practiced", evFalta:"Not practiced yet", evVazio:"Nothing recorded in this period. Start a cycle and the app will log the keys you practice.", evNota:"A key counts once you stay on it for at least 10 seconds, up to 10 minutes each time. Your history stays on this device only.", evApagar:"Delete history", menNat:"natural minor",
@@ -631,6 +669,7 @@ en: {
   ]
 },
 es: {
+  fbBotao:"Enviar comentarios", fbTipo:"¿Qué quieres enviar?", fbTipos:"Problema|Sugerencia|Duda|Elogio|Otro", fbAparelho:"¿En qué dispositivo?", fbOutro:"Otro", fbDetalhes:"Cuéntanos los detalles", fbContato:"Tu correo, si quieres respuesta (opcional)", fbNota:"Va a un formulario de Google de 12tons, junto con el idioma, el dispositivo y el navegador.", fbEnviar:"Enviar", fbEnviando:"Enviando…", fbEnviado:"Enviado. ¡Gracias por ayudar a mejorar SorTom!", fbFalta:"Escribe los detalles antes de enviar.", fbErro:"No se pudo enviar. Revisa la conexión e inténtalo de nuevo, o abre el formulario: tu texto va incluido.", fbAbrir:"Abrir el formulario",
   evDia:"día",
   evGraus:"Por grado", evDica:"Elige un tema de la lista para verlo también por grado.", evCompartilhar:"Compartir evolución", evNome:"Tu nombre (opcional)", evBaixar:"Descargar imagen", evSalvar:"Guardar copia", evRestaurar:"Restaurar copia", evRestaurada:"Copia restaurada.", evInvalida:"Este archivo no es una copia de SorTom.", evCopiaNota:"¿Vas a cambiar de dispositivo? La copia incluye el historial y tus colecciones.", evImagem:"Evolución en el estudio",
   abaEstudar:"Estudiar", abaEvolucao:"Evolución", evPeriodo:"Período", ev7:"7 días", ev30:"30 días", evTudo:"Todo", evTempo:"de estudio", evDias:"días", evTons:"tonos", evPorTom:"Por tono", evFiltro:"Todo lo que estudié", evAssuntos:"Lo que has estudiado", evMenos:"Menos estudiados", evMais:"Más estudiados", evFalta:"Aún sin estudiar", evVazio:"Nada registrado en este período. Empieza un ciclo y la app anotará los tonos que estudies.", evNota:"Cuenta el tono en el que te quedas al menos 10 segundos, hasta 10 minutos cada vez. El historial queda solo en este dispositivo.", evApagar:"Borrar historial", menNat:"menor natural",
@@ -670,6 +709,7 @@ es: {
   ]
 },
 de: {
+  fbBotao:"Feedback senden", fbTipo:"Was möchtest du senden?", fbTipos:"Problem|Vorschlag|Frage|Lob|Anderes", fbAparelho:"Auf welchem Gerät?", fbOutro:"Anderes", fbDetalhes:"Beschreibe die Details", fbContato:"Deine E-Mail, falls du eine Antwort möchtest (optional)", fbNota:"Geht an ein Google-Formular von 12tons, zusammen mit Sprache, Gerät und Browser.", fbEnviar:"Senden", fbEnviando:"Wird gesendet…", fbEnviado:"Gesendet. Danke, dass du hilfst, SorTom zu verbessern!", fbFalta:"Bitte beschreibe zuerst die Details.", fbErro:"Senden nicht möglich. Prüfe die Verbindung und versuche es erneut, oder öffne das Formular: Dein Text wird übernommen.", fbAbrir:"Formular öffnen",
   evDia:"Tag",
   evGraus:"Nach Stufe", evDica:"Wähle ein Thema aus der Liste, um es auch nach Stufen zu sehen.", evCompartilhar:"Verlauf teilen", evNome:"Dein Name (optional)", evBaixar:"Bild herunterladen", evSalvar:"Backup speichern", evRestaurar:"Backup laden", evRestaurada:"Backup geladen.", evInvalida:"Diese Datei ist kein SorTom-Backup.", evCopiaNota:"Neues Gerät? Das Backup enthält den Verlauf und deine Sammlungen.", evImagem:"Übefortschritt",
   abaEstudar:"Üben", abaEvolucao:"Verlauf", evPeriodo:"Zeitraum", ev7:"7 Tage", ev30:"30 Tage", evTudo:"Gesamt", evTempo:"geübt", evDias:"Tage", evTons:"Tonarten", evPorTom:"Nach Tonart", evFiltro:"Alles, was ich geübt habe", evAssuntos:"Was du geübt hast", evMenos:"Am wenigsten geübt", evMais:"Am meisten geübt", evFalta:"Noch nicht geübt", evVazio:"In diesem Zeitraum ist nichts erfasst. Starte einen Zyklus, dann notiert die App deine Tonarten.", evNota:"Eine Tonart zählt, wenn du mindestens 10 Sekunden bei ihr bleibst, höchstens 10 Minuten pro Mal. Der Verlauf bleibt nur auf diesem Gerät.", evApagar:"Verlauf löschen", menNat:"natürlich Moll",
@@ -709,6 +749,7 @@ de: {
   ]
 },
 fr: {
+  fbBotao:"Envoyer un retour", fbTipo:"Que voulez-vous envoyer ?", fbTipos:"Problème|Suggestion|Question|Compliment|Autre", fbAparelho:"Sur quel appareil ?", fbOutro:"Autre", fbDetalhes:"Donnez les détails", fbContato:"Votre e-mail, si vous souhaitez une réponse (facultatif)", fbNota:"Envoyé à un formulaire Google de 12tons, avec la langue, l'appareil et le navigateur.", fbEnviar:"Envoyer", fbEnviando:"Envoi…", fbEnviado:"Envoyé. Merci d'aider à améliorer SorTom !", fbFalta:"Écrivez les détails avant d'envoyer.", fbErro:"L'envoi a échoué. Vérifiez la connexion et réessayez, ou ouvrez le formulaire : votre texte y sera repris.", fbAbrir:"Ouvrir le formulaire",
   evDia:"jour",
   evGraus:"Par degré", evDica:"Choisissez un sujet dans la liste pour le voir aussi par degré.", evCompartilhar:"Partager mes progrès", evNome:"Votre nom (facultatif)", evBaixar:"Télécharger l'image", evSalvar:"Sauvegarder", evRestaurar:"Restaurer", evRestaurada:"Sauvegarde restaurée.", evInvalida:"Ce fichier n'est pas une sauvegarde SorTom.", evCopiaNota:"Vous changez d'appareil ? La sauvegarde contient l'historique et vos collections.", evImagem:"Progrès de travail",
   abaEstudar:"Travailler", abaEvolucao:"Progrès", evPeriodo:"Période", ev7:"7 jours", ev30:"30 jours", evTudo:"Tout", evTempo:"de travail", evDias:"jours", evTons:"tonalités", evPorTom:"Par tonalité", evFiltro:"Tout ce que j'ai travaillé", evAssuntos:"Ce que vous avez travaillé", evMenos:"Les moins travaillées", evMais:"Les plus travaillées", evFalta:"Pas encore travaillés", evVazio:"Rien d'enregistré sur cette période. Lancez un cycle et l'app notera les tonalités travaillées.", evNota:"Une tonalité compte si vous y restez au moins 10 secondes, jusqu'à 10 minutes à chaque fois. L'historique reste sur cet appareil.", evApagar:"Effacer l'historique", menNat:"mineur naturel",
@@ -748,6 +789,7 @@ fr: {
   ]
 },
 it: {
+  fbBotao:"Invia un feedback", fbTipo:"Cosa vuoi inviare?", fbTipos:"Problema|Suggerimento|Domanda|Complimento|Altro", fbAparelho:"Su quale dispositivo?", fbOutro:"Altro", fbDetalhes:"Racconta i dettagli", fbContato:"La tua e-mail, se vuoi una risposta (facoltativa)", fbNota:"Va a un modulo Google di 12tons, insieme a lingua, dispositivo e browser.", fbEnviar:"Invia", fbEnviando:"Invio…", fbEnviado:"Inviato. Grazie per aiutarci a migliorare SorTom!", fbFalta:"Scrivi i dettagli prima di inviare.", fbErro:"Invio non riuscito. Controlla la connessione e riprova, oppure apri il modulo: il tuo testo sarà già inserito.", fbAbrir:"Apri il modulo",
   evDia:"giorno",
   evGraus:"Per grado", evDica:"Scegli un argomento dalla lista per vederlo anche per grado.", evCompartilhar:"Condividi i progressi", evNome:"Il tuo nome (facoltativo)", evBaixar:"Scarica l'immagine", evSalvar:"Salva copia", evRestaurar:"Ripristina copia", evRestaurada:"Copia ripristinata.", evInvalida:"Questo file non è una copia di SorTom.", evCopiaNota:"Cambi dispositivo? La copia include la cronologia e le tue raccolte.", evImagem:"Progressi nello studio",
   abaEstudar:"Studia", abaEvolucao:"Progressi", evPeriodo:"Periodo", ev7:"7 giorni", ev30:"30 giorni", evTudo:"Tutto", evTempo:"di studio", evDias:"giorni", evTons:"tonalità", evPorTom:"Per tonalità", evFiltro:"Tutto ciò che ho studiato", evAssuntos:"Cosa hai studiato", evMenos:"Meno studiate", evMais:"Più studiate", evFalta:"Non ancora studiati", evVazio:"Niente registrato in questo periodo. Inizia un ciclo e l'app annoterà le tonalità studiate.", evNota:"Una tonalità conta se ci resti almeno 10 secondi, fino a 10 minuti ogni volta. La cronologia resta solo su questo dispositivo.", evApagar:"Elimina cronologia", menNat:"minore naturale",
@@ -1920,6 +1962,63 @@ function verLinkAberto(){
   if(!lista.length) el("entradaErro").textContent=T("impErro");
 }
 addEventListener("hashchange",verLinkAberto);
+
+// Feedback: as perguntas ficam aqui, traduzidas, e tudo cai num formulário só do Google ("Feedback 12tons",
+// o mesmo para todos os apps do dono). O Google não confirma o recebimento: só dá para saber se a internet falhou
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfvFrCtDgt0ndBrT5gdE0jQfrVfkutlTl31VmGO6S3z5EIAaA/";
+const FORM_CAMPOS={app:"entry.1933350804",idioma:"entry.748012054",tipo:"entry.1039876925",aparelho:"entry.1326625866",detalhes:"entry.1081180379",contato:"entry.365620323"};
+const APARELHOS=["Android","iPhone","iPad","Mac","Windows","Linux"];
+let fbTipo=0, fbEstado="";
+
+function aparelhoDetectado(){
+  let ua=navigator.userAgent;
+  if(/iPad/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)) return "iPad";
+  return /iPhone|iPod/.test(ua)?"iPhone":/Android/.test(ua)?"Android":/Windows/.test(ua)?"Windows":/Macintosh/.test(ua)?"Mac":/Linux|CrOS/.test(ua)?"Linux":"";
+}
+function navegador(){
+  let ua=navigator.userAgent, m=[["Edge",/Edg\w*\/(\d+)/],["Opera",/OPR\/(\d+)/],["Samsung",/SamsungBrowser\/(\d+)/],["Firefox",/(?:Firefox|FxiOS)\/(\d+)/],["Chrome",/(?:Chrome|CriOS)\/(\d+)/],["Safari",/Version\/(\d+)/]].find(x=>x[1].test(ua));
+  let instalado=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  return (m?m[0]+" "+m[1].exec(ua)[1]:"?")+(instalado?", app instalado":", no navegador")+", tela "+screen.width+"x"+screen.height;
+}
+function dadosDoFeedback(){
+  // Tipo e aparelho sempre em português, para a planilha
+  let d={app:"SorTom",idioma,tipo:TEXTOS.pt.fbTipos.split("|")[fbTipo],aparelho:(el("fbAparelho").value||"Outro")+" ("+navegador()+")",
+    detalhes:el("fbDetalhes").value.trim(),contato:el("fbContato").value.trim()};
+  return new URLSearchParams(Object.entries(d).map(([k,v])=>[FORM_CAMPOS[k],v]));
+}
+function desenharFeedback(){
+  el("fbTipos").innerHTML=T("fbTipos").split("|").map((t,i)=>"<button type='button' data-tipo='"+i+"' aria-pressed='"+(i===fbTipo)+"'>"+t+"</button>").join("");
+  let atual=el("fbAparelho").options.length?el("fbAparelho").value:aparelhoDetectado();
+  el("fbAparelho").replaceChildren(...APARELHOS.map(a=>new Option(a,a)),new Option(T("fbOutro"),""));
+  el("fbAparelho").value=atual;
+  let enviado=fbEstado==="fbEnviado";
+  el("fbCampos").hidden=el("fbEnviar").hidden=enviado;
+  el("fbEnviar").disabled=fbEstado==="fbEnviando";
+  el("fbEnviar").textContent=T(fbEstado==="fbEnviando"?"fbEnviando":"fbEnviar");
+  el("fbAviso").textContent=fbEstado&&fbEstado!=="fbEnviando"?T(fbEstado):"";
+  el("fbAviso").className=enviado?"":"erro";
+  if(fbEstado==="fbErro"){ el("fbLink").href=FORM+"viewform?usp=pp_url&"+dadosDoFeedback(); el("fbLink").textContent=T("fbAbrir"); }
+  else el("fbLink").removeAttribute("href");
+}
+el("feedback").addEventListener("click",()=>{ if(fbEstado!=="fbErro"&&fbEstado!=="fbEnviando") fbEstado=""; desenharFeedback(); el("fb").showModal(); });
+el("fbFechar").addEventListener("click",()=>el("fb").close());
+el("fbTipos").addEventListener("click",e=>{ let b=e.target.closest("button"); if(b){ fbTipo=Number(b.dataset.tipo); desenharFeedback(); el("fbTipos").children[fbTipo].focus(); } });
+el("fbForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(fbEstado==="fbEnviando") return;
+  if(!el("fbDetalhes").value.trim()){ fbEstado="fbFalta"; desenharFeedback(); el("fbDetalhes").focus(); return; }
+  fbEstado="fbEnviando";
+  desenharFeedback();
+  let controle=new AbortController(), prazo=setTimeout(()=>controle.abort(),20000);
+  try{
+    if(navigator.onLine===false) throw 0;
+    await fetch(FORM+"formResponse",{method:"POST",mode:"no-cors",body:dadosDoFeedback(),signal:controle.signal});
+    fbEstado="fbEnviado";
+    el("fbDetalhes").value="";
+  }catch(x){ fbEstado="fbErro"; }
+  clearTimeout(prazo);
+  desenharFeedback();
+});
 
 // Editor de coleções
 let editando=null, apagarArmado=false, marcadas=[], emSerie=false;

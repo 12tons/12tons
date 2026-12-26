@@ -69,6 +69,10 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
   segundo plano. Guarda também o grau e se era tríade ou tétrade. Gera imagem para compartilhar e tem cópia
   de segurança (histórico e coleções); restaurar só acrescenta.
 - Durante o estudo, a tela não apaga sozinha.
+- Feedback: perguntas dentro do app, nos 6 idiomas, enviadas para **um** formulário do Google, "Feedback 12tons",
+  que serve para todos os apps do dono (campo App). Tipo e aparelho vão sempre em português. O envio direto
+  (`formResponse`) não é oficial e não confirma o recebimento; se falhar, oferece abrir o formulário já
+  preenchido. O Mustimer ainda usa seis formulários; o dono decide depois se muda para este.
 
 ## Como testar
 - Servir a pasta por HTTP (`python3 -m http.server`), não abrir o arquivo direto: em `file://` o
@@ -76,6 +80,7 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
 - Ao mexer na partitura, conferir por programa as notas desenhadas (posição, armadura e acidentes) contra a
   teoria, em todos os tons, escalas, graus e instrumentos. Ao mexer no som, conferir que os 17 instrumentos
   soam as mesmas notas que o piano.
+- Nos testes, interceptar `docs.google.com` para não mandar respostas falsas para a planilha do dono.
 - Conferir os 6 idiomas em telas de 320, 360 e 390 px.
 
 ## Ideias para depois
