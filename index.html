@@ -2,164 +2,240 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sorteador de Tonalidades</title>
-
+<meta name="description" content="Sorteie uma tonalidade e estude o campo harmônico nos 12 tons.">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sorteador">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
+/* Mesmas cores do Mustimer */
+:root {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card-light: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --azul: #cde3fe;
+  --laranja: #f59e0b;
+  --linha: rgba(148, 163, 184, 0.18);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  text-align: center;
-  margin: 15px;
-  background-color: #f4f6f8;
-  color: #222;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
-h1 {
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+header { text-align: center; padding: 4px 0 6px; }
+h1 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; color: var(--azul); }
+h1 b { font-weight: inherit; color: var(--laranja); }
+header p { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+
+.card { background: var(--card); border-radius: var(--radius); padding: 18px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); }
+
+.grupo + .grupo { margin-top: 14px; }
+.rotulo { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+.seg { display: grid; gap: 8px; }
+.seg-2 { grid-template-columns: repeat(2, 1fr); }
+.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.seg-5 { grid-template-columns: repeat(6, 1fr); }
+.seg-5 button { grid-column: span 2; }
+.seg-5 button:nth-child(-n+2) { grid-column: span 3; }
+.seg button {
+  min-height: 42px;
+  padding: 8px 4px;
+  font-size: 0.86rem;
   font-weight: 600;
-  margin-bottom: 10px;
+  background: var(--bg);
+  border: 1px solid var(--card-light);
+  border-radius: 10px;
+  transition: background 0.15s, border-color 0.15s;
 }
+.seg button[aria-pressed="true"] { background: rgba(59, 130, 246, 0.25); border-color: var(--primary); color: var(--azul); }
 
-button {
-  margin: 4px;
-  padding: 8px 12px;
-  font-size: 14px;
-  border-radius: 6px;
-  border: 1px solid #bbb;
-  background: #ffffff;
-  cursor: pointer;
-}
+/* Opções: abertas antes do sorteio, recolhidas durante o estudo (igual às gavetas do Mustimer) */
+#opcoes { padding: 0 18px; }
+#opcoes summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+#opcoes summary::-webkit-details-marker { display: none; }
+#opcoes summary b { display: block; font-size: 0.95rem; font-weight: 600; }
+#resumo { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
+#opcoes[open] #resumo { display: none; }
+#opcoes svg { flex: none; color: var(--muted); transition: transform 0.15s; }
+#opcoes[open] svg { transform: rotate(180deg); }
+.corpo-opcoes { padding: 2px 0 18px; }
 
-button:hover { background: #eceff1; }
+/* Estudo: as 12 barras do logo viram o progresso, com a atual em laranja */
+#estudo { padding: 20px 14px 10px; text-align: center; }
+#progresso { display: flex; align-items: flex-end; justify-content: center; gap: 7px; height: 30px; }
+#progresso i { width: 6px; height: 22px; border-radius: 3px; background: var(--card-light); transition: background 0.2s, height 0.2s; }
+#progresso i.feita { background: var(--azul); }
+#progresso i.atual { background: var(--laranja); height: 30px; }
+#posicao { font-size: 0.85rem; color: var(--muted); margin-top: 10px; font-variant-numeric: tabular-nums; }
+#tom { font-size: 5.5rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; color: var(--azul); margin-top: 14px; }
+#armadura { color: var(--muted); font-size: 1.15rem; min-height: 1.5em; }
+#campo { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 18px; }
+#campo li { width: calc(25% - 5px); min-height: 66px; padding: 8px 2px; display: flex; flex-direction: column; align-items: center; background: var(--bg); border-radius: 10px; }
+#campo small { font-size: 0.72rem; color: var(--muted); }
+#campo span { flex: 1; display: flex; flex-direction: column; justify-content: center; font-weight: 600; font-size: clamp(0.76rem, 3.85vw, 1.05rem); line-height: 1.15; }
+.trocou { animation: surgir 0.25s ease; }
+.acoes { display: flex; justify-content: space-between; margin-top: 8px; }
+.acoes button { background: none; border: none; color: #93c5fd; font-size: 0.88rem; min-height: 44px; padding: 0 6px; }
+.acoes button:disabled { opacity: 0.35; cursor: default; }
 
-.ativo, .ativo:hover {
-  background: #2b2b2b;
-  color: white;
-}
-
-#sortear {
-  margin-top: 12px;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: #b71c1c;
-  color: #fff;
-  border: none;
-  font-weight: 600;
-}
-
-#zerar {
-  margin-top: 8px;
-  background: #555;
-  color: white;
-  border: none;
-}
-
-#tituloOrdem {
-  margin-top: 15px;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-#ordem {
-  margin-top: 6px;
-  font-size: 20px;
-}
-
-#armadura {
-  font-size: 16px;
-  margin-top: 4px;
-  color: #555;
-}
-
-#ciclo {
-  margin-top: 18px;
-  max-width: 1100px;
-  margin-inline: auto;
-}
-
-.linha {
-  display: grid;
-  grid-template-columns: 110px repeat(7, 1fr);
-  margin-bottom: 10px;
-  padding: 10px;
-  border-radius: 6px;
-}
-
-.linha:nth-child(even) { background: #edf2f7; }
-.linha:nth-child(odd) { background: #fff; }
-
-.tonica {
+.sortear {
+  position: sticky;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  width: 100%;
+  padding: 16px;
+  font-size: 1.05rem;
   font-weight: 700;
-  font-size: 22px;
-  text-align: left;
-  padding: 8px 12px;
-  border-right: 3px solid #c8d0d8;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 22px rgba(2, 6, 23, 0.65);
+}
+.sortear:active { background: var(--primary-hover); }
+@media (hover: hover) {
+  .sortear:hover { background: var(--primary-hover); }
+  .seg button:hover { border-color: var(--primary); }
 }
 
-.acorde {
-  text-align: center;
-  font-size: 22px;
-  padding: 8px 10px;
+footer { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 0 8px; }
+#instalar { background: none; border: none; color: var(--muted); font-size: 0.85rem; padding: 8px 12px; }
+.marca { display: flex; flex-direction: column; align-items: center; gap: 5px; font-weight: 500; line-height: 1; opacity: 0.85; }
+.marca svg { width: 58px; height: 20px; }
+svg rect { fill: var(--text); }
+svg rect.b7 { fill: var(--laranja); }
+
+dialog { margin: auto; width: min(360px, calc(100vw - 32px)); background: var(--card); color: var(--text); border: 1px solid var(--card-light); border-radius: var(--radius); padding: 20px; }
+dialog::backdrop { background: rgba(2, 6, 23, 0.7); }
+dialog h2 { font-size: 1.1rem; margin-bottom: 12px; }
+dialog p { font-size: 0.95rem; line-height: 1.6; }
+dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--card-light); border: none; border-radius: 10px; font-weight: 600; }
+
+/* Abertura: as 12 barras sobem uma a uma, como uma escala cromática */
+#abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--bg);
+  animation: sair 0.4s ease 1.9s forwards;
+}
+#abertura svg { width: 174px; height: 60px; overflow: visible; }
+#abertura rect { transform-box: fill-box; transform-origin: 50% 100%; animation: subir 0.42s cubic-bezier(0.2, 1.3, 0.4, 1) both; animation-delay: calc(0.1s + var(--n) * 0.055s); }
+#abertura rect.b7 { animation-delay: 0.95s; }
+#abertura span { font-size: 2rem; font-weight: 500; line-height: 1; animation: surgir 0.45s ease 1.1s both; }
+@keyframes subir { from { transform: scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes sair { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .trocou { animation: none; }
+  #abertura rect, #abertura span { animation: none; }
+  #abertura { animation-duration: 0.01s; animation-delay: 0.9s; }
 }
 
-.acorde:not(:last-child) {
-  border-right: 1px solid #d6dde5;
-}
-
-/* Telas menores: tônica à esquerda e os 7 acordes em duas fileiras (4 + 3) */
-@media (max-width: 1000px) {
-  .linha { grid-template-columns: 90px repeat(4, minmax(0, 1fr)); }
-  .tonica { grid-row: span 2; display: flex; align-items: center; }
-  .acorde { font-size: 20px; padding: 8px 2px; }
-  .acorde:nth-child(5) { border-right: none; }
-}
-
-@media (max-width: 600px) {
-  .linha { grid-template-columns: 52px repeat(4, minmax(0, 1fr)); padding: 8px 4px; }
-  .tonica { font-size: 18px; padding: 8px 4px; }
-  .acorde { font-size: clamp(12px, 3.7vw, 14px); }
-}
 </style>
 </head>
-
 <body>
 
-<h1>Sorteador de Tonalidades</h1>
+<div id="abertura" aria-hidden="true"><svg viewBox="0 0 58 20" aria-hidden="true"><rect class="" style="--n:0" x="0" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:1" x="5" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:2" x="10" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:3" x="15" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:4" x="20" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:5" x="25" y="4" width="3" height="16" rx="1.5"/><rect class="b7" style="--n:6" x="30" y="0" width="3" height="20" rx="1.5"/><rect class="" style="--n:7" x="35" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:8" x="40" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:9" x="45" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:10" x="50" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:11" x="55" y="4" width="3" height="16" rx="1.5"/></svg><span>12tons</span></div>
 
-<div>
-  <button id="btn-triade" onclick="setAcorde('triade')">Tríades</button>
-  <button id="btn-tetrade" onclick="setAcorde('tetrade')">Tétrades</button>
+<div class="container">
+  <header>
+    <h1 aria-label="Sorteador de Tonalidades">Sorteador de Tonal<b>i</b>dades</h1>
+    <p>Um tom de cada vez, até completar os 12</p>
+  </header>
+
+  <section class="card" id="estudo" aria-label="Tonalidade atual" hidden>
+    <div id="progresso" aria-hidden="true"></div>
+    <p id="posicao"></p>
+    <div id="conteudo">
+      <div aria-live="polite">
+        <div id="tom"></div>
+        <div id="armadura"></div>
+      </div>
+      <ol id="campo" aria-label="Campo harmônico"></ol>
+    </div>
+    <div class="acoes">
+      <button type="button" id="anterior">Anterior</button>
+      <button type="button" id="nova">Sortear outra ordem</button>
+    </div>
+  </section>
+
+  <details class="card" id="opcoes" open>
+    <summary><span><b>Opções de estudo</b><span id="resumo"></span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="corpo-opcoes">
+      <div class="grupo" id="grupo-acorde">
+        <span class="rotulo" id="rot-acorde">Acordes</span>
+        <div class="seg seg-2" data-grupo="acorde" role="group" aria-labelledby="rot-acorde"><button type="button" data-valor="triade" aria-pressed="false">Tríades</button><button type="button" data-valor="tetrade" aria-pressed="false">Tétrades</button></div>
+      </div>
+      <div class="grupo" id="grupo-tipo">
+        <span class="rotulo" id="rot-tipo">Tonalidades</span>
+        <div class="seg seg-2" data-grupo="tipo" role="group" aria-labelledby="rot-tipo"><button type="button" data-valor="maior" aria-pressed="false">Maiores</button><button type="button" data-valor="menor" aria-pressed="false">Menores</button></div>
+      </div>
+      <div class="grupo" id="grupo-menor" hidden>
+        <span class="rotulo" id="rot-menor">Escala menor</span>
+        <div class="seg seg-3" data-grupo="menor" role="group" aria-labelledby="rot-menor"><button type="button" data-valor="natural" aria-pressed="false">Natural</button><button type="button" data-valor="harmonica" aria-pressed="false">Harmônica</button><button type="button" data-valor="melodica" aria-pressed="false">Melódica</button></div>
+      </div>
+      <div class="grupo" id="grupo-modo">
+        <span class="rotulo" id="rot-modo">Ordem do ciclo</span>
+        <div class="seg seg-5" data-grupo="modo" role="group" aria-labelledby="rot-modo"><button type="button" data-valor="quintas" aria-pressed="false">Quintas</button><button type="button" data-valor="quartas" aria-pressed="false">Quartas</button><button type="button" data-valor="cromaticoAsc" aria-pressed="false" aria-label="Cromático ascendente">Crom. ↑</button><button type="button" data-valor="cromaticoDesc" aria-pressed="false" aria-label="Cromático descendente">Crom. ↓</button><button type="button" data-valor="random" aria-pressed="false">Aleatória</button></div>
+      </div>
+    </div>
+  </details>
+
+  <button type="button" class="sortear" id="principal">Sortear</button>
+
+  <footer>
+    <button type="button" id="instalar">Instalar app</button>
+    <div class="marca"><svg viewBox="0 0 58 20" aria-hidden="true"><rect class="" style="--n:0" x="0" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:1" x="5" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:2" x="10" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:3" x="15" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:4" x="20" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:5" x="25" y="4" width="3" height="16" rx="1.5"/><rect class="b7" style="--n:6" x="30" y="0" width="3" height="20" rx="1.5"/><rect class="" style="--n:7" x="35" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:8" x="40" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:9" x="45" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:10" x="50" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:11" x="55" y="4" width="3" height="16" rx="1.5"/></svg><span>12tons</span></div>
+  </footer>
 </div>
 
-<div>
-  <button id="btn-maior" onclick="selecionar('maior')">Maiores</button>
-  <button id="btn-menor" onclick="selecionar('menor')">Menores</button>
-</div>
-
-<div id="submenuMenor" style="display:none;">
-  <button id="btn-natural" onclick="setMenorModo('natural')">Natural</button>
-  <button id="btn-harmonica" onclick="setMenorModo('harmonica')">Harmônica</button>
-  <button id="btn-melodica" onclick="setMenorModo('melodica')">Melódica</button>
-</div>
-
-<div>
-  <button id="btn-quintas" onclick="setModo('quintas')">Quintas</button>
-  <button id="btn-quartas" onclick="setModo('quartas')">Quartas</button>
-  <button id="btn-cromA" onclick="setModo('cromaticoAsc')">Crom ↑</button>
-  <button id="btn-cromD" onclick="setModo('cromaticoDesc')">Crom ↓</button>
-  <button id="btn-random" onclick="setModo('random')">Rand</button>
-</div>
-
-<button id="sortear" onclick="sortear()">Sortear</button><br>
-<button id="zerar" onclick="resetar()">Zerar</button>
-
-<div id="tituloOrdem">Ordem do dia</div>
-<div id="ordem">—</div>
-<div id="armadura"></div>
-
-<div id="ciclo"></div>
+<dialog id="ajuda" aria-labelledby="ajudaTitulo">
+  <h2 id="ajudaTitulo">Instalar o Sorteador</h2>
+  <p id="ajudaTexto"></p>
+  <form method="dialog"><button>Fechar</button></form>
+</dialog>
 
 <script>
+const el = id => document.getElementById(id);
 
 const ciclo = ["C","G","D","A","E","B","F#","Db","Ab","Eb","Bb","F"];
 
@@ -174,53 +250,48 @@ const armaduras = {
   "Ebm":-6, "Bbm":-5, "Fm":-4, "Cm":-3, "Gm":-2, "Dm":-1
 };
 
-let tipoAcorde="tetrade";
+const escolha = { acorde:"tetrade", tipo:"maior", menor:"natural", modo:"quintas" };
+let tipoAcorde, menorModo, modo;
 let listaAtual=[];
 let ordemAtual=[];
+let posicao=0;
 let embaralhadas=[];
-let modo="quintas";
-let menorModo="natural";
 
 const letras=["C","D","E","F","G","A","B"];
 const semitons={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 
-function limparAtivos(ids){
-  ids.forEach(id=>document.getElementById(id).classList.remove("ativo"));
+const CHAVE="sorteador_estado_v1";
+
+function guardar(){
+  try{ localStorage.setItem(CHAVE,JSON.stringify({escolha,ordem:ordemAtual,posicao,restantes:embaralhadas})); }catch(e){}
 }
 
-function setAcorde(t){
-  tipoAcorde=t;
-  limparAtivos(["btn-triade","btn-tetrade"]);
-  document.getElementById("btn-"+t).classList.add("ativo");
-  desenharTabela();
+// Só mostra a escolha na tela; quem muda o estudo é "escolher"
+function aplicar(){
+  tipoAcorde=escolha.acorde;
+  menorModo=escolha.menor;
+  modo=escolha.modo;
+  listaAtual=(escolha.tipo==="maior"?ciclo:cicloMenor).slice();
+  el("grupo-menor").hidden = escolha.tipo==="maior";
+
+  let nomes=[];
+  Object.keys(escolha).forEach(g=>document.querySelectorAll('[data-grupo="'+g+'"] button').forEach(b=>{
+    let sim=b.dataset.valor===escolha[g];
+    b.setAttribute("aria-pressed",String(sim));
+    if(sim && !(g==="menor"&&escolha.tipo==="maior")) nomes.push(b.textContent);
+  }));
+  el("resumo").textContent=nomes.join(" • ");
 }
 
-function selecionar(t){
-  limparAtivos(["btn-maior","btn-menor"]);
-
-  if(t==="maior"){
-    listaAtual=ciclo.slice();
-    document.getElementById("submenuMenor").style.display="none";
-  } else {
-    listaAtual=cicloMenor.slice();
-    document.getElementById("submenuMenor").style.display="block";
-  }
-
-  document.getElementById("btn-"+t).classList.add("ativo");
-  iniciar();
-}
-
-function setModo(m){
-  modo=m;
-  limparAtivos(["btn-quintas","btn-quartas","btn-cromA","btn-cromD","btn-random"]);
-  document.getElementById("btn-"+(m==="cromaticoAsc"?"cromA":m==="cromaticoDesc"?"cromD":m)).classList.add("ativo");
-}
-
-function setMenorModo(m){
-  menorModo=m;
-  limparAtivos(["btn-natural","btn-harmonica","btn-melodica"]);
-  document.getElementById("btn-"+m).classList.add("ativo");
-  desenharTabela();
+function escolher(grupo, valor){
+  if(escolha[grupo]===valor) return;
+  escolha[grupo]=valor;
+  aplicar();
+  if(grupo==="tipo") iniciar();
+  // Outro grupo de tons ou outro ciclo pede um novo sorteio; acorde e escala mudam na hora
+  if(grupo==="tipo"||grupo==="modo") ordemAtual=[];
+  desenhar();
+  guardar();
 }
 
 function embaralhar(a){
@@ -232,22 +303,12 @@ function embaralhar(a){
 }
 
 function iniciar(){
-  embaralhadas=listaAtual.slice();
-  embaralhar(embaralhadas);
+  embaralhadas=embaralhar(listaAtual.slice());
 }
 
-function resetar(){
-  iniciar();
-  ordemAtual=[];
-  document.getElementById("ordem").innerText="—";
-  document.getElementById("ciclo").innerHTML="";
-  document.getElementById("armadura").innerText="";
-}
-
-function mostrarArmadura(t){
+function textoArmadura(t){
   let qtd=armaduras[t];
-  document.getElementById("armadura").innerText =
-    qtd===0 ? "sem acidentes" : (qtd>0?"♯":"♭").repeat(Math.abs(qtd));
+  return qtd===0 ? "sem acidentes" : (qtd>0?"♯":"♭").repeat(Math.abs(qtd));
 }
 
 function semitomDe(nome){
@@ -328,33 +389,97 @@ function gerarCiclo(t){
 }
 
 function sortear(){
-
   if(embaralhadas.length===0) iniciar();
-
-  let t=embaralhadas.pop();
-
-  ordemAtual = gerarCiclo(t);
-  document.getElementById("ordem").innerText = ordemAtual.join(" → ");
-
-  mostrarArmadura(t);
-  desenharTabela();
+  ordemAtual=gerarCiclo(embaralhadas.pop());
+  posicao=0;
+  el("opcoes").open=false;
+  mudarTela();
 }
 
-function desenharTabela(){
-  let html="";
-  ordemAtual.forEach(function(ton){
-    let acordes=campo(ton).map(a=>"<div class='acorde'>"+a.replace("(","<wbr>(")+"</div>").join("");
-    html+="<div class='linha'><div class='tonica'>"+ton+"</div>"+acordes+"</div>";
+function andar(passo){
+  posicao=Math.max(0,Math.min(ordemAtual.length-1,posicao+passo));
+  mudarTela();
+}
+
+function mudarTela(){
+  desenhar();
+  guardar();
+  let c=el("conteudo");
+  c.classList.remove("trocou"); void c.offsetWidth; c.classList.add("trocou");
+  scrollTo(0,0);
+}
+
+const GRAUS=["I","II","III","IV","V","VI","VII"];
+
+// Mostra só a tonalidade atual: as próximas ficam escondidas de propósito
+function desenhar(){
+  let tem=ordemAtual.length>0, ultima=posicao===ordemAtual.length-1;
+  el("estudo").hidden=!tem;
+  el("principal").textContent = !tem ? "Sortear" : ultima ? "Sortear nova ordem" : "Próxima tonalidade";
+  if(!tem){ el("opcoes").open=true; return; }
+
+  let t=ordemAtual[posicao];
+  el("progresso").innerHTML=ordemAtual.map((_,i)=>"<i class='"+(i<posicao?"feita":i===posicao?"atual":"")+"'></i>").join("");
+  el("posicao").textContent=(posicao+1)+" de "+ordemAtual.length+(ultima?" • última do ciclo":"");
+  el("tom").textContent=t;
+  el("armadura").textContent=textoArmadura(t);
+  el("campo").innerHTML=campo(t).map((a,i)=>"<li><small>"+GRAUS[i]+"</small><span>"+a.replace("(","<wbr>(")+"</span></li>").join("");
+  el("anterior").disabled=posicao===0;
+  el("nova").hidden=ultima;
+}
+
+document.querySelectorAll("[data-grupo]").forEach(g=>g.addEventListener("click",e=>{
+  let b=e.target.closest("button");
+  if(b) escolher(g.dataset.grupo,b.dataset.valor);
+}));
+el("principal").addEventListener("click",()=>
+  ordemAtual.length===0||posicao===ordemAtual.length-1 ? sortear() : andar(1));
+el("anterior").addEventListener("click",()=>andar(-1));
+el("nova").addEventListener("click",sortear);
+
+// Volta de onde parou, se o app tiver sido fechado no meio do ciclo
+(function(){
+  let s=null;
+  try{ s=JSON.parse(localStorage.getItem(CHAVE)); }catch(e){}
+  if(s&&s.escolha) Object.keys(escolha).forEach(g=>{
+    if(document.querySelector('[data-grupo="'+g+'"] [data-valor="'+String(s.escolha[g]).replace(/[^A-Za-z]/g,"")+'"]')) escolha[g]=s.escolha[g];
   });
+  aplicar();
+  let valida=a=>Array.isArray(a)&&a.every(t=>listaAtual.includes(t))&&new Set(a).size===a.length;
+  if(s&&valida(s.restantes)) embaralhadas=s.restantes; else iniciar();
+  if(s&&valida(s.ordem)&&s.ordem.length===12&&s.posicao>=0&&s.posicao<12&&s.posicao%1===0){
+    ordemAtual=s.ordem; posicao=s.posicao; el("opcoes").open=false;
+  }
+  desenhar();
+})();
 
-  document.getElementById("ciclo").innerHTML=html;
+// Abertura: some sozinha; um toque pula
+(function(){
+  let a=el("abertura");
+  a.addEventListener("click",()=>a.remove());
+  a.addEventListener("animationend",e=>{ if(e.target===a) a.remove(); });
+})();
+
+// Instalar app
+(function(){
+  let btn=el("instalar"), convite=null;
+  if(matchMedia("(display-mode: standalone)").matches || navigator.standalone===true){ btn.hidden=true; return; }
+  addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); convite=e; });
+  addEventListener("appinstalled",()=>{ btn.hidden=true; });
+  btn.addEventListener("click",async()=>{
+    if(convite){ let c=convite; convite=null; c.prompt(); return; }
+    let ua=navigator.userAgent;
+    let ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    el("ajudaTexto").innerHTML = ios
+      ? "1. Toque em <b>Compartilhar</b> (quadrado com seta para cima).<br>2. Role e toque em <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>."
+      : "Abra o menu do navegador (<b>⋮</b> ou <b>⋯</b>) e toque em <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.";
+    el("ajuda").showModal();
+  });
+})();
+
+if("serviceWorker" in navigator && isSecureContext && window===window.top){
+  addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
-
-setAcorde("tetrade");
-selecionar("maior");
-setModo("quintas");
-
 </script>
-
 </body>
 </html>
