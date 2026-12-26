@@ -896,9 +896,11 @@ const GRAUS_BARRY=["I","II","III","IV","V","♭VI","VI","VII"];
 // Progressões, um acorde por compasso: grau, letra do grau, semitons desde a tônica e tipo ("alvo" = a tônica menor
 // que a pessoa escolheu). Os códigos ficam gravados no histórico: não mudar
 const PROGRESSOES={
+  "141":{nome:"I–IV–I",acordes:["I","IV","I"]}, "151":{nome:"I–V–I",acordes:["I","V","I"]},
   "251":{nome:"ii–V–I",acordes:["ii","V","I"]}, "1625":{nome:"I–vi–ii–V",acordes:["I","vi","ii","V"]},
   "3625":{nome:"iii–vi–ii–V",acordes:["iii","vi","ii","V"]}, "1564":{nome:"I–V–vi–IV",triades:true,acordes:["I","V","vi","IV"]},
   "blues":{blues:true,acordes:["I7","I7","I7","I7","IV7","IV7","I7","I7","V","IV7","I7","V"]},
+  "141m":{nome:"i–iv–i",menor:true,acordes:["i","iv","i"]}, "151m":{nome:"i–V–i",menor:true,acordes:["i","V","i"]},
   "251m":{nome:"ii–V–i",menor:true,acordes:["ii","V","i"]}, "1625m":{nome:"i–VI–ii–V",menor:true,acordes:["i","VI","ii","V"]},
   "bluesm":{blues:true,menor:true,acordes:["i","i","i","i","iv","iv","i","i","VI7","V","i","i"]}
 };

@@ -5,6 +5,7 @@ from comum import *
 TIPOS = {'7M': (0,4,7,11), 'm7': (0,3,7,10), '7': (0,4,7,10), '7(b13)': (0,4,7,10), 'ø': (0,3,6,10), 'm6': (0,3,7,9), 'm(7M)': (0,3,7,11), '': (0,4,7), 'm': (0,3,7)}
 BLUES = [0,0,0,0,5,5,0,0,7,5,0,7]
 ESPERADO = {  # semitons desde a tônica e tipo; None = o acorde de chegada escolhido
+    '141': [(0,'7M'),(5,'7M'),(0,'7M')], '151': [(0,'7M'),(7,'7'),(0,'7M')], '141m': [(0,None),(5,'m7'),(0,None)], '151m': [(0,None),(7,'7(b13)'),(0,None)],
     '251': [(2,'m7'),(7,'7'),(0,'7M')], '1625': [(0,'7M'),(9,'m7'),(2,'m7'),(7,'7')], '3625': [(4,'m7'),(9,'m7'),(2,'m7'),(7,'7')],
     '1564': [(0,''),(7,''),(9,'m'),(5,'')], 'blues': [(x,'7') for x in BLUES], '251m': [(2,'ø'),(7,'7(b13)'),(0,None)],
     '1625m': [(0,None),(8,'7M'),(2,'ø'),(7,'7(b13)')],
@@ -49,7 +50,7 @@ with sync_playwright() as p:
                         # sétima da menor e da dominante resolve descendo por grau quando o baixo anda em quartas
                         if (d[0]-a[0]) % 12 == 5 and len(passo) == 4 and re.search(r'm7$|ø|7(\(b13\))?$', cifras[i-1]) and k not in ('blues', 'bluesm'):
                             sete = next(j for j, x in enumerate(a[1:]) if (x-a[0]) % 12 == 10); assert passo[sete] in (0, -1, -2), (onde, cifras[i-1:i+1], a, d)
-    assert n == 17*12*(5+3*3), n; assert pior <= 3, pior; assert not paralelas, (len(paralelas), {(q[1], q[2]) for q in paralelas}, paralelas[:3]); assert not juntas, (len(juntas), {(j[0][1],j[0][2],j[1],j[2]) for j in juntas})
+    assert n == 17*12*(7+3*5), n; assert pior <= 3, pior; assert not paralelas, (len(paralelas), {(q[1], q[2]) for q in paralelas}, paralelas[:3]); assert not juntas, (len(juntas), {(j[0][1],j[0][2],j[1],j[2]) for j in juntas})
 
     # Uso: escolher, estudar, trocar o alvo no mesmo tom, reabrir e retomar
     pg.evaluate("localStorage.removeItem('sorteador_estado_v1')"); abre()

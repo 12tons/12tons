@@ -71,8 +71,8 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
 - Evolução: conta um tom depois de 10 s nele, até 10 min por vez, sem somar o aparelho dormindo ou o app em
   segundo plano. Guarda também o grau e se era tríade ou tétrade. Gera imagem para compartilhar e tem cópia
   de segurança (histórico e coleções); restaurar só acrescenta.
-- Progressões (`PROGRESSOES`): quarta opção de "O que estudar", um acorde por compasso. ii–V–I, I–vi–ii–V, iii–vi–ii–V,
-  I–V–vi–IV (tríades) e blues; em menor, ii–V–i, i–VI–ii–V e blues menor. Nas menores, a pessoa escolhe o acorde
+- Progressões (`PROGRESSOES`): quarta opção de "O que estudar", um acorde por compasso. I–IV–I, I–V–I, ii–V–I, I–vi–ii–V, iii–vi–ii–V,
+  I–V–vi–IV (tríades) e blues; em menor, i–iv–i, i–V–i, ii–V–i, i–VI–ii–V e blues menor. Nas menores, a pessoa escolhe o acorde
   de chegada: m7, m(7M) ou m6. Os códigos (`251`, `bluesm`...) ficam no histórico: não mudar.
 - Condução de vozes nas progressões, a pedido do dono: nada de blocos paralelos. `conduzir` escolhe as inversões
   para as vozes andarem pouco, com notas comuns paradas e sem tudo andar junto com o baixo.
