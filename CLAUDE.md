@@ -17,6 +17,8 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
   Ao conferir uma publicação no celular, abrir duas vezes. Só mudar a versão do cache ao mudar o próprio `sw.js`, a
   lista de arquivos ou os ícones.
 - `manifest.json`, `icon-*.png`, `apple-touch-icon.png`, `icon.svg` (desenho original do ícone).
+- `LICENSE`: GPL versão 3, Copyright (C) 2026 Pedro Sollero. Não alterar o texto. Só incluir código, fontes, sons ou
+  imagens de terceiros com licença compatível (Bravura e Outfit são SIL OFL).
 - `testes/`: testes automáticos (ver "Como testar"). Não fazem parte do app.
 - `README.md`: é a página de perfil do GitHub da conta 12tons, não a documentação do app.
 
