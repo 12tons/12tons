@@ -74,8 +74,11 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
 - Opções: tom inicial, ordem do ciclo e instrumento ficam na gaveta "Ordem e instrumento", fechada, com resumo.
 - Tablet e computador (a partir de 700 x 600 px): só a tela de estudo cresce, para ler da estante. Deitado, tom e
   cifras à esquerda e partitura à direita, inteira acima do botão. No celular, nada muda.
+- O logo 12tons do rodapé leva a https://12tons.github.io, em outra aba.
 - O logo 12tons (12 barras, a sétima laranja) fica no rodapé; as barras também mostram o progresso do ciclo.
 - Instalar: convite visível no topo das opções, só no navegador, que a pessoa pode dispensar; botão no rodapé.
+  O endereço terminado em `#instalar` abre direto a janela de instalação, sem abertura nem guia (é o link da página da
+  marca e da divulgação: não mudar). Dentro do app instalado, é ignorado.
   Instruções próprias por navegador; no Firefox do Mac e do Linux, que não instala, oferece copiar o link.
 - Evolução: conta um tom depois de 10 s nele, até 10 min por vez, sem somar o aparelho dormindo ou o app em
   segundo plano. Guarda também o grau e se era tríade ou tétrade. Gera imagem para compartilhar e tem cópia

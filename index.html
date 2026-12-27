@@ -298,7 +298,9 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 18px; 
 #fbLink:not([href]) { display: none; }
 #fbEnviar:disabled { opacity: 0.6; }
 #instalar { min-height: 48px; padding: 0 26px; font-size: 1rem; font-weight: 600; color: var(--azul); background: var(--card); border: 1px solid var(--primary); border-radius: 12px; }
-.marca { display: flex; flex-direction: column; align-items: center; gap: 5px; font-weight: 500; line-height: 1; opacity: 0.85; }
+.marca { display: flex; flex-direction: column; align-items: center; gap: 5px; font-weight: 500; line-height: 1; opacity: 0.85; padding: 8px 14px; color: inherit; text-decoration: none; border-radius: 10px; }
+.marca:hover { opacity: 1; }
+.marca:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 .marca svg { width: 58px; height: 20px; }
 svg rect { fill: var(--text); }
 svg rect.b7 { fill: var(--laranja); }
@@ -603,7 +605,7 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
   <footer>
     <button type="button" id="feedback" data-t="fbBotao"></button>
     <button type="button" id="instalar" data-t="instalar">Instalar app</button>
-    <div class="marca"><svg viewBox="0 0 58 20" aria-hidden="true"><rect class="" style="--n:0" x="0" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:1" x="5" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:2" x="10" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:3" x="15" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:4" x="20" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:5" x="25" y="4" width="3" height="16" rx="1.5"/><rect class="b7" style="--n:6" x="30" y="0" width="3" height="20" rx="1.5"/><rect class="" style="--n:7" x="35" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:8" x="40" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:9" x="45" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:10" x="50" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:11" x="55" y="4" width="3" height="16" rx="1.5"/></svg><span>12tons</span></div>
+    <a class="marca" href="https://12tons.github.io" target="_blank" rel="noopener"><svg viewBox="0 0 58 20" aria-hidden="true"><rect class="" style="--n:0" x="0" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:1" x="5" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:2" x="10" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:3" x="15" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:4" x="20" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:5" x="25" y="4" width="3" height="16" rx="1.5"/><rect class="b7" style="--n:6" x="30" y="0" width="3" height="20" rx="1.5"/><rect class="" style="--n:7" x="35" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:8" x="40" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:9" x="45" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:10" x="50" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:11" x="55" y="4" width="3" height="16" rx="1.5"/></svg><span>12tons</span></a>
   </footer>
 </div>
 
@@ -720,6 +722,15 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
 
 <script>
 const el = id => document.getElementById(id);
+
+// Aberto pelo ícone, como app instalado
+const INSTALADO = matchMedia("(display-mode: standalone)").matches || navigator.standalone===true;
+// Endereço terminado em #instalar (página da marca, bio, vídeos): abre direto a janela de instalação, sem abertura
+// nem guia. Dentro do app instalado não há o que instalar, e ele abre como sempre
+const pedeInstalar = () => location.hash.toLowerCase()==="#instalar";
+const limparEndereco = () => { try{ history.replaceState(history.state,"",location.pathname+location.search); }catch(e){} };
+const VEIO_INSTALAR = pedeInstalar() && !INSTALADO;
+if(pedeInstalar()) limparEndereco();
 
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
@@ -2934,7 +2945,7 @@ function trocarIdioma(novo){
     if(dx<0){ if(passo<TEXTOS[idioma].guia.length-1) ir(passo+1); } else ir(passo-1);
   });
 
-  if(!desligado) abrir();
+  if(!desligado&&!VEIO_INSTALAR) abrir();
 })();
 
 // Dado da abertura. Cada face: nota, contorno e eixos na posição final (direita, cima, frente)
@@ -3004,12 +3015,17 @@ function trocarIdioma(novo){
   let fim=()=>{ if(a.isConnected){ a.remove(); verLinkAberto(); } };
   a.addEventListener("click",fim);
   a.addEventListener("animationend",e=>{ if(e.target===a) fim(); });
+  if(VEIO_INSTALAR) fim();
 })();
 
 // Instalar app
 (function(){
   let btn=el("instalar"), convite=null;
-  if(matchMedia("(display-mode: standalone)").matches || navigator.standalone===true){ btn.hidden=true; return; }
+  if(INSTALADO){
+    btn.hidden=true;
+    addEventListener("hashchange",()=>{ if(pedeInstalar()) limparEndereco(); });
+    return;
+  }
   addEventListener("beforeinstallprompt",e=>{
     e.preventDefault(); convite=e;
     if(el("ajuda").open) liberar();   // a pessoa tocou cedo demais e está lendo as instruções
@@ -3046,8 +3062,8 @@ function trocarIdioma(novo){
   el("copiarLink").addEventListener("click",()=>{
     copiar(ENDERECO,el("ajuda"),()=>{ el("copiarLink").textContent=T("copiado"); });
   });
-  btn.addEventListener("click",async()=>{
-    if(convite) return convidar();
+  btn.addEventListener("click",()=>{ if(convite) convidar(); else abrirJanela(); });
+  function abrirJanela(){
     el("instalarAgora").hidden=true;
     let caso=ondeEstou(), noMac=/Macintosh/.test(navigator.userAgent);
     el("ajudaTexto").innerHTML=T(caso,{
@@ -3058,7 +3074,18 @@ function trocarIdioma(novo){
     el("ajudaEspera").textContent=podeLiberar?T("aguarde"):"";
     el("copiarLink").hidden=caso!=="firefoxOutros";
     el("copiarLink").textContent=T("copiar");
-    el("ajuda").showModal();
+    if(convite) liberar();
+    if(!el("ajuda").open) el("ajuda").showModal();
+  }
+  // Pelo endereço, sempre a janela: o navegador só deixa instalar depois de um toque, no "Instalar agora"
+  if(VEIO_INSTALAR) abrirJanela();
+  addEventListener("hashchange",()=>{
+    if(!pedeInstalar()) return;
+    limparEndereco();
+    if(el("abertura")) el("abertura").click();
+    if(!el("guia").hidden) el("guiaX").click();
+    document.querySelectorAll("dialog[open]").forEach(d=>{ if(d.id!=="ajuda") d.close(); });
+    abrirJanela();
   });
 })();
 
