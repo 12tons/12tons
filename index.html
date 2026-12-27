@@ -297,6 +297,9 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 18px; 
 #fbLink { display: inline-block; padding: 10px 0; color: #93c5fd; }
 #fbLink:not([href]) { display: none; }
 #fbEnviar:disabled { opacity: 0.6; }
+#abrirChrome { display: block; margin-top: 14px; padding: 12px; font-size: 1rem; font-weight: 600; text-align: center; text-decoration: none; color: #fff; background: var(--primary); border-radius: 10px; }
+#abrirChrome[hidden] { display: none; }
+#abrirChrome:not([hidden]) ~ #copiarLink { background: var(--card-light); margin-top: 8px; }
 #instalar { min-height: 48px; padding: 0 26px; font-size: 1rem; font-weight: 600; color: var(--azul); background: var(--card); border: 1px solid var(--primary); border-radius: 12px; }
 .marca { display: flex; flex-direction: column; align-items: center; gap: 5px; font-weight: 500; line-height: 1; opacity: 0.85; padding: 8px 14px; color: inherit; text-decoration: none; border-radius: 10px; }
 .marca:hover { opacity: 1; }
@@ -716,6 +719,7 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
   <p id="ajudaTexto"></p>
   <p id="ajudaEspera"></p>
   <button type="button" id="instalarAgora" class="principal" data-t="instalarAgora" hidden></button>
+  <a id="abrirChrome" data-t="abrirChrome" hidden></a>
   <button type="button" id="copiarLink" hidden></button>
   <form method="dialog"><button data-t="fechar">Fechar</button></form>
 </dialog>
@@ -729,12 +733,18 @@ const INSTALADO = matchMedia("(display-mode: standalone)").matches || navigator.
 // nem guia. Dentro do app instalado não há o que instalar, e ele abre como sempre
 const pedeInstalar = () => location.hash.toLowerCase()==="#instalar";
 const limparEndereco = () => { try{ history.replaceState(history.state,"",location.pathname+location.search); }catch(e){} };
+// ?lang=es no endereço: idioma escolhido na página da marca. Vale para quem ainda não escolheu no app
+const IDIOMA_DO_LINK = new URLSearchParams(location.search).get("lang");
+if(IDIOMA_DO_LINK!==null) try{
+  let u=new URL(location.href); u.searchParams.delete("lang"); history.replaceState(history.state,"",u.pathname+u.search+u.hash);
+}catch(e){}
 const VEIO_INSTALAR = pedeInstalar() && !INSTALADO;
 if(pedeInstalar()) limparEndereco();
 
 // Textos do app nos 6 idiomas. As cifras (C, F#m, Bb7M) são iguais em todos.
 const TEXTOS = {
 pt: {
+  dentroDeApp:"Aqui dentro não dá para instalar. O SorTom abriu dentro de outro aplicativo, como o Instagram, e precisa do {b}.", comoSair:"Toque em <b>⋯</b> ou <b>⋮</b> e escolha <b>Abrir no navegador externo</b> (o nome pode variar). Se não achar, copie o link e cole no {b}.", abrirChrome:"Abrir no Chrome",
   gaveta:"Ordem e instrumento", inicioSorteado:"Tom inicial sorteado",
   progFund:"Fundamental", progTipo:"Tipo", progTipos:"Maior|Menor|Aum.|ø|°|sus4|sus2", progSet:"Sexta ou sétima", progSemSet:"Sem", progTens:"Tensões (até {n})", progBaixo:"Baixo", progBaixoFund:"Na fundamental", progOuvirTudo:"Escutar tudo", progOuvirUm:"Escutar acorde", progMais:"Acrescentar acorde", progAjudaEditar:"Para mudar um acorde, toque nele.",
   progEscala:"Acordes da escala menor",
@@ -781,6 +791,7 @@ pt: {
   ]
 },
 en: {
+  dentroDeApp:"You can't install from here. SorTom opened inside another app, such as Instagram, and needs {b}.", comoSair:"Tap <b>⋯</b> or <b>⋮</b> and choose <b>Open in external browser</b> (the name may vary). If you can't find it, copy the link and paste it into {b}.", abrirChrome:"Open in Chrome",
   gaveta:"Order and instrument", inicioSorteado:"Random starting key",
   progFund:"Root", progTipo:"Type", progTipos:"Major|Minor|Aug.|ø|°|sus4|sus2", progSet:"Sixth or seventh", progSemSet:"None", progTens:"Tensions (up to {n})", progBaixo:"Bass", progBaixoFund:"Root", progOuvirTudo:"Play all", progOuvirUm:"Play chord", progMais:"Add chord", progAjudaEditar:"To change a chord, tap it.",
   progEscala:"Chords from the minor scale",
@@ -827,6 +838,7 @@ en: {
   ]
 },
 es: {
+  dentroDeApp:"Desde aquí no se puede instalar. SorTom se abrió dentro de otra aplicación, como Instagram, y necesita {b}.", comoSair:"Toca <b>⋯</b> o <b>⋮</b> y elige <b>Abrir en el navegador externo</b> (el nombre puede variar). Si no lo encuentras, copia el enlace y pégalo en {b}.", abrirChrome:"Abrir en Chrome",
   gaveta:"Orden e instrumento", inicioSorteado:"Tono inicial al azar",
   progFund:"Fundamental", progTipo:"Tipo", progTipos:"Mayor|Menor|Aum.|ø|°|sus4|sus2", progSet:"Sexta o séptima", progSemSet:"Sin", progTens:"Tensiones (hasta {n})", progBaixo:"Bajo", progBaixoFund:"En la fundamental", progOuvirTudo:"Escuchar todo", progOuvirUm:"Escuchar acorde", progMais:"Añadir acorde", progAjudaEditar:"Para cambiar un acorde, tócalo.",
   progEscala:"Acordes de la escala menor",
@@ -873,6 +885,7 @@ es: {
   ]
 },
 de: {
+  dentroDeApp:"Von hier aus lässt sich SorTom nicht installieren. Es wurde in einer anderen App geöffnet, zum Beispiel Instagram, und braucht {b}.", comoSair:"Tippe auf <b>⋯</b> oder <b>⋮</b> und wähle <b>Im externen Browser öffnen</b> (der Name kann abweichen). Wenn du es nicht findest, kopiere den Link und füge ihn in {b} ein.", abrirChrome:"In Chrome öffnen",
   gaveta:"Reihenfolge und Instrument", inicioSorteado:"Starttonart zufällig",
   progFund:"Grundton", progTipo:"Typ", progTipos:"Dur|Moll|Überm.|ø|°|sus4|sus2", progSet:"Sexte oder Septime", progSemSet:"Ohne", progTens:"Tensions (bis {n})", progBaixo:"Bass", progBaixoFund:"Grundton", progOuvirTudo:"Alles anhören", progOuvirUm:"Akkord anhören", progMais:"Akkord hinzufügen", progAjudaEditar:"Zum Ändern einen Akkord antippen.",
   progEscala:"Akkorde aus der Molltonleiter",
@@ -919,6 +932,7 @@ de: {
   ]
 },
 fr: {
+  dentroDeApp:"Impossible d'installer depuis ici. SorTom s'est ouvert dans une autre application, comme Instagram, et a besoin de {b}.", comoSair:"Touchez <b>⋯</b> ou <b>⋮</b>, puis <b>Ouvrir dans le navigateur externe</b> (le nom peut varier). Si vous ne trouvez pas, copiez le lien et collez-le dans {b}.", abrirChrome:"Ouvrir dans Chrome",
   gaveta:"Ordre et instrument", inicioSorteado:"Tonalité de départ au hasard",
   progFund:"Fondamentale", progTipo:"Type", progTipos:"Majeur|Mineur|Aug.|ø|°|sus4|sus2", progSet:"Sixte ou septième", progSemSet:"Sans", progTens:"Tensions ({n} max.)", progBaixo:"Basse", progBaixoFund:"À la fondamentale", progOuvirTudo:"Tout écouter", progOuvirUm:"Écouter l'accord", progMais:"Ajouter un accord", progAjudaEditar:"Pour modifier un accord, touchez-le.",
   progEscala:"Accords de la gamme mineure",
@@ -965,6 +979,7 @@ fr: {
   ]
 },
 it: {
+  dentroDeApp:"Da qui non si può installare. SorTom si è aperto dentro un'altra app, come Instagram, e ha bisogno di {b}.", comoSair:"Tocca <b>⋯</b> o <b>⋮</b> e scegli <b>Apri nel browser esterno</b> (il nome può variare). Se non lo trovi, copia il link e incollalo in {b}.", abrirChrome:"Apri in Chrome",
   gaveta:"Ordine e strumento", inicioSorteado:"Tonalità iniziale a caso",
   progFund:"Fondamentale", progTipo:"Tipo", progTipos:"Magg.|Min.|Aum.|ø|°|sus4|sus2", progSet:"Sesta o settima", progSemSet:"Senza", progTens:"Tensioni (fino a {n})", progBaixo:"Basso", progBaixoFund:"Alla fondamentale", progOuvirTudo:"Ascolta tutto", progOuvirUm:"Ascolta accordo", progMais:"Aggiungi accordo", progAjudaEditar:"Per cambiare un accordo, toccalo.",
   progEscala:"Accordi della scala minore",
@@ -2830,11 +2845,14 @@ function trocarIdioma(novo){
   desenharSom();
 }
 
-// Idioma: o escolhido aqui, senão o do Mustimer, senão o do aparelho
+// Idioma: o escolhido aqui, senão o do link, senão o do Mustimer, senão o do aparelho
 (function(){
-  let salvo=null;
-  try{ salvo=localStorage.getItem(CHAVE_IDIOMA)||localStorage.getItem("mustimer_lang"); }catch(e){}
-  let sigla=[salvo,...(navigator.languages||[navigator.language])].map(x=>String(x||"").toLowerCase().replace(/[^a-z-]/g,"").slice(0,2)).find(x=>TEXTOS.hasOwnProperty(x));
+  let salvo=null, doMustimer=null, doLink=TEXTOS.hasOwnProperty(IDIOMA_DO_LINK)?IDIOMA_DO_LINK:null;
+  try{
+    salvo=localStorage.getItem(CHAVE_IDIOMA); doMustimer=localStorage.getItem("mustimer_lang");
+    if(!salvo&&doLink) localStorage.setItem(CHAVE_IDIOMA,doLink);   // para o app instalado abrir igual
+  }catch(e){}
+  let sigla=[salvo,doLink,doMustimer,...(navigator.languages||[navigator.language])].map(x=>String(x||"").toLowerCase().replace(/[^a-z-]/g,"").slice(0,2)).find(x=>TEXTOS.hasOwnProperty(x));
   trocarIdioma(sigla||"en");
 })();
 
@@ -3033,6 +3051,7 @@ function trocarIdioma(novo){
   function liberar(){
     el("ajudaTexto").textContent=T("liberado");
     el("ajudaEspera").textContent="";
+    el("abrirChrome").hidden=true;
     el("copiarLink").hidden=true;
     el("instalarAgora").hidden=false;
   }
@@ -3050,17 +3069,24 @@ function trocarIdioma(novo){
     desenhar();
   });
   el("conviteInstalar").addEventListener("click",()=>btn.click());
+  // Navegador embutido em outro app (Instagram, Facebook, TikTok...): ali não dá para instalar
+  const linkInstalar=()=>ENDERECO+"?lang="+idioma+"#instalar";
+  function dentroDeApp(){
+    let ua=navigator.userAgent, ios=ehIos();
+    return /Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance|TikTok|Line\/|GSA\//i.test(ua)||/Android.*; wv\)/.test(ua)||ios&&!/Safari\//.test(ua);
+  }
+  const ehIos=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   // Qual instrução mostrar quando o navegador não oferece o convite de instalação
   function ondeEstou(){
     let ua=navigator.userAgent;
-    if(/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)) return "ios";
+    if(ehIos()) return "ios";
     if(/Android|Mobile/.test(ua)) return "generico";
     if(/Firefox/.test(ua)) return /Windows/.test(ua)?"firefoxWin":"firefoxOutros";
     if(/Chrome|Chromium|Edg/.test(ua)) return "chromium";
     return /Macintosh/.test(ua)&&/Safari/.test(ua)?"mac":"generico";
   }
   el("copiarLink").addEventListener("click",()=>{
-    copiar(ENDERECO,el("ajuda"),()=>{ el("copiarLink").textContent=T("copiado"); });
+    copiar(dentroDeApp()?linkInstalar():ENDERECO,el("ajuda"),()=>{ el("copiarLink").textContent=T("copiado"); });
   });
   btn.addEventListener("click",()=>{ if(convite) convidar(); else abrirJanela(); });
   function abrirJanela(){
@@ -3072,7 +3098,18 @@ function trocarIdioma(novo){
     });
     let podeLiberar=caso==="chromium"||caso==="generico"&&/Chrome/.test(navigator.userAgent);
     el("ajudaEspera").textContent=podeLiberar?T("aguarde"):"";
-    el("copiarLink").hidden=caso!=="firefoxOutros";
+    let preso=dentroDeApp();
+    if(preso){
+      let b=ehIos()?"Safari":"Chrome", mais=document.createElement("p");
+      el("ajudaTexto").innerHTML=T("dentroDeApp",{b});
+      mais.innerHTML=T("comoSair",{b});
+      el("ajudaTexto").append(document.createElement("br"),document.createElement("br"),...mais.childNodes);
+      el("ajudaEspera").textContent="";
+      // No Android, este endereço especial pede ao sistema para abrir a página no Chrome
+      el("abrirChrome").href="intent://"+linkInstalar().replace("https://","")+"#Intent;scheme=https;package=com.android.chrome;end";
+    }
+    el("abrirChrome").hidden=!preso||ehIos();
+    el("copiarLink").hidden=caso!=="firefoxOutros"&&!preso;
     el("copiarLink").textContent=T("copiar");
     if(convite) liberar();
     if(!el("ajuda").open) el("ajuda").showModal();

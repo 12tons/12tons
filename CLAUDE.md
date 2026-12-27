@@ -79,7 +79,11 @@ No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irm
 - Instalar: convite visível no topo das opções, só no navegador, que a pessoa pode dispensar; botão no rodapé.
   O endereço terminado em `#instalar` abre direto a janela de instalação, sem abertura nem guia (é o link da página da
   marca e da divulgação: não mudar). Dentro do app instalado, é ignorado.
+  Dentro do Instagram, Facebook, TikTok etc., onde não dá para instalar, a janela explica como sair, com "Abrir no
+  Chrome" (só Android) e "Copiar link".
   Instruções próprias por navegador; no Firefox do Mac e do Linux, que não instala, oferece copiar o link.
+- Idioma: `?lang=es` no endereço, antes do `#` (`?lang=es#instalar`), é o da página da marca. Ordem: escolhido no app,
+  link, Mustimer, aparelho. O do link fica guardado para o app instalado. Não mudar esse formato.
 - Evolução: conta um tom depois de 10 s nele, até 10 min por vez, sem somar o aparelho dormindo ou o app em
   segundo plano. Guarda também o grau e se era tríade ou tétrade. Gera imagem para compartilhar e tem cópia
   de segurança (histórico e coleções); restaurar só acrescenta.
