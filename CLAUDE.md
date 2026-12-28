@@ -5,6 +5,10 @@ por vez, com partitura transposta, som e registro do que foi estudado.
 No ar em https://12tons.github.io/12tons/ (GitHub Pages, branch `main`). App irmão: Mustimer
 (`12tons/mustimer`), no mesmo endereço e com a mesma estética.
 
+Antes de responder sobre a 12tons, a divulgação ou os planos, leia o documento privado "12tons: estado atual"
+(https://claude.ai/artifact/SGryPNHBKV5KQccZYfH4hY). Se ele contradisser uma conversa antiga, vale o documento.
+Este arquivo é público: não copiar para cá planos, datas nem assuntos pessoais.
+
 ## Combinados com o dono
 - Ele é músico e não programa: explicar em português claro, sem jargão nem bajulação.
 - Ele decide o que o app faz; a IA cuida do código e recomenda uma opção quando houver escolha.
