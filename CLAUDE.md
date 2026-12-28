@@ -134,17 +134,7 @@ Este arquivo é público: não copiar para cá planos, datas nem assuntos pessoa
   soam as mesmas notas que o piano.
 - Conferir os 6 idiomas em telas de 320, 360 e 390 px.
 
-## Ideias para depois
-- Integração com o Mustimer (conversa de 2026-12-26; nada construído, e o dono quer usar os dois como estão antes):
-  - Não juntar os dois num app só: ficaria confuso para quem começa. Um chama o outro.
-  - Um estudo do SorTom vira **um item de estudo** do Mustimer, em qualquer assunto ou na sessão inteira.
-    Ex.: Messiaen modo 3 no Assunto 1 e uma peça no sorteio surpresa.
-  - No SorTom, só um botão, "Levar para o Mustimer", com as opções que já estão na tela. No Mustimer, na vez
-    desse item, só o cartão do tom, com partitura e "Próxima tonalidade"; depois da surpresa, volta no mesmo tom.
-  - Cuidados: no iPhone, cada app instalado guarda dados separados (talvez passar por link); os dois registram
-    tempo de estudo, e isso precisa ficar claro. Falta ver no código do Mustimer se é viável. Fazer prévia antes.
+## Pendências técnicas e ideias para o app
 - Um nativo revisar alemão, francês e italiano. Testar em iPhone, Safari e Firefox de verdade.
 - Escalas de dominante do Barry Harris (7 diminuta e 7♭5 diminuta).
 - Separar os saxofones, que hoje estão em duplas (soprano/tenor e alto/barítono).
-- Outros apps do dono: afinador com presets (drop, pitagórica, microtonais) e treino de percepção com ditado.
-- O repositório `12tons/12tonsv2` é uma versão antiga e pode ser apagado pelo dono.
