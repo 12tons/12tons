@@ -51,5 +51,5 @@ with sync_playwright() as p:
     c = pg.context.new_cdp_session(pg); c.send('Emulation.setCPUThrottlingRate', {'rate': 10}); goto_puro(pg, U)
     # Celular lento, com um engasgo de 1,5 s no meio: o dado ainda gira o tempo todo, em vez de pular para o fim
     pg.evaluate("setTimeout(()=>{let t=performance.now();while(performance.now()-t<1500);},300)"); pg.wait_for_selector('#abertura', state='detached', timeout=20000)
-    q = pg.evaluate('quadros'); util = sum(min(50, y-x) for x, y in zip(q, q[1:])); assert util > 1250 and q[-1]-q[0] > 2000, (util, q[-1]-q[0])
+    q = pg.evaluate('quadros'); util = sum(min(50, y-x) for x, y in zip(q, q[1:])); assert util > 1000 and q[-1]-q[0] > 2000, (util, q[-1]-q[0])
     b.close()

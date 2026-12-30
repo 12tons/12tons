@@ -70,12 +70,15 @@ Este arquivo é público: não copiar para cá planos, datas nem assuntos pessoa
 - Guia rápido abre sempre, até a pessoa desligar; depois, fica no "?".
 - Som: nunca toca sozinho por padrão. Toca no "Escutar", ao tocar num acorde da grade ou se a pessoa ligar
   "Tocar automaticamente".
-- Abertura: só o dado de 12 lados girando, sem o logo. O movimento (cerca de 1,3 s, duas voltas e meia) foi feito pelo dono
-  e termina na posição do ícone: não mudar as contas. Nada na abertura deve subir de baixo para cima.
+- Abertura: só o dado de 12 lados girando, sem o logo. O movimento (cerca de 1 s, uma volta) e o som foram feitos pelo dono:
+  não mudar as contas nem o som. Começa e termina na posição do ícone, para emendar com a tela de abertura do Android. Nada na abertura deve subir de baixo para cima.
 - Ícone (2026-12-30): dado azul-vivo com o C laranja e, em volta, F, G, D, A e E; feito pelo dono. Fundo transparente na aba do
   navegador e `#fafbff`, como o do Mustimer, no Android e no iPhone. A abertura usa a mesma geometria: se um mudar, mudar o outro.
 - As letras do dado são contornos da fonte DejaVu Sans Bold (licença livre), para ficarem iguais em todo aparelho.
-- A abertura precisa funcionar em celular lento: o dado parado já vem desenhado no HTML, o giro conta só o tempo em que
+- Som da abertura: MP3 dentro do `index.html`, tocado com Web Audio. Toca só onde o navegador deixa sem toque (em geral, no
+  app instalado); se não deixar, o dado gira em silêncio, sem erro. Com som, o giro segue o relógio do som. Pular corta o
+  som, e o link `#instalar` não toca nada. É a única exceção à regra de não tocar sozinho.
+- A abertura precisa funcionar em celular lento: o dado parado já vem desenhado no HTML, o giro, quando está sem som, conta só o tempo em que
   o celular desenhou de fato, e a tela sai quando o giro termina, não por relógio.
 - Opções: tom inicial, ordem do ciclo e instrumento ficam na gaveta "Ordem e instrumento", fechada, com resumo.
 - Tablet e computador (a partir de 700 x 600 px): só a tela de estudo cresce, para ler da estante. Deitado, tom e
