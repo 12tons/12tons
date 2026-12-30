@@ -25,7 +25,7 @@ srv = ThreadingHTTPServer(('127.0.0.1', 0), partial(Lento, directory=PASTA)); th
 ver = lambda pg: pg.get_attribute('meta[name=versao]', 'content')
 def abre(pg, url=L):
     i = time.time(); goto_puro(pg, url, wait_until='commit'); pg.wait_for_selector('#dado polygon', state='attached'); return time.time()-i
-def pronto(pg, cache='sorteador-v3'):
+def pronto(pg, cache='sorteador-v4'):
     pg.wait_for_function("c=>navigator.serviceWorker.controller&&caches.has(c)", arg=cache); pg.wait_for_timeout(400)
 
 with sync_playwright() as p:
@@ -42,7 +42,7 @@ with sync_playwright() as p:
         atraso['s'] = 0; pg.wait_for_timeout(6500); abre(pg); assert ver(pg) == 'B', 'a versão nova aparece na abertura seguinte'
         # Endereços com parâmetro ou index.html usam a mesma cópia; o resto do endereço não passa por ela
         assert abre(pg, L+'?utm=1') < 2 and abre(pg, L+'index.html') < 2; pg.wait_for_timeout(500)
-        assert pg.evaluate("caches.open('sorteador-v3').then(c=>c.keys()).then(k=>k.length)") == 5; assert pg.evaluate("fetch('./naoexiste.txt').then(r=>r.status)") == 404
+        assert pg.evaluate("caches.open('sorteador-v4').then(c=>c.keys()).then(k=>k.length)") == 5; assert pg.evaluate("fetch('./naoexiste.txt').then(r=>r.status)") == 404
         cx.set_offline(True); assert abre(pg) < 2 and ver(pg) == 'B'; pg.wait_for_timeout(300); assert pg.locator('#principal').count() == 1 and not e, e; cx.close()
 
     # A abertura já vem desenhada no HTML, igual ao primeiro quadro do giro
@@ -51,5 +51,5 @@ with sync_playwright() as p:
     c = pg.context.new_cdp_session(pg); c.send('Emulation.setCPUThrottlingRate', {'rate': 10}); goto_puro(pg, U)
     # Celular lento, com um engasgo de 1,5 s no meio: o dado ainda gira o tempo todo, em vez de pular para o fim
     pg.evaluate("setTimeout(()=>{let t=performance.now();while(performance.now()-t<1500);},300)"); pg.wait_for_selector('#abertura', state='detached', timeout=20000)
-    q = pg.evaluate('quadros'); util = sum(min(50, y-x) for x, y in zip(q, q[1:])); assert util > 1700 and q[-1]-q[0] > 2500, (util, q[-1]-q[0])
+    q = pg.evaluate('quadros'); util = sum(min(50, y-x) for x, y in zip(q, q[1:])); assert util > 1250 and q[-1]-q[0] > 2000, (util, q[-1]-q[0])
     b.close()

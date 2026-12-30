@@ -20,7 +20,8 @@ Este arquivo é público: não copiar para cá planos, datas nem assuntos pessoa
 - `sw.js`: abre na hora com a cópia guardada e busca a versão nova por trás, que aparece na **abertura seguinte**.
   Ao conferir uma publicação no celular, abrir duas vezes. Só mudar a versão do cache ao mudar o próprio `sw.js`, a
   lista de arquivos ou os ícones.
-- `manifest.json`, `icon-*.png`, `apple-touch-icon.png`, `icon.svg` (desenho original do ícone).
+- `manifest.json`, `icon2-*.png` e `icon.svg` (desenho do ícone). Ao trocar o ícone, usar nomes novos de arquivo: com o mesmo
+  nome, o Chrome não avisa quem já instalou. `icon-*.png` e `apple-touch-icon.png` ficam só para instalações antigas.
 - `LICENSE`: GPL versão 3, Copyright (C) 2026 Pedro Azevedo Sollero. Não alterar o texto. Só incluir código, fontes, sons ou
   imagens de terceiros com licença compatível (Bravura e Outfit são SIL OFL).
 - `testes/`: testes automáticos (ver "Como testar"). Não fazem parte do app.
@@ -69,10 +70,11 @@ Este arquivo é público: não copiar para cá planos, datas nem assuntos pessoa
 - Guia rápido abre sempre, até a pessoa desligar; depois, fica no "?".
 - Som: nunca toca sozinho por padrão. Toca no "Escutar", ao tocar num acorde da grade ou se a pessoa ligar
   "Tocar automaticamente".
-- Abertura: só o dado de 12 lados girando, sem o logo. Começa na posição e no tamanho do ícone, já girando,
-  para emendar com a tela de abertura do Android, que mostra o ícone parado e não dá para tirar. Nada na
-  abertura deve subir de baixo para cima.
-- Ícone: dado claro, no estilo do ícone do Mustimer. A abertura usa a mesma geometria: se um mudar, mudar o outro.
+- Abertura: só o dado de 12 lados girando, sem o logo. O movimento (cerca de 1,3 s, duas voltas e meia) foi feito pelo dono
+  e termina na posição do ícone: não mudar as contas. Nada na abertura deve subir de baixo para cima.
+- Ícone (2026-12-30): dado azul-vivo com o C laranja e, em volta, F, G, D, A e E; feito pelo dono. Fundo transparente na aba do
+  navegador e `#fafbff`, como o do Mustimer, no Android e no iPhone. A abertura usa a mesma geometria: se um mudar, mudar o outro.
+- As letras do dado são contornos da fonte DejaVu Sans Bold (licença livre), para ficarem iguais em todo aparelho.
 - A abertura precisa funcionar em celular lento: o dado parado já vem desenhado no HTML, o giro conta só o tempo em que
   o celular desenhou de fato, e a tela sai quando o giro termina, não por relógio.
 - Opções: tom inicial, ordem do ciclo e instrumento ficam na gaveta "Ordem e instrumento", fechada, com resumo.

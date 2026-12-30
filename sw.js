@@ -3,9 +3,9 @@
 // O Mustimer mora no mesmo endereço (12tons.github.io) e divide o espaço de cache:
 // aqui só se apagam caches que começam com PREFIXO.
 const PREFIXO = 'sorteador-';
-const CACHE = PREFIXO + 'v3';
+const CACHE = PREFIXO + 'v4';
 const PAGINA = './';
-const ARQUIVOS = [PAGINA, './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const ARQUIVOS = [PAGINA, './manifest.json', './icon2-192.png', './icon2-512.png', './icon2-apple-180.png'];
 const urlDe = (x) => new URL(x, self.registration.scope).href;
 
 const limpar = () => caches.keys().then((nomes) =>
