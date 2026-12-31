@@ -117,6 +117,8 @@ Este arquivo é público: não copiar para cá planos, datas nem assuntos pessoa
   esses tons, na ordem escolhida. Na Evolução, com um assunto filtrado, "Estudar os que faltam" começa direto.
   Quando tudo se equilibra, a opção some e volta a sortear os 12.
 - Durante o estudo, a tela não apaga sozinha.
+- "Anterior" fica ao lado do botão principal, à vista, para desfazer um toque a mais. Vale também quando o toque a mais, no
+  último tom, abriu outro ciclo: volta ao de antes, e "Próxima" retoma o novo. Só dentro do estudo; ir às opções esquece.
 - Feedback: perguntas dentro do app, nos 6 idiomas, enviadas para **um** formulário do Google, "Feedback 12tons",
   que serve para todos os apps do dono (campo App). Tipo e aparelho vão sempre em português. O envio direto
   (`formResponse`) não é oficial e não confirma o recebimento; se falhar, oferece abrir o formulário já

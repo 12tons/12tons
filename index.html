@@ -209,15 +209,17 @@ select:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 #somAuto[aria-pressed="true"] .corte, #somAuto[aria-pressed="false"] .ondas { display: none; }
 #pauta .tocando { fill: var(--laranja); }
 #pauta .tocando text { fill: var(--laranja); }
-.acoes { display: flex; justify-content: space-between; margin-top: 8px; }
+.acoes { display: flex; justify-content: center; margin-top: 8px; }
 .acoes button { background: none; border: none; color: #93c5fd; font-size: 0.88rem; min-height: 44px; padding: 0 6px; }
-.acoes button:disabled { opacity: 0.35; cursor: default; }
+#passos { display: flex; gap: 10px; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
+#anterior { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 84px; padding: 4px 8px; background: var(--card); border: 1px solid var(--card-light); border-radius: var(--radius); color: var(--azul); font-size: 0.8rem; font-weight: 600; box-shadow: 0 6px 22px rgba(2, 6, 23, 0.65); }
+#anterior[hidden] { display: none; }
+#anterior:disabled { cursor: default; }
+#anterior:disabled > * { opacity: 0.35; }
 
 .sortear {
-  position: sticky;
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  z-index: 5;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   padding: 16px;
   font-size: 1.05rem;
   font-weight: 700;
@@ -526,7 +528,6 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
       </div>
     </div>
     <div class="acoes">
-      <button type="button" id="anterior" data-t="anterior">Anterior</button>
       <button type="button" id="nova">Sortear outra ordem</button>
     </div>
   </section>
@@ -601,7 +602,10 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
     </div>
   </section>
 
-  <button type="button" class="sortear" id="principal">Sortear</button>
+  <div id="passos">
+    <button type="button" id="anterior" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg><span data-t="anterior"></span></button>
+    <button type="button" class="sortear" id="principal">Sortear</button>
+  </div>
   <button type="button" id="novaOrdem" hidden></button>
 
   <footer>
@@ -820,7 +824,7 @@ en: {
   inicio:'Starting key', sorteado:'Random', escolhido:'I choose', aPartir:'Starting on {n}',
   modo:'Cycle order', quintas:'Fifths', quartas:'Fourths', cromaticoAsc:'Chrom. ↑', cromaticoDesc:'Chrom. ↓', random:'Shuffled',
   sortear:'Pick a key', comecar:'Start', proxima:'Next key', novaOrdem:'Pick a new order', outraOrdem:'Pick another order', recomecar:'Start over',
-  anterior:'Back', posicao:'{c} of {t}', ultima:'last in the cycle', semAcidentes:'no sharps or flats', campo:'Diatonic chords',
+  anterior:'Previous', posicao:'{c} of {t}', ultima:'last in the cycle', semAcidentes:'no sharps or flats', campo:'Diatonic chords',
   instalar:'Install app', instalarTitulo:"Install SorTom", fechar:'Close',
   ios:'1. Tap <b>Share</b> (square with upward arrow).<br>2. Scroll down and tap <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>.',
   mac:'1. In the top Mac menu bar, click <b>File</b>.<br>2. Click <b>Add to Dock…</b><br>3. Click <b>Add</b>.',
@@ -914,7 +918,7 @@ de: {
   inicio:'Starttonart', sorteado:'Zufällig', escolhido:'Selbst wählen', aPartir:'Ab {n}',
   modo:'Reihenfolge', quintas:'Quinten', quartas:'Quarten', cromaticoAsc:'Chrom. ↑', cromaticoDesc:'Chrom. ↓', random:'Gemischt',
   sortear:'Tonart auslosen', comecar:'Starten', proxima:'Nächste Tonart', novaOrdem:'Neu auslosen', outraOrdem:'Neu auslosen', recomecar:'Von vorn beginnen',
-  anterior:'Zurück', posicao:'{c} von {t}', ultima:'letzte im Zyklus', semAcidentes:'ohne Vorzeichen', campo:'Leitereigene Akkorde',
+  anterior:'Vorherige', posicao:'{c} von {t}', ultima:'letzte im Zyklus', semAcidentes:'ohne Vorzeichen', campo:'Leitereigene Akkorde',
   instalar:'App installieren', instalarTitulo:"SorTom installieren", fechar:'Schließen',
   ios:'1. Tippe auf <b>Teilen</b> (Quadrat mit Pfeil nach oben).<br>2. Scrolle und tippe auf <b>Zum Home-Bildschirm</b>.<br>3. Tippe auf <b>Hinzufügen</b>.',
   mac:'1. Klicke in der Mac-Menüleiste auf <b>Ablage</b>.<br>2. Klicke auf <b>Zum Dock hinzufügen…</b><br>3. Klicke auf <b>Hinzufügen</b>.',
@@ -1431,7 +1435,10 @@ function gerarCiclo(t){
   return out;
 }
 
+// Tocar duas vezes sem querer no último tom abre outro ciclo: "Anterior" devolve o ciclo de antes, e "Próxima" volta ao novo
+let cicloAntes=null, cicloDepois=null;
 function comecar(){
+  let antes=tela==="estudo"&&ordemAtual.length ? {ordem:ordemAtual,posicao} : null;
   anotar();
   aplicar();   // atualiza quais tons faltam
   if(escolha.quais==="faltam"&&!soFaltam()){
@@ -1451,6 +1458,7 @@ function comecar(){
   }
   posicao=0;
   pendente=null;
+  cicloAntes=antes; cicloDepois=null;
   irParaEstudo();
 }
 
@@ -1466,6 +1474,7 @@ function irParaEstudo(){
 
 function irParaOpcoes(){
   parar();
+  cicloAntes=cicloDepois=null;
   tela="opcoes";
   desenhar();
   aplicar();   // o tempo recém-estudado muda quais tons faltam
@@ -1473,7 +1482,14 @@ function irParaOpcoes(){
 }
 
 function andar(passo){
-  posicao=Math.max(0,Math.min(ordemAtual.length-1,posicao+passo));
+  let atual={ordem:ordemAtual,posicao}, ultima=posicao===ordemAtual.length-1;
+  if(passo<0&&posicao===0&&cicloAntes){
+    ({ordem:ordemAtual,posicao}=cicloAntes);
+    cicloAntes=null; cicloDepois=atual;
+  } else if(passo>0&&ultima&&cicloDepois){
+    ({ordem:ordemAtual,posicao}=cicloDepois);
+    cicloDepois=null; cicloAntes=atual;
+  } else posicao=Math.max(0,Math.min(ordemAtual.length-1,posicao+passo));
   mudarTela();
 }
 
@@ -2332,8 +2348,9 @@ function desenhar(){
   el("principal").textContent = T(
     semColecao ? "novaColecao" :
     tem&&!estudando ? "continuar" :
-    tem&&!ultima ? "proxima" :
+    tem&&(!ultima||cicloDepois) ? "proxima" :
     escolha.inicio==="escolhido"&&!soFaltam() ? (tem?"recomecar":"comecar") : (tem?"novaOrdem":"sortear"));
+  el("anterior").hidden=!estudando;
   if(!estudando) return;
 
   let real=ordemAtual[posicao], t=escrito(real);
@@ -2344,7 +2361,7 @@ function desenhar(){
   el("armadura").textContent=(familiaAtual()==="messiaen" ? T("transp",{n:semitomDe(t)%periodo+1,t:periodo}) :
     familiaAtual()==="minhas" ? (colecaoAtual().serie ? colecaoAtual().ints : grausDaColecao(colecaoAtual().ints)).join(" ") : textoArmadura(t))+(INSTRUMENTOS[escolha.instrumento][1]?" • "+T("somReal",{n:semM(real)}):"");
   desenharCampo(t);
-  el("anterior").disabled=posicao===0;
+  el("anterior").disabled=posicao===0&&!cicloAntes;
   el("nova").hidden=ultima;
   el("nova").textContent=T(escolha.inicio==="escolhido"&&!soFaltam()?"recomecar":"outraOrdem");
 }
@@ -2356,7 +2373,7 @@ document.querySelectorAll("[data-grupo]").forEach(g=>g.addEventListener("click",
 el("principal").addEventListener("click",()=>
   familiaAtual()==="minhas"&&!colecaoAtual() ? abrirEditor(null) :
   ordemAtual.length&&tela==="opcoes" ? irParaEstudo() :
-  ordemAtual.length===0||posicao===ordemAtual.length-1 ? comecar() : andar(1));
+  ordemAtual.length===0||posicao===ordemAtual.length-1&&!cicloDepois ? comecar() : andar(1));
 el("novaOrdem").addEventListener("click",comecar);
 el("voltarOpcoes").addEventListener("click",()=>{
   irParaOpcoes();
