@@ -80,7 +80,7 @@ with sync_playwright() as p:
         ac = {y: s for s, y in usos if s in ('s', 'b', 'x', 'bb')}
         for y, n in zip(cabecas, notas): assert ac.get(y) == {'': None, '#': 's', 'b': 'b', '##': 'x', 'bb': 'bb'}[n[1:]], (instr, tom, n, ac)
         assert min(cabecas) >= -40 and max(cabecas) <= 75, (instr, tom, cabecas)
-        q = pg.evaluate("INSTRUMENTOS[escolha.instrumento][1]"); assert [x % 12 for x in som[0]] == [(pc(n) - q) % 12 for n in notas] and som[0] == sorted(som[0]) and [x[0] for x in som[1:]] == som[0], (instr, tom)
+        q = pg.evaluate("INSTRUMENTOS[escolha.instrumento][1]"); assert [x % 12 for x in som[0]] == [(pc(n) - q) % 12 for n in notas] and som[0] == sorted(som[0]) and len(som) == 1, (instr, tom)
         return tom, alt
     pg.click('#principal'); vistos = []
     for k in range(12):

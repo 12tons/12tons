@@ -119,6 +119,10 @@ Este arquivo é público: não copiar para cá planos, datas nem assuntos pessoa
   o dedo por elas) faz soar só ela e mostra o nome e o grau acima da pauta. O código do acorde (ex.: `0ze8`) vai no
   histórico e na cópia de segurança: não mudar a ordem de `UM_TIPOS` e `UM_EXT`. Aqui a tétrade diminuta é `°7`, porque há também
   a tríade; no resto do app ainda é `°`.
+- Toque na partitura, em todos os modos: soa a nota mais perto do dedo e o nome aparece num balão acima dele (em "Um acorde só", no
+  lugar do título). Toque rápido, segurar ou deslizar de lado tocam; deslizar logo para cima ou para baixo rola a página. O rótulo
+  embaixo de um acorde toca o acorde. As cifras também tocam: na grade de acordes, arpejos e progressões, e no título de arpejos e
+  escalas. Na grade das escalas, tocar só muda o começo da escala, a não ser com o som automático.
 - Só os que faltam: a opção "Quais tons" aparece quando o assunto escolhido tem histórico e algum tom recebeu
   menos da metade da média, no período marcado na Evolução (mesma regra da dica de lá). Sorteia um ciclo só com
   esses tons, na ordem escolhida. Na Evolução, com um assunto filtrado, "Estudar os que faltam" começa direto.

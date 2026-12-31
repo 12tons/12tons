@@ -217,6 +217,11 @@ select:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 #somAuto[aria-pressed="true"] { color: var(--azul); }
 #somAuto[aria-pressed="true"] .corte, #somAuto[aria-pressed="false"] .ondas { display: none; }
 #pauta .tocando { fill: var(--laranja); }
+#pauta { cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#balao { position: fixed; z-index: 30; min-width: 52px; padding: 4px 14px; font-size: 1.7rem; font-weight: 600; line-height: 1.3; text-align: center; color: #0b1738; background: var(--laranja); border-radius: 14px; box-shadow: 0 6px 22px rgba(2, 6, 23, 0.65); pointer-events: none; }
+#balao[hidden] { display: none; }
+.tocavel { font: inherit; color: inherit; background: none; border: none; padding: 8px 6px; margin: -8px -6px; text-decoration: underline dotted; text-decoration-color: var(--muted); text-underline-offset: 5px; }
+#tom.cifra, #umCifra, #umNotas { cursor: pointer; }
 #pauta .toque { fill: transparent; touch-action: none; cursor: pointer; }
 #tituloPauta.nota1 { height: 2.4rem; line-height: 2.4rem; user-select: none; -webkit-user-select: none; }
 #tituloPauta.nota1 b { font-size: 2rem; font-weight: 600; color: var(--laranja); }
@@ -643,6 +648,8 @@ dialog button { width: 100%; margin-top: 18px; padding: 12px; background: var(--
     <a class="marca" href="https://12tons.github.io" target="_blank" rel="noopener"><svg viewBox="0 0 58 20" aria-hidden="true"><rect class="" style="--n:0" x="0" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:1" x="5" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:2" x="10" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:3" x="15" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:4" x="20" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:5" x="25" y="4" width="3" height="16" rx="1.5"/><rect class="b7" style="--n:6" x="30" y="0" width="3" height="20" rx="1.5"/><rect class="" style="--n:7" x="35" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:8" x="40" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:9" x="45" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:10" x="50" y="4" width="3" height="16" rx="1.5"/><rect class="" style="--n:11" x="55" y="4" width="3" height="16" rx="1.5"/></svg><span>12tons</span></a>
   </footer>
 </div>
+
+<div id="balao" aria-hidden="true" hidden></div>
 
 <dialog id="editor" aria-labelledby="edTitulo">
   <form id="edForm" novalidate>
@@ -2072,37 +2079,43 @@ function parar(){
   desenharSom();
 }
 
-// Sem argumento, toca tudo o que está na pauta; com ele, só aquela coluna
-function tocar(so){
+let pedidos=0;
+// Sem argumento, toca tudo o que está na pauta; com "so", só aquela coluna; com "voz", só uma nota dela.
+// "lista" é para o que não está na pauta, como a cifra do título
+function tocar(so,voz,lista=somAtual){
   parar();
   let Ctx=window.AudioContext||window.webkitAudioContext;
-  if(!Ctx||!somAtual.length) return;
+  if(!Ctx||!lista.length) return;
   if(!audio){
     audio=new Ctx();
     // No iPhone, toca mesmo com a chave do modo silencioso ligada
     try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
   }
   let comecarSom=()=>{
-    let acordes=somAtual[0].length>1, passo=acordes?.95:.36, dura=acordes?1.7:.95;
-    let quais=so!==undefined?[so]:familiaAtual()==="um"?[0]:somAtual.map((_,i)=>i);
+    let acordes=lista[0].length>1, passo=acordes?.95:.36, dura=acordes?1.7:.95;
+    let quais=so!==undefined?[so]:lista.map((_,i)=>i);
     let saida=audio.createGain(), limite=audio.createDynamicsCompressor(), t0=audio.currentTime+.06;
     saida.gain.value=.9;
     saida.connect(limite).connect(audio.destination);
     let esta={saida,relogios:[]};
     tocando=esta;
-    let colunas=document.querySelectorAll(el("editorProg").open?"#epAcordes [data-i]":"#pauta .coluna, #pauta .nota");
-    if(familiaAtual()==="um"&&tela==="estudo") mostrarNota(quais[0]-1);
+    let colunas=lista!==somAtual?[]:[...document.querySelectorAll(el("editorProg").open?"#epAcordes [data-i]":"#pauta .coluna")], notas=[];
+    if(voz!==undefined&&colunas[so]) notas=[...colunas[so].querySelectorAll(".nota")];
+    // Nas progressões, o baixo soa antes das vozes e não está escrito
+    let sons=c=>voz===undefined?lista[c]:[lista[c][lista[c].length-notas.length+voz]];
+    if(familiaAtual()==="um"&&tela==="estudo") mostrarNota(voz===undefined?-1:voz);
     quais.forEach((c,i)=>{
-      somAtual[c].forEach(n=>notaSonora(audio,saida,n,t0+i*passo,i===quais.length-1?dura*1.3:dura,somAtual[c].length>1?.17:.34));
+      sons(c).forEach((n,_,v)=>notaSonora(audio,saida,n,t0+i*passo,i===quais.length-1?dura*1.3:dura,v.length>1?.17:.34));
       esta.relogios.push(setTimeout(()=>{
-        colunas.forEach((x,k)=>x.classList.toggle("tocando",k===c));
+        if(notas.length) notas.forEach((x,k)=>x.classList.toggle("tocando",k===voz));
+        else colunas.forEach((x,k)=>x.classList.toggle("tocando",k===c));
       },(.06+i*passo)*1000));
     });
     esta.relogios.push(setTimeout(parar,(.1+(quais.length-1)*passo+dura)*1000));
     desenharSom();
   };
   if(audio.state==="running") comecarSom();
-  else{ let pedido=somAtual; audio.resume().then(()=>{ if(pedido===somAtual&&!tocando) comecarSom(); }).catch(()=>{}); }
+  else{ let pedido=somAtual, vez=++pedidos; audio.resume().then(()=>{ if(pedido===somAtual&&vez===pedidos&&!tocando) comecarSom(); }).catch(()=>{}); }
 }
 
 // Ao chegar num tom novo: a escala ou o arpejo inteiro; nos acordes, só o I
@@ -2129,6 +2142,7 @@ let extremos=null;   // notas mais grave e mais aguda a caber na pauta, quando o
 // colunas: lista de acordes (cada um, uma lista de notas); rotulos: texto sob cada coluna
 function desenharPauta(t,colunas,rotulos,cabeca,porLinha=colunas.length,compassos=false,barras=true){
   parar();
+  balao(null);
   somAtual=alturasReais(colunas);
 
   // Compassos com muitos acidentes não cabem de quatro em quatro
@@ -2211,7 +2225,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca,compassos,barras){
       let yy=y(n.grau), ac=ACIDENTE(n.nome), cx=coluna+(lado[k]?2*meia-.4:0);
       for(let l=50;l<=yy;l+=10) linhas+="M"+(cx-meia-4).toFixed(1)+" "+l+"h"+(2*meia+8);
       for(let l=-10;l>=yy;l-=10) linhas+="M"+(cx-meia-4).toFixed(1)+" "+l+"h"+(2*meia+8);
-      if(extremos) svg+="<g class='nota'>";   // cada nota num grupo próprio, para tocar com o dedo
+      svg+="<g class='nota' data-n='"+n.nome+"'>";   // cada nota num grupo próprio, para tocar com o dedo
       svg+=use(cabeca,cx-meia,yy);
       // Numa escala, o acidente vale até o fim do compasso (ex.: Eb seguido de E pede bequadro)
       let vigente=n.grau in noCompasso ? noCompasso[n.grau] : naArmadura[n.grau%7]||0;
@@ -2221,7 +2235,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca,compassos,barras){
         if(a) svg+=use(a.s,coluna-meia-q.larguras.slice(0,a.f+1).reduce((s,w)=>s+w,0),yy);
       }
       else if(ac!==vigente) svg+=use(SIMBOLO[ac],coluna-meia-LARGURA[SIMBOLO[ac]]-(melodia?1.8:1.2),yy);
-      if(extremos) svg+="</g>";
+      svg+="</g>";
     });
     svg+="<text x='"+(plano?plano[i].meio:centro(i)).toFixed(1)+"' y='"+(fundo+rodape)+"'>"+rotulos[i]+"</text></g>";
   });
@@ -2235,11 +2249,10 @@ function desenharUm(t){
   // Altura fixa para os 12 tons, para a tela não pular
   extremos=listaAtual.flatMap(x=>posicaoUm(acordeUm(semM(x),escolha.um).notas).map(n=>n.grau));
   el("campo").className=v.length===5?"cinco":v.length>5?"seis":"";
-  el("campo").innerHTML=v.map((n,i)=>"<li class='grau'><button type='button' data-nota='"+(i+1)+"'><small>"+a.graus[i]+"</small><span>"+n.nome+"</span></button></li>").join("");
+  el("campo").innerHTML=v.map((n,i)=>"<li class='grau'><button type='button' data-nota='"+i+"'><small>"+a.graus[i]+"</small><span>"+n.nome+"</span></button></li>").join("");
   desenharPauta(t,[v],[""],"semibreve",1,true);
   extremos=null;
   el("pauta").setAttribute("aria-label",a.cifra+": "+a.notas.join(", "));
-  somAtual.push(...somAtual[0].map(n=>[n]));   // depois do acorde, cada nota sozinha
   // Área de toque em volta do acorde; fora dela, o dedo rola a página
   let q=el("pauta").querySelector(".coluna").getBBox(), area=document.createElementNS("http://www.w3.org/2000/svg","rect");
   Object.entries({class:"toque",x:q.x-16,y:q.y-12,width:q.width+32,height:q.height+24}).forEach(([k,x])=>area.setAttribute(k,x));
@@ -2253,27 +2266,86 @@ function mostrarNota(k){
   el("tituloPauta").classList.toggle("vazio",k<0);
   el("tituloPauta").innerHTML=k<0 ? T("umToque") : "<b>"+b[k].lastElementChild.textContent+"</b> <small>"+b[k].firstElementChild.textContent+"</small>";
 }
+// Dedo em qualquer partitura: soa a nota mais perto e aparece o nome dela; deslizar passa pelas outras.
+// Um toque rápido soa ao soltar; segurar ou deslizar de lado soa na hora. Se o dedo sair para cima ou para baixo antes
+// disso, é a página que rola. Embaixo de um acorde, o rótulo toca o acorde inteiro
 (function(){
-  let p=el("pauta"), atual=-1;
+  let p=el("pauta"), dedo=null;
   let perto=e=>{
-    let melhor=-1, menor=1e9;
-    p.querySelectorAll(".nota").forEach((g,i)=>{
-      let q=g.firstElementChild.getBoundingClientRect(), d=Math.hypot((e.clientX-q.left-q.width/2)*.5,e.clientY-q.top-q.height/2);
-      if(d<menor){ menor=d; melhor=i; }
+    let colunas=[...p.querySelectorAll(".coluna")], melodia=colunas.every(c=>c.querySelectorAll(".nota").length===1), melhor=null, menor=melodia?48:34;
+    colunas.forEach((c,i)=>{
+      if(!melodia&&!dedo.ultima){
+        let q=c.querySelector("text").getBoundingClientRect();
+        if(q.width&&e.clientX>q.left-10&&e.clientX<q.right+10&&e.clientY>q.top-2&&e.clientY<q.bottom+10){ melhor={c:i}; menor=-1; }
+      }
+      c.querySelectorAll(".nota").forEach((g,k)=>{
+        let q=g.firstElementChild.getBoundingClientRect(), x=e.clientX-q.left-q.width/2, y=e.clientY-q.top-q.height/2;
+        let d=melodia?Math.hypot(x,y*.5):Math.hypot(x*.5,y);
+        if(d<menor){ menor=d; melhor={c:i,k,g}; }
+      });
     });
     return melhor;
   };
-  let soa=e=>{ let k=perto(e); if(k>=0&&k!==atual){ atual=k; mostrarNota(k); tocar(k+1); } };
+  let soa=e=>{
+    let n=perto(e), id=n&&n.c+"."+n.k;
+    if(!n||id===dedo.ultima) return;
+    dedo.ultima=id; dedo.nota=n;
+    balao(n.g);
+    tocar(n.c,n.k);
+  };
+  let larga=()=>{ if(dedo) clearTimeout(dedo.espera); dedo=null; };
   p.addEventListener("pointerdown",e=>{
-    if(!e.target.classList.contains("toque")||e.button) return;
+    if(e.button||!e.isPrimary) return;
+    larga();
+    dedo={x:e.clientX,y:e.clientY,ultima:"",nota:null,ativo:false,espera:0};
     try{ p.setPointerCapture(e.pointerId); }catch(x){}
-    atual=-1; soa(e);
+    if(e.pointerType!=="touch"||e.target.classList.contains("toque")){ dedo.ativo=true; soa(e); }
+    else dedo.espera=setTimeout(()=>{ if(dedo){ dedo.ativo=true; soa(e); } },130);
   });
-  p.addEventListener("pointermove",e=>{ if(atual>=0) soa(e); });
-  // Na primeira vez, alguns navegadores só liberam o som quando o dedo sai da tela
-  p.addEventListener("pointerup",()=>{ let k=atual; atual=-1; if(k>=0&&(!audio||audio.state!=="running")) tocar(k+1); });
-  p.addEventListener("pointercancel",()=>{ atual=-1; });
+  p.addEventListener("pointermove",e=>{
+    if(!dedo) return;
+    if(!dedo.ativo){
+      let x=Math.abs(e.clientX-dedo.x), y=Math.abs(e.clientY-dedo.y);
+      if(x>8&&x>y){ clearTimeout(dedo.espera); dedo.ativo=true; }
+      else if(y>8){ larga(); return; }
+      else return;
+    }
+    soa(e);
+  });
+  // Com o dedo tocando notas, a página não rola
+  p.addEventListener("touchmove",e=>{ if(dedo&&e.cancelable&&(dedo.ativo||Math.abs(e.touches[0].clientX-dedo.x)>Math.abs(e.touches[0].clientY-dedo.y))) e.preventDefault(); },{passive:false});
+  p.addEventListener("pointerup",e=>{
+    if(!dedo) return;
+    if(!dedo.ativo) soa(e);
+    // Na primeira vez, alguns navegadores só liberam o som quando o dedo sai da tela
+    else if(dedo.nota&&(!audio||audio.state!=="running")) tocar(dedo.nota.c,dedo.nota.k);
+    larga();
+  });
+  p.addEventListener("pointercancel",larga);
+  p.addEventListener("contextmenu",e=>e.preventDefault());
 })();
+// Nome da nota num balão acima do dedo. Em "Um acorde só", o nome já tem lugar fixo
+let balaoSome=0;
+function balao(g){
+  let b=el("balao");
+  clearTimeout(balaoSome);
+  b.hidden=!g||familiaAtual()==="um";
+  if(b.hidden) return;
+  b.textContent=g.dataset.n;
+  let q=g.firstElementChild.getBoundingClientRect(), w=b.offsetWidth;
+  b.style.left=Math.max(6,Math.min(innerWidth-w-6,q.left+q.width/2-w/2))+"px";
+  b.style.top=Math.max(6,q.top-b.offsetHeight-34)+"px";
+  balaoSome=setTimeout(()=>{ b.hidden=true; },1400);
+}
+
+// Cifra do título (arpejos e escalas): um toque soa o acorde inteiro
+let acordeDoTitulo=[];
+const cifraTocavel=(cifra,notas)=>{ acordeDoTitulo=notas; return "<button type='button' class='tocavel'>"+cifra+"</button>"; };
+el("tituloPauta").addEventListener("click",e=>{
+  if(e.target.closest(".tocavel")) tocar(0,undefined,alturasReais([subir(acordeDoTitulo,minimoDosAcordes())]));
+});
+el("tom").addEventListener("click",()=>{ if(familiaAtual()==="um") tocar(); });
+["umCifra","umNotas"].forEach(k=>el(k).addEventListener("click",()=>el("umOuvir").click()));
 
 function nomeDoModo(i){
   let m=T("modos").split("|"), desde={maior:0,natural:5}[escolha.tipo==="maior"?"maior":menorModo];
@@ -2302,7 +2374,7 @@ function desenharBarry(t){
   el("campo").innerHTML=notas.map((n,i)=>"<li class='grau'><button type='button' data-grau='"+i+"' aria-pressed='"+(i===g)+"'><small>"+GRAUS_BARRY[i]+"</small><span>"+(escalas?n:cifras[i].replace("/","<wbr>/"))+"</span></button></li>").join("");
   el("tituloPauta").innerHTML=escalas
     ? raiz+" "+T("barryNomes").split("|")[menor?1:0]+(g?" <small>• "+desde[0].toLowerCase()+desde.slice(1)+"</small>":"")
-    : cifras[g];
+    : cifraTocavel(cifras[g],empilha(g));
   let linha=escalas ? notas.map((_,k)=>notas[(g+k)%8]) : empilha(g);
   linha=linha.concat(linha[0]);
   desenharPauta(t,subir(linha,minimo).map(n=>[n]),linha,"preta");
@@ -2485,7 +2557,7 @@ function desenharCampo(t){
 
   let escalas=escolha.forma==="escalas";
   el("campo").innerHTML=cifras.map((a,i)=>"<li class='grau'><button type='button' data-grau='"+i+"' aria-pressed='"+(i===g)+"'><small>"+GRAUS[i]+"</small><span>"+(escalas?notas[i]:quebra(a))+"</span></button></li>").join("");
-  el("tituloPauta").innerHTML=escalas ? notas[g]+" "+nomeDoModo(g)+" <small>• "+cifras[g]+"</small>" : cifras[g];
+  el("tituloPauta").innerHTML=escalas ? notas[g]+" "+nomeDoModo(g)+" <small>• "+cifraTocavel(cifras[g],empilha(g))+"</small>" : cifraTocavel(cifras[g],empilha(g));
   let linha=escalas ? notas.map((_,k)=>notas[(g+k)%7]) : empilha(g);
   linha=linha.concat(linha[0]);
   desenharPauta(t,subir(linha,minimo).map(n=>[n]),linha,"preta");
@@ -2568,10 +2640,12 @@ el("nova").addEventListener("click",comecar);
 el("campo").addEventListener("click",e=>{
   let b=e.target.closest("button");
   if(!b) return;
-  if(b.dataset.acorde||b.dataset.nota){ tocar(Number(b.dataset.acorde||b.dataset.nota)); return; }
+  if(b.dataset.acorde){ tocar(Number(b.dataset.acorde)); return; }
+  if(b.dataset.nota){ tocar(0,Number(b.dataset.nota)); return; }
   let n=Number(b.dataset.grau);
   escolher("grau",n);
-  if(somLigado) tocar();
+  // Nos arpejos, a grade mostra cifras, e tocar numa delas soa; nas escalas, só com o som automático
+  if(somLigado||escolha.forma==="arpejos") tocar();
   el("campo").querySelector("[data-grau='"+n+"']").focus({preventScroll:true});
 });
 // Editor de um acorde só: mostra em C o que o estudo leva para os 12 tons
