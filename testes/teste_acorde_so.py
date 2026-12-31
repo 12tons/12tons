@@ -87,6 +87,20 @@ with sync_playwright() as p:
         vistos.append(confere('piano', 0)); pg.click('#principal') if k < 11 else None
     assert len({t for t, _ in vistos}) == 12 and len({a for _, a in vistos}) == 1, ('12 tons, sem a tela pular', vistos)
     pg.click('#campo button >> nth=1'); pg.wait_for_timeout(150); assert pg.evaluate("!!tocando"); pg.click('#escutar'); pg.wait_for_timeout(700); pg.screenshot(path=R+'acorde-so.png')
+    # Tocar na partitura: soa a nota mais perto do dedo e aparece o nome dela; deslizar passa pelas outras
+    pg.click('#anterior'); pg.wait_for_timeout(600); notas = pg.evaluate(le)[1]; assert pg.inner_text('#tituloPauta') == 'Toque nas notas da partitura'
+    alt = pg.evaluate("el('estudo').offsetHeight")
+    pg.evaluate("window.tocou=[];{let f=notaSonora;notaSonora=function(c,s,m,...r){tocou.push(m);return f(c,s,m,...r)}};0")
+    C2 = pg.evaluate("[...document.querySelectorAll('#pauta .nota')].map(g=>{let q=g.firstElementChild.getBoundingClientRect();return [q.left+q.width/2,q.top+q.height/2]})"); som = pg.evaluate("somAtual[0]"); assert len(C2) == len(notas)
+    for k, (x, y) in enumerate(C2):
+        pg.evaluate("tocou.length=0"); pg.mouse.click(x+6, y+2); pg.wait_for_timeout(120)
+        assert pg.evaluate("tocou") == [som[k]] and pg.inner_text('#tituloPauta b') == notas[k] and pg.locator('#campo .soando').inner_text().split('\n')[-1] == notas[k], (k, notas)
+        assert pg.evaluate("[...document.querySelectorAll('#pauta .nota')].map(x=>x.classList.contains('tocando'))") == [i == k for i in range(len(notas))]
+    pg.wait_for_timeout(300); pg.screenshot(path=R+'acorde-so-nota.png'); assert pg.evaluate("el('estudo').offsetHeight") == alt, 'a tela não pula'
+    pg.evaluate("tocou.length=0"); pg.mouse.move(*C2[0]); pg.mouse.down(); pg.mouse.move(*C2[-1], steps=25); pg.mouse.up(); assert pg.evaluate("tocou") == som, 'deslizar passa por todas, uma vez cada'
+    pg.evaluate("tocou.length=0"); pg.mouse.move(*C2[0]); assert pg.evaluate("tocou") == [], 'sem apertar, não toca'
+    pg.click('#campo button >> nth=2'); assert pg.inner_text('#tituloPauta b') == notas[2]
+    pg.evaluate("parar()"); pg.click('#escutar'); pg.wait_for_timeout(100); assert pg.locator('#tituloPauta b').count() == 0 and pg.locator('#campo .soando').count() == 0; pg.evaluate("parar()")
     # Todos os instrumentos, com acordes grandes
     for i in pg.evaluate("Object.keys(INSTRUMENTOS)"):
         for c in (cod(0,'7','b9','#11','13'), cod(1,'7','9','11','13',bx='7'), cod(6,'7M','b9','11')):
@@ -112,5 +126,5 @@ with sync_playwright() as p:
     pg.evaluate("window.onpagehide=null;let s=JSON.parse(localStorage.getItem(CHAVE));s.escolha.um='0zzzz';s.ordem=[];s.pendente={escolha:{forma:'acordes',um:'x'},ordem:['C','G','D'],posicao:0};localStorage.setItem(CHAVE,JSON.stringify(s))")
     pg.reload(); pg.wait_for_selector('#abertura', state='detached'); assert pg.evaluate("escolha.um") == '0z8'; pg.click('#retomarBotao'); assert pg.inner_text('#tom') == 'C'
     # Sair para outras formas volta ao normal
-    pg.click('#voltarOpcoes'); pg.click('[data-valor=escalas]'); assert not pg.locator('#grupo-alcance').is_visible() and pg.locator('#grupo-familia').is_visible(); pg.click('#principal'); assert pg.locator('#tom.cifra').count() == 0
+    pg.click('#voltarOpcoes'); pg.click('[data-valor=escalas]'); assert not pg.locator('#grupo-alcance').is_visible() and pg.locator('#grupo-familia').is_visible(); pg.click('#principal'); assert pg.locator('#tom.cifra').count() == 0 and pg.locator('#tituloPauta.nota1').count() == 0 and pg.locator('#pauta .toque').count() == 0
     assert not e, e; b.close()

@@ -217,6 +217,12 @@ select:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 #somAuto[aria-pressed="true"] { color: var(--azul); }
 #somAuto[aria-pressed="true"] .corte, #somAuto[aria-pressed="false"] .ondas { display: none; }
 #pauta .tocando { fill: var(--laranja); }
+#pauta .toque { fill: transparent; touch-action: none; cursor: pointer; }
+#tituloPauta.nota1 { height: 2.4rem; line-height: 2.4rem; user-select: none; -webkit-user-select: none; }
+#tituloPauta.nota1 b { font-size: 2rem; font-weight: 600; color: var(--laranja); }
+#tituloPauta.nota1 small { font-size: 1.05rem; margin-left: 4px; }
+#tituloPauta.nota1.vazio { font-size: 0.88rem; font-weight: 400; color: var(--muted); }
+#campo button.soando { border-color: var(--laranja); }
 #pauta .tocando text { fill: var(--laranja); }
 .acoes { display: flex; justify-content: center; min-height: 44px; margin-top: 8px; }
 .acoes button { background: none; border: none; color: #93c5fd; font-size: 0.88rem; min-height: 44px; padding: 0 6px; }
@@ -772,7 +778,7 @@ const TEXTOS = {
 pt: {
   dentroDeApp:"Aqui dentro não dá para instalar. O SorTom abriu dentro de outro aplicativo, como o Instagram, e precisa do {b}.", comoSair:"Toque em <b>⋯</b> ou <b>⋮</b> e escolha <b>Abrir no navegador externo</b> (o nome pode variar). Se não achar, copie o link e cole no {b}.", abrirChrome:"Abrir no Chrome",
   gaveta:"Ordem e instrumento", inicioSorteado:"Tom inicial sorteado",
-  progFund:"Fundamental", progTipo:"Tipo", progTipos:"Maior|Menor|Aum.|ø|°|sus4|sus2", progSet:"Sexta ou sétima", progSemSet:"Sem", progTens:"Tensões (até {n})", progBaixo:"Baixo", progBaixoFund:"Na fundamental", progOuvirTudo:"Escutar tudo", alcance:"Quais acordes", umAcorde:"Um acorde só", umExt:"Extensões", umTipos:"Maior|Menor|sus2|sus4|5|Aum.|Dim.", umAjuda:"Monte o acorde em C. No estudo, ele aparece nos 12 tons.", progOuvirUm:"Escutar acorde", progMais:"Acrescentar acorde", progAjudaEditar:"Para mudar um acorde, toque nele.",
+  progFund:"Fundamental", progTipo:"Tipo", progTipos:"Maior|Menor|Aum.|ø|°|sus4|sus2", progSet:"Sexta ou sétima", progSemSet:"Sem", progTens:"Tensões (até {n})", progBaixo:"Baixo", progBaixoFund:"Na fundamental", progOuvirTudo:"Escutar tudo", umToque:"Toque nas notas da partitura", alcance:"Quais acordes", umAcorde:"Um acorde só", umExt:"Extensões", umTipos:"Maior|Menor|sus2|sus4|5|Aum.|Dim.", umAjuda:"Monte o acorde em C. No estudo, ele aparece nos 12 tons.", progOuvirUm:"Escutar acorde", progMais:"Acrescentar acorde", progAjudaEditar:"Para mudar um acorde, toque nele.",
   progEscala:"Acordes da escala menor",
   minhasProgs:"Minhas progressões", suaProg:"Sua progressão", novaProg:"+ Nova progressão", edNovaProg:"Nova progressão", edEditarProg:"Editar progressão", edProgRepetida:"Já existe uma progressão com esse nome.", edProgPadrao:"Progressão {n}", edApagarProg:"Apagar progressão", progMaior:"Maior", progMenor:"Menor", progTom:"Tonalidade", progAjudaNotas:"Toque nas notas para acrescentar acordes. Monte em {n}; o app transpõe para os 12 tons.", progPoucos:"Acrescente pelo menos dois acordes.", progAntes:"Mover para antes", progDepois:"Mover para depois", progTirar:"Tirar acorde", progCompAjuda:"Quem abrir o link pode adicionar a progressão ao próprio app. Guarde o link também como cópia de segurança.", progImpTitulo:"Importar progressões", progImpErro:"Não achei nenhuma progressão nesse texto. Confira se o link está inteiro.", progImpRecebidas:"Progressões recebidas",
   progressoes:"Progressões", prog:"Progressão", alvo:"Acorde de chegada", bluesMenor:"Blues menor", compassos:"12 compassos", progAjuda:"Escutar inclui o baixo.",
@@ -819,7 +825,7 @@ pt: {
 en: {
   dentroDeApp:"You can't install from here. SorTom opened inside another app, such as Instagram, and needs {b}.", comoSair:"Tap <b>⋯</b> or <b>⋮</b> and choose <b>Open in external browser</b> (the name may vary). If you can't find it, copy the link and paste it into {b}.", abrirChrome:"Open in Chrome",
   gaveta:"Order and instrument", inicioSorteado:"Random starting key",
-  progFund:"Root", progTipo:"Type", progTipos:"Major|Minor|Aug.|ø|°|sus4|sus2", progSet:"Sixth or seventh", progSemSet:"None", progTens:"Tensions (up to {n})", progBaixo:"Bass", progBaixoFund:"Root", progOuvirTudo:"Play all", alcance:"Which chords", umAcorde:"A single chord", umExt:"Extensions", umTipos:"Major|Minor|sus2|sus4|5|Aug.|Dim.", umAjuda:"Build the chord in C. In practice, it appears in all 12 keys.", progOuvirUm:"Play chord", progMais:"Add chord", progAjudaEditar:"To change a chord, tap it.",
+  progFund:"Root", progTipo:"Type", progTipos:"Major|Minor|Aug.|ø|°|sus4|sus2", progSet:"Sixth or seventh", progSemSet:"None", progTens:"Tensions (up to {n})", progBaixo:"Bass", progBaixoFund:"Root", progOuvirTudo:"Play all", umToque:"Tap the notes on the staff", alcance:"Which chords", umAcorde:"A single chord", umExt:"Extensions", umTipos:"Major|Minor|sus2|sus4|5|Aug.|Dim.", umAjuda:"Build the chord in C. In practice, it appears in all 12 keys.", progOuvirUm:"Play chord", progMais:"Add chord", progAjudaEditar:"To change a chord, tap it.",
   progEscala:"Chords from the minor scale",
   minhasProgs:"My progressions", suaProg:"Your progression", novaProg:"+ New progression", edNovaProg:"New progression", edEditarProg:"Edit progression", edProgRepetida:"A progression with this name already exists.", edProgPadrao:"Progression {n}", edApagarProg:"Delete progression", progMaior:"Major", progMenor:"Minor", progTom:"Key", progAjudaNotas:"Tap the notes to add chords. Build it in {n}; the app transposes it to all 12 keys.", progPoucos:"Add at least two chords.", progAntes:"Move earlier", progDepois:"Move later", progTirar:"Remove chord", progCompAjuda:"Anyone who opens the link can add the progression to their own app. You can also keep the link as a backup.", progImpTitulo:"Import progressions", progImpErro:"No progression found in this text. Check that the link is complete.", progImpRecebidas:"Progressions received",
   progressoes:"Progressions", prog:"Progression", alvo:"Target chord", bluesMenor:"Minor blues", compassos:"12 bars", progAjuda:"Playback adds the bass.",
@@ -866,7 +872,7 @@ en: {
 es: {
   dentroDeApp:"Desde aquí no se puede instalar. SorTom se abrió dentro de otra aplicación, como Instagram, y necesita {b}.", comoSair:"Toca <b>⋯</b> o <b>⋮</b> y elige <b>Abrir en el navegador externo</b> (el nombre puede variar). Si no lo encuentras, copia el enlace y pégalo en {b}.", abrirChrome:"Abrir en Chrome",
   gaveta:"Orden e instrumento", inicioSorteado:"Tono inicial al azar",
-  progFund:"Fundamental", progTipo:"Tipo", progTipos:"Mayor|Menor|Aum.|ø|°|sus4|sus2", progSet:"Sexta o séptima", progSemSet:"Sin", progTens:"Tensiones (hasta {n})", progBaixo:"Bajo", progBaixoFund:"En la fundamental", progOuvirTudo:"Escuchar todo", alcance:"Qué acordes", umAcorde:"Un solo acorde", umExt:"Extensiones", umTipos:"Mayor|Menor|sus2|sus4|5|Aum.|Dim.", umAjuda:"Arma el acorde en C. Al estudiar, aparece en los 12 tonos.", progOuvirUm:"Escuchar acorde", progMais:"Añadir acorde", progAjudaEditar:"Para cambiar un acorde, tócalo.",
+  progFund:"Fundamental", progTipo:"Tipo", progTipos:"Mayor|Menor|Aum.|ø|°|sus4|sus2", progSet:"Sexta o séptima", progSemSet:"Sin", progTens:"Tensiones (hasta {n})", progBaixo:"Bajo", progBaixoFund:"En la fundamental", progOuvirTudo:"Escuchar todo", umToque:"Toca las notas de la partitura", alcance:"Qué acordes", umAcorde:"Un solo acorde", umExt:"Extensiones", umTipos:"Mayor|Menor|sus2|sus4|5|Aum.|Dim.", umAjuda:"Arma el acorde en C. Al estudiar, aparece en los 12 tonos.", progOuvirUm:"Escuchar acorde", progMais:"Añadir acorde", progAjudaEditar:"Para cambiar un acorde, tócalo.",
   progEscala:"Acordes de la escala menor",
   minhasProgs:"Mis progresiones", suaProg:"Tu progresión", novaProg:"+ Nueva progresión", edNovaProg:"Nueva progresión", edEditarProg:"Editar progresión", edProgRepetida:"Ya existe una progresión con ese nombre.", edProgPadrao:"Progresión {n}", edApagarProg:"Borrar progresión", progMaior:"Mayor", progMenor:"Menor", progTom:"Tonalidad", progAjudaNotas:"Toca las notas para añadir acordes. Ármala en {n}; la app la transporta a los 12 tonos.", progPoucos:"Añade al menos dos acordes.", progAntes:"Mover antes", progDepois:"Mover después", progTirar:"Quitar acorde", progCompAjuda:"Quien abra el enlace puede añadir la progresión a su propia app. Guarda el enlace también como copia de seguridad.", progImpTitulo:"Importar progresiones", progImpErro:"No encontré ninguna progresión en ese texto. Revisa que el enlace esté completo.", progImpRecebidas:"Progresiones recibidas",
   progressoes:"Progresiones", prog:"Progresión", alvo:"Acorde de llegada", bluesMenor:"Blues menor", compassos:"12 compases", progAjuda:"Al escuchar, suena también el bajo.",
@@ -913,7 +919,7 @@ es: {
 de: {
   dentroDeApp:"Von hier aus lässt sich SorTom nicht installieren. Es wurde in einer anderen App geöffnet, zum Beispiel Instagram, und braucht {b}.", comoSair:"Tippe auf <b>⋯</b> oder <b>⋮</b> und wähle <b>Im externen Browser öffnen</b> (der Name kann abweichen). Wenn du es nicht findest, kopiere den Link und füge ihn in {b} ein.", abrirChrome:"In Chrome öffnen",
   gaveta:"Reihenfolge und Instrument", inicioSorteado:"Starttonart zufällig",
-  progFund:"Grundton", progTipo:"Typ", progTipos:"Dur|Moll|Überm.|ø|°|sus4|sus2", progSet:"Sexte oder Septime", progSemSet:"Ohne", progTens:"Tensions (bis {n})", progBaixo:"Bass", progBaixoFund:"Grundton", progOuvirTudo:"Alles anhören", alcance:"Welche Akkorde", umAcorde:"Ein einzelner Akkord", umExt:"Erweiterungen", umTipos:"Dur|Moll|sus2|sus4|5|Überm.|Verm.", umAjuda:"Baue den Akkord in C. Beim Üben erscheint er in allen 12 Tonarten.", progOuvirUm:"Akkord anhören", progMais:"Akkord hinzufügen", progAjudaEditar:"Zum Ändern einen Akkord antippen.",
+  progFund:"Grundton", progTipo:"Typ", progTipos:"Dur|Moll|Überm.|ø|°|sus4|sus2", progSet:"Sexte oder Septime", progSemSet:"Ohne", progTens:"Tensions (bis {n})", progBaixo:"Bass", progBaixoFund:"Grundton", progOuvirTudo:"Alles anhören", umToque:"Tippe auf die Noten im Notensystem", alcance:"Welche Akkorde", umAcorde:"Ein einzelner Akkord", umExt:"Erweiterungen", umTipos:"Dur|Moll|sus2|sus4|5|Überm.|Verm.", umAjuda:"Baue den Akkord in C. Beim Üben erscheint er in allen 12 Tonarten.", progOuvirUm:"Akkord anhören", progMais:"Akkord hinzufügen", progAjudaEditar:"Zum Ändern einen Akkord antippen.",
   progEscala:"Akkorde aus der Molltonleiter",
   minhasProgs:"Meine Akkordfolgen", suaProg:"Deine Akkordfolge", novaProg:"+ Neue Akkordfolge", edNovaProg:"Neue Akkordfolge", edEditarProg:"Akkordfolge bearbeiten", edProgRepetida:"Eine Akkordfolge mit diesem Namen gibt es schon.", edProgPadrao:"Akkordfolge {n}", edApagarProg:"Akkordfolge löschen", progMaior:"Dur", progMenor:"Moll", progTom:"Tonart", progAjudaNotas:"Tippe Töne an, um Akkorde hinzuzufügen. Baue sie in {n}; die App transponiert in alle 12 Tonarten.", progPoucos:"Füge mindestens zwei Akkorde hinzu.", progAntes:"Nach vorne", progDepois:"Nach hinten", progTirar:"Akkord entfernen", progCompAjuda:"Wer den Link öffnet, kann die Akkordfolge in die eigene App übernehmen. Der Link dient dir auch als Sicherung.", progImpTitulo:"Akkordfolgen importieren", progImpErro:"In diesem Text ist keine Akkordfolge. Prüfe, ob der Link vollständig ist.", progImpRecebidas:"Empfangene Akkordfolgen",
   progressoes:"Akkordfolgen", prog:"Akkordfolge", alvo:"Zielakkord", bluesMenor:"Moll-Blues", compassos:"12 Takte", progAjuda:"Beim Anhören spielt der Bass mit.",
@@ -960,7 +966,7 @@ de: {
 fr: {
   dentroDeApp:"Impossible d'installer depuis ici. SorTom s'est ouvert dans une autre application, comme Instagram, et a besoin de {b}.", comoSair:"Touchez <b>⋯</b> ou <b>⋮</b>, puis <b>Ouvrir dans le navigateur externe</b> (le nom peut varier). Si vous ne trouvez pas, copiez le lien et collez-le dans {b}.", abrirChrome:"Ouvrir dans Chrome",
   gaveta:"Ordre et instrument", inicioSorteado:"Tonalité de départ au hasard",
-  progFund:"Fondamentale", progTipo:"Type", progTipos:"Majeur|Mineur|Aug.|ø|°|sus4|sus2", progSet:"Sixte ou septième", progSemSet:"Sans", progTens:"Tensions ({n} max.)", progBaixo:"Basse", progBaixoFund:"À la fondamentale", progOuvirTudo:"Tout écouter", alcance:"Quels accords", umAcorde:"Un seul accord", umExt:"Extensions", umTipos:"Majeur|Mineur|sus2|sus4|5|Aug.|Dim.", umAjuda:"Construis l'accord en C. Pendant l'étude, il apparaît dans les 12 tons.", progOuvirUm:"Écouter l'accord", progMais:"Ajouter un accord", progAjudaEditar:"Pour modifier un accord, touchez-le.",
+  progFund:"Fondamentale", progTipo:"Type", progTipos:"Majeur|Mineur|Aug.|ø|°|sus4|sus2", progSet:"Sixte ou septième", progSemSet:"Sans", progTens:"Tensions ({n} max.)", progBaixo:"Basse", progBaixoFund:"À la fondamentale", progOuvirTudo:"Tout écouter", umToque:"Touche les notes de la partition", alcance:"Quels accords", umAcorde:"Un seul accord", umExt:"Extensions", umTipos:"Majeur|Mineur|sus2|sus4|5|Aug.|Dim.", umAjuda:"Construis l'accord en C. Pendant l'étude, il apparaît dans les 12 tons.", progOuvirUm:"Écouter l'accord", progMais:"Ajouter un accord", progAjudaEditar:"Pour modifier un accord, touchez-le.",
   progEscala:"Accords de la gamme mineure",
   minhasProgs:"Mes progressions", suaProg:"Votre progression", novaProg:"+ Nouvelle progression", edNovaProg:"Nouvelle progression", edEditarProg:"Modifier la progression", edProgRepetida:"Une progression porte déjà ce nom.", edProgPadrao:"Progression {n}", edApagarProg:"Supprimer la progression", progMaior:"Majeur", progMenor:"Mineur", progTom:"Tonalité", progAjudaNotas:"Touchez les notes pour ajouter des accords. Composez en {n} ; l'app transpose dans les 12 tonalités.", progPoucos:"Ajoutez au moins deux accords.", progAntes:"Déplacer avant", progDepois:"Déplacer après", progTirar:"Retirer l'accord", progCompAjuda:"Toute personne qui ouvre le lien peut ajouter la progression à son app. Gardez aussi le lien comme sauvegarde.", progImpTitulo:"Importer des progressions", progImpErro:"Aucune progression trouvée dans ce texte. Vérifiez que le lien est complet.", progImpRecebidas:"Progressions reçues",
   progressoes:"Progressions", prog:"Progression", alvo:"Accord d'arrivée", bluesMenor:"Blues mineur", compassos:"12 mesures", progAjuda:"À l'écoute, la basse joue aussi.",
@@ -1007,7 +1013,7 @@ fr: {
 it: {
   dentroDeApp:"Da qui non si può installare. SorTom si è aperto dentro un'altra app, come Instagram, e ha bisogno di {b}.", comoSair:"Tocca <b>⋯</b> o <b>⋮</b> e scegli <b>Apri nel browser esterno</b> (il nome può variare). Se non lo trovi, copia il link e incollalo in {b}.", abrirChrome:"Apri in Chrome",
   gaveta:"Ordine e strumento", inicioSorteado:"Tonalità iniziale a caso",
-  progFund:"Fondamentale", progTipo:"Tipo", progTipos:"Magg.|Min.|Aum.|ø|°|sus4|sus2", progSet:"Sesta o settima", progSemSet:"Senza", progTens:"Tensioni (fino a {n})", progBaixo:"Basso", progBaixoFund:"Alla fondamentale", progOuvirTudo:"Ascolta tutto", alcance:"Quali accordi", umAcorde:"Un solo accordo", umExt:"Estensioni", umTipos:"Magg.|Min.|sus2|sus4|5|Aum.|Dim.", umAjuda:"Costruisci l'accordo in C. Nello studio appare in tutte le 12 tonalità.", progOuvirUm:"Ascolta accordo", progMais:"Aggiungi accordo", progAjudaEditar:"Per cambiare un accordo, toccalo.",
+  progFund:"Fondamentale", progTipo:"Tipo", progTipos:"Magg.|Min.|Aum.|ø|°|sus4|sus2", progSet:"Sesta o settima", progSemSet:"Senza", progTens:"Tensioni (fino a {n})", progBaixo:"Basso", progBaixoFund:"Alla fondamentale", progOuvirTudo:"Ascolta tutto", umToque:"Tocca le note sullo spartito", alcance:"Quali accordi", umAcorde:"Un solo accordo", umExt:"Estensioni", umTipos:"Magg.|Min.|sus2|sus4|5|Aum.|Dim.", umAjuda:"Costruisci l'accordo in C. Nello studio appare in tutte le 12 tonalità.", progOuvirUm:"Ascolta accordo", progMais:"Aggiungi accordo", progAjudaEditar:"Per cambiare un accordo, toccalo.",
   progEscala:"Accordi della scala minore",
   minhasProgs:"Le mie progressioni", suaProg:"La tua progressione", novaProg:"+ Nuova progressione", edNovaProg:"Nuova progressione", edEditarProg:"Modifica progressione", edProgRepetida:"Esiste già una progressione con questo nome.", edProgPadrao:"Progressione {n}", edApagarProg:"Elimina progressione", progMaior:"Maggiore", progMenor:"Minore", progTom:"Tonalità", progAjudaNotas:"Tocca le note per aggiungere accordi. Componila in {n}; l'app la traspone nelle 12 tonalità.", progPoucos:"Aggiungi almeno due accordi.", progAntes:"Sposta prima", progDepois:"Sposta dopo", progTirar:"Togli accordo", progCompAjuda:"Chi apre il link può aggiungere la progressione alla propria app. Conserva il link anche come copia di sicurezza.", progImpTitulo:"Importa progressioni", progImpErro:"Nessuna progressione trovata in questo testo. Controlla che il link sia completo.", progImpRecebidas:"Progressioni ricevute",
   progressoes:"Progressioni", prog:"Progressione", alvo:"Accordo di arrivo", bluesMenor:"Blues minore", compassos:"12 battute", progAjuda:"All'ascolto si aggiunge il basso.",
@@ -2084,7 +2090,8 @@ function tocar(so){
     saida.connect(limite).connect(audio.destination);
     let esta={saida,relogios:[]};
     tocando=esta;
-    let colunas=document.querySelectorAll(el("editorProg").open?"#epAcordes [data-i]":"#pauta .coluna");
+    let colunas=document.querySelectorAll(el("editorProg").open?"#epAcordes [data-i]":"#pauta .coluna, #pauta .nota");
+    if(familiaAtual()==="um"&&tela==="estudo") mostrarNota(quais[0]-1);
     quais.forEach((c,i)=>{
       somAtual[c].forEach(n=>notaSonora(audio,saida,n,t0+i*passo,i===quais.length-1?dura*1.3:dura,somAtual[c].length>1?.17:.34));
       esta.relogios.push(setTimeout(()=>{
@@ -2204,6 +2211,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca,compassos,barras){
       let yy=y(n.grau), ac=ACIDENTE(n.nome), cx=coluna+(lado[k]?2*meia-.4:0);
       for(let l=50;l<=yy;l+=10) linhas+="M"+(cx-meia-4).toFixed(1)+" "+l+"h"+(2*meia+8);
       for(let l=-10;l>=yy;l-=10) linhas+="M"+(cx-meia-4).toFixed(1)+" "+l+"h"+(2*meia+8);
+      if(extremos) svg+="<g class='nota'>";   // cada nota num grupo próprio, para tocar com o dedo
       svg+=use(cabeca,cx-meia,yy);
       // Numa escala, o acidente vale até o fim do compasso (ex.: Eb seguido de E pede bequadro)
       let vigente=n.grau in noCompasso ? noCompasso[n.grau] : naArmadura[n.grau%7]||0;
@@ -2213,6 +2221,7 @@ function linhaDePauta(t,colunas,rotulos,cabeca,compassos,barras){
         if(a) svg+=use(a.s,coluna-meia-q.larguras.slice(0,a.f+1).reduce((s,w)=>s+w,0),yy);
       }
       else if(ac!==vigente) svg+=use(SIMBOLO[ac],coluna-meia-LARGURA[SIMBOLO[ac]]-(melodia?1.8:1.2),yy);
+      if(extremos) svg+="</g>";
     });
     svg+="<text x='"+(plano?plano[i].meio:centro(i)).toFixed(1)+"' y='"+(fundo+rodape)+"'>"+rotulos[i]+"</text></g>";
   });
@@ -2227,12 +2236,44 @@ function desenharUm(t){
   extremos=listaAtual.flatMap(x=>posicaoUm(acordeUm(semM(x),escolha.um).notas).map(n=>n.grau));
   el("campo").className=v.length===5?"cinco":v.length>5?"seis":"";
   el("campo").innerHTML=v.map((n,i)=>"<li class='grau'><button type='button' data-nota='"+(i+1)+"'><small>"+a.graus[i]+"</small><span>"+n.nome+"</span></button></li>").join("");
-  el("tituloPauta").textContent="";
   desenharPauta(t,[v],[""],"semibreve",1,true);
   extremos=null;
   el("pauta").setAttribute("aria-label",a.cifra+": "+a.notas.join(", "));
   somAtual.push(...somAtual[0].map(n=>[n]));   // depois do acorde, cada nota sozinha
+  // Área de toque em volta do acorde; fora dela, o dedo rola a página
+  let q=el("pauta").querySelector(".coluna").getBBox(), area=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  Object.entries({class:"toque",x:q.x-16,y:q.y-12,width:q.width+32,height:q.height+24}).forEach(([k,x])=>area.setAttribute(k,x));
+  el("pauta").append(area);
+  mostrarNota(-1);
 }
+// O nome da nota que soa fica acima da pauta, onde o dedo não cobre; sem nenhuma, um convite para tocar
+function mostrarNota(k){
+  let b=el("campo").querySelectorAll("[data-nota]");
+  b.forEach((x,i)=>x.classList.toggle("soando",i===k));
+  el("tituloPauta").classList.toggle("vazio",k<0);
+  el("tituloPauta").innerHTML=k<0 ? T("umToque") : "<b>"+b[k].lastElementChild.textContent+"</b> <small>"+b[k].firstElementChild.textContent+"</small>";
+}
+(function(){
+  let p=el("pauta"), atual=-1;
+  let perto=e=>{
+    let melhor=-1, menor=1e9;
+    p.querySelectorAll(".nota").forEach((g,i)=>{
+      let q=g.firstElementChild.getBoundingClientRect(), d=Math.hypot((e.clientX-q.left-q.width/2)*.5,e.clientY-q.top-q.height/2);
+      if(d<menor){ menor=d; melhor=i; }
+    });
+    return melhor;
+  };
+  let soa=e=>{ let k=perto(e); if(k>=0&&k!==atual){ atual=k; mostrarNota(k); tocar(k+1); } };
+  p.addEventListener("pointerdown",e=>{
+    if(!e.target.classList.contains("toque")||e.button) return;
+    try{ p.setPointerCapture(e.pointerId); }catch(x){}
+    atual=-1; soa(e);
+  });
+  p.addEventListener("pointermove",e=>{ if(atual>=0) soa(e); });
+  // Na primeira vez, alguns navegadores só liberam o som quando o dedo sai da tela
+  p.addEventListener("pointerup",()=>{ let k=atual; atual=-1; if(k>=0&&(!audio||audio.state!=="running")) tocar(k+1); });
+  p.addEventListener("pointercancel",()=>{ atual=-1; });
+})();
 
 function nomeDoModo(i){
   let m=T("modos").split("|"), desde={maior:0,natural:5}[escolha.tipo==="maior"?"maior":menorModo];
@@ -2484,6 +2525,8 @@ function desenhar(){
   el("posicao").textContent=T("posicao",{c:posicao+1,t:ordemAtual.length})+(ultima?" • "+T("ultima"):"");
   let um=familiaAtual()==="um", titulo=el("tom");
   titulo.classList.toggle("cifra",um);
+  el("tituloPauta").classList.toggle("nota1",um);
+  el("tituloPauta").classList.remove("vazio");
   titulo.style.fontSize="";
   if(um){
     // Cifra comprida diminui até caber numa linha; o tamanho é o mesmo nos 12 tons
