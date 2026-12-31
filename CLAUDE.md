@@ -112,6 +112,12 @@ Este arquivo é público: não copiar para cá planos, datas nem assuntos pessoa
   sexta nem sétima, a 5ª fica. Uma nona, uma 11 e uma 13 por vez.
   No menu Acordes, vale para o IV e o V da melódica: F7(#11) = F A B Eb, G7(b13) = G B Eb F. Nos arpejos desses
   graus, continua a tétrade com a 5ª.
+- Um acorde só (`familiaAtual()==="um"`): em Acordes, "Quais acordes" escolhe entre o campo harmônico e um acorde montado pela pessoa,
+  estudado nos 12 tons. O editor tem as ferramentas do Mundo de Sol e do Logic: tipo, 12 extensões que se combinam (as que se
+  contradizem se desligam) e baixo, escolhido pelo grau. O baixo vai escrito na partitura, sem armadura, e a grade mostra o grau
+  de cada nota. Com tensões e sexta ou sétima, a 5ª justa sai, a não ser que esteja no baixo. O código do acorde (ex.: `0ze8`) vai no
+  histórico e na cópia de segurança: não mudar a ordem de `UM_TIPOS` e `UM_EXT`. Aqui a tétrade diminuta é `°7`, porque há também
+  a tríade; no resto do app ainda é `°`.
 - Só os que faltam: a opção "Quais tons" aparece quando o assunto escolhido tem histórico e algum tom recebeu
   menos da metade da média, no período marcado na Evolução (mesma regra da dica de lá). Sorteia um ciclo só com
   esses tons, na ordem escolhida. Na Evolução, com um assunto filtrado, "Estudar os que faltam" começa direto.
